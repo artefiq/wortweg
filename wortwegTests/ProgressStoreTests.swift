@@ -56,4 +56,18 @@ struct ProgressStoreTests {
         #expect(store.newPerDay(at: now) == 20)
         #expect(store.newPerDay(at: now.addingTimeInterval(86_400 * 2)) == 15)
     }
+
+    @Test("study time is saved per strand and per day")
+    func studyTime() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        store.addStudy(90, to: .form, at: now)
+        store.addStudy(30, to: .form, at: now)
+        store.addStudy(-5, to: .input, at: now)
+        #expect(store.strandTime(at: now).seconds(.form) == 120)
+        #expect(store.strandTime(at: now).seconds(.input) == 0)
+        #expect(store.strandTime(at: now.addingTimeInterval(86_400)).seconds(.form) == 0)
+
+        let reloaded = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        #expect(reloaded.strandTime(at: now).minutes(.form) == 2)
+    }
 }

@@ -58,3 +58,20 @@ extension LaunchUITests {
         XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
     }
 }
+
+extension LaunchUITests {
+    /// The bars read out today's minutes and name themselves on tap (0025).
+    @MainActor
+    func testStrandBarsNameThemselvesOnTap() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let bars = app.descendants(matching: .any)["home.strands"]
+        XCTAssertTrue(bars.waitForExistence(timeout: 5))
+        XCTAssertTrue(bars.value as? String ?? "" != "", "bars read out today's minutes")
+        bars.tap()
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Bentuk'")).firstMatch
+                .waitForExistence(timeout: 2))
+    }
+}

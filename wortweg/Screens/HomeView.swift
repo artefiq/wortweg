@@ -5,6 +5,8 @@ import WortwegCore
 /// (docs/decisions/0004-home-screen.md).
 struct HomeView: View {
     let queue: RunQueue
+    /// Today's minutes per strand.
+    var time = StrandTime()
     /// New cards were cut to 5 because reviews are piling up or slipping (0007).
     var slowedDown = false
     /// Today is done and going well: offer more new cards.
@@ -16,7 +18,7 @@ struct HomeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StrandBars(fractions: [0, 0, 0, 0])
+            StrandBars(time: time)
             Spacer(minLength: Spacing.m)
             Text("\(queue.waitingCount)")
                 .font(.display(200))
@@ -70,36 +72,82 @@ struct HomeView: View {
     }
 }
 
-/// Today's four strands (form, input, output, fluency) as thin bars, widths by planned minutes.
+/// Today's four strands (form, input, output, fluency) as thin bars, widths by planned minutes
+/// and fill by minutes done (0025). Tap to name them; tap again to hide.
 struct StrandBars: View {
-    let fractions: [Double]
-    private let weights: [Double] = [25, 25, 20, 20]
+    let time: StrandTime
+    @State private var showsLabels = false
+    @State private var width: CGFloat = 0
+
+    /// Each bar's share of the row matches its share of the 90 planned minutes.
+    private func columnWidth(_ strand: Strand) -> CGFloat {
+        let gaps = Spacing.xs * Double(Strand.allCases.count - 1)
+        let total = Double(Strand.allCases.map(\.targetMinutes).reduce(0, +))
+        return max(width - gaps, 0) * Double(strand.targetMinutes) / total
+    }
 
     var body: some View {
-        GeometryReader { geo in
-            let gaps = Spacing.xs * Double(weights.count - 1)
-            let unit = (geo.size.width - gaps) / weights.reduce(0, +)
-            HStack(spacing: Spacing.xs) {
-                ForEach(weights.indices, id: \.self) { i in
-                    Capsule()
-                        .fill(.primary.opacity(0.18))
-                        .overlay(alignment: .leading) {
-                            Capsule().fill(.primary)
-                                .frame(width: unit * weights[i] * fractions[safe: i])
+        Button {
+            withAnimation(.spring(duration: 0.3, bounce: 0.2)) { showsLabels.toggle() }
+        } label: {
+            HStack(alignment: .top, spacing: Spacing.xs) {
+                ForEach(Strand.allCases, id: \.self) { strand in
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        bar(strand)
+                        if showsLabels {
+                            Text("\(strand.title)\n\(time.minutes(strand))/\(strand.targetMinutes) mnt")
+                                .font(.label(13))
+                                .lineLimit(2)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                         }
-                        .frame(width: unit * weights[i])
+                    }
+                    .frame(width: columnWidth(strand), alignment: .leading)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onGeometryChange(for: CGFloat.self) {
+                $0.size.width
+            } action: {
+                width = $0
+            }
+            .padding(.vertical, Spacing.s)
+            .frame(minHeight: 44)
+            .contentShape(.rect)
         }
-        .frame(height: 6)
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: showsLabels)
         .accessibilityElement()
-        .accessibilityLabel("Kemajuan hari ini")
+        .accessibilityLabel("Hari ini")
+        .accessibilityValue(
+            Strand.allCases.map { "\($0.title) \(time.minutes($0)) dari \($0.targetMinutes) menit" }
+                .joined(separator: ", ")
+        )
+        .accessibilityIdentifier("home.strands")
+    }
+
+    private func bar(_ strand: Strand) -> some View {
+        Capsule()
+            .fill(.primary.opacity(0.18))
+            .overlay(alignment: .leading) {
+                GeometryReader { geo in
+                    Capsule().fill(.primary)
+                        .frame(width: geo.size.width * time.fraction(strand))
+                }
+            }
+            .frame(height: 6)
     }
 }
 
-extension Array where Element == Double {
-    fileprivate subscript(safe index: Int) -> Double {
-        indices.contains(index) ? self[index] : 0
+extension Strand {
+    /// Indonesian names from the home-screen decision (0004).
+    var title: String {
+        switch self {
+        case .form: "Bentuk"
+        case .input: "Input"
+        case .output: "Output"
+        case .fluency: "Lancar"
+        }
     }
 }
 

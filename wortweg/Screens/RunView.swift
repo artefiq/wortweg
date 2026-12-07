@@ -11,6 +11,8 @@ struct RunView: View {
     let mode: (StudyCard) -> AnswerMode
     /// Called once per answer, before the sprint moves on, so the review is scheduled and saved.
     let onAnswer: (StudyCard, Rating) -> Void
+    /// Seconds the answered card counts toward today's form strand (0025).
+    var onStudied: (TimeInterval) -> Void = { _ in }
     /// Combo milestone reached; flood from this global point.
     let onMilestone: (CGPoint) -> Void
     /// Sprint over; celebrate from this global point.
@@ -37,6 +39,8 @@ struct RunView: View {
     @State private var pendingOrigin: CGPoint = .zero
     @State private var frozenMode: AnswerMode?
     @State private var autoAdvance: Task<Void, Never>?
+    /// When the current card appeared, to time it for the strand bars.
+    @State private var cardShownAt = Date.now
 
     @Environment(\.flood) private var flood
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -93,6 +97,7 @@ struct RunView: View {
             }
         }
         .task(id: sprint.index) {
+            cardShownAt = .now
             guard let card, let cardMode else { return }
             fieldFocused = cardMode != .recognize
             if cardMode != .produce { Speaker.shared.say(card.spokenHeadword) }
@@ -170,6 +175,7 @@ struct RunView: View {
         var next = sprint
         guard let outcome = next.answer(knewIt: rating != .again) else { return }
         onAnswer(card, rating)
+        onStudied(StrandTime.cardSeconds(shownAt: cardShownAt, answeredAt: .now))
         pending = next
         pendingOrigin = origin
 

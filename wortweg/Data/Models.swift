@@ -60,3 +60,37 @@ final class ReviewLog {
         self.phaseBefore = phaseBefore.rawValue
     }
 }
+
+/// Seconds per strand for one calendar day, keyed by `day` ("2026-12-07", local time).
+/// CloudKit-ready: defaults everywhere, no unique constraint, so lookups take the first match
+/// (docs/decisions/0025-strand-time.md).
+@Model
+final class StudyDay {
+    var day: String = ""
+    var formSeconds: Double = 0
+    var inputSeconds: Double = 0
+    var outputSeconds: Double = 0
+    var fluencySeconds: Double = 0
+
+    init(day: String) {
+        self.day = day
+    }
+
+    var time: StrandTime {
+        StrandTime([.form: formSeconds, .input: inputSeconds, .output: outputSeconds, .fluency: fluencySeconds])
+    }
+
+    func add(_ seconds: Double, to strand: Strand) {
+        switch strand {
+        case .form: formSeconds += seconds
+        case .input: inputSeconds += seconds
+        case .output: outputSeconds += seconds
+        case .fluency: fluencySeconds += seconds
+        }
+    }
+
+    static func key(for date: Date, calendar: Calendar = .current) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+}

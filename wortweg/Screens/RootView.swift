@@ -31,7 +31,8 @@ struct RootView: View {
         switch screen {
         case .home:
             HomeView(
-                queue: store.queue(), slowedDown: Self.homeState == "behind" || store.rate().isBehind,
+                queue: store.queue(), time: store.strandTime(),
+                slowedDown: Self.homeState == "behind" || store.rate().isBehind,
                 offerMore: Self.homeState == "ahead" || store.canAddMore(),
                 onAddMore: addMore, onStart: start)
         case .run:
@@ -39,6 +40,7 @@ struct RootView: View {
                 sprint: $sprint,
                 mode: { Self.forcedMode ?? AnswerMode.for(store.states[$0.id]) },
                 onAnswer: { card, rating in store.record(card, rating: rating) },
+                onStudied: { seconds in store.addStudy(seconds, to: .form) },
                 onMilestone: { origin in floodNow(at: origin, hold: .milliseconds(700)) },
                 onFinished: { origin in
                     floodNow(at: origin, hold: nil)

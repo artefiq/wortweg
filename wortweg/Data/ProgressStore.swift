@@ -19,6 +19,8 @@ final class ProgressStore {
     private var reviewAnswers: [NewCardRate.Answer] = []
     /// New cards added on top of today's rate, and the day they were added.
     private var bonus: (day: Date, extra: Int)?
+    /// Bumped on every study-time change so views reading `strandTime` redraw.
+    private var studyRevision = 0
     private var records: [String: CardProgress] = [:]
     private let context: ModelContext
     private let scheduler = Scheduler()
@@ -97,10 +99,34 @@ final class ProgressStore {
         try? context.save()
     }
 
+    /// Today's minutes per strand, for the bars on Home.
+    func strandTime(at now: Date = .now) -> StrandTime {
+        _ = studyRevision
+        return studyDay(for: now, create: false)?.time ?? StrandTime()
+    }
+
+    /// Adds study time to today's strand. Ignores zero and negative time.
+    func addStudy(_ seconds: TimeInterval, to strand: Strand, at now: Date = .now) {
+        guard seconds > 0, let day = studyDay(for: now, create: true) else { return }
+        day.add(seconds, to: strand)
+        studyRevision += 1
+        try? context.save()
+    }
+
+    private func studyDay(for date: Date, create: Bool) -> StudyDay? {
+        let key = StudyDay.key(for: date)
+        let descriptor = FetchDescriptor<StudyDay>(predicate: #Predicate { $0.day == key })
+        if let found = try? context.fetch(descriptor).first { return found }
+        guard create else { return nil }
+        let fresh = StudyDay(day: key)
+        context.insert(fresh)
+        return fresh
+    }
+
     static func container(inMemory: Bool) -> ModelContainer {
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
         do {
-            return try ModelContainer(for: CardProgress.self, ReviewLog.self, configurations: config)
+            return try ModelContainer(for: CardProgress.self, ReviewLog.self, StudyDay.self, configurations: config)
         } catch {
             fatalError("Could not open the progress store: \(error)")
         }
