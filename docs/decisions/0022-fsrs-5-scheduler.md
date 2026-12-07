@@ -29,7 +29,7 @@ stateDiagram-v2
 
 - Two buttons map to two ratings: **Lagi = Again**, **Bisa = Good**. Typed answers add **Hard** for typos ([0023](0023-typed-answers.md)); Easy is not used yet.
 - A card answered Lagi also comes back **once at the end of the same sprint** (`Sprint`), so a word met for the first time is retried while it is fresh.
-- **Queue** (`RunQueue`): due cards (most overdue first), then new cards in deck order up to **15 per day**. Cards still in their 10-minute step are pulled ahead only when nothing else is left. Sprints hold 12 cards.
+- **Queue** (`RunQueue`): due cards (most overdue first), then new cards in deck order up to today's rate (5–25, [0007](0007-adaptive-new-cards.md)). Cards still in their 10-minute step are pulled ahead only when nothing else is left. Sprints hold 12 cards.
 - **Storage:** `CardProgress` (current state) and `ReviewLog` (every answer) in SwiftData, CloudKit-ready per [0012](0012-local-swiftdata-cloudkit-ready.md). UI tests launch with `-uiTesting` for an in-memory store.
 
 ## Why
@@ -40,7 +40,6 @@ stateDiagram-v2
 ## Not done yet (on purpose)
 | Item | Why later |
 |---|---|
-| Adaptive 5–25 new cards ([0007](0007-adaptive-new-cards.md)) | Needs about a week of `ReviewLog` accuracy to steer by; fixed at 15 until then |
 | Interval fuzz | It spreads due dates across many cards; with one learner and 300 cards, clumping is not a problem yet |
 | Personal weight optimisation | Needs about 1,000 reviews |
 
