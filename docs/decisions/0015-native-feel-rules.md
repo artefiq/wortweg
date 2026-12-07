@@ -11,7 +11,7 @@ Every screen follows these rules; breaking one is a bug:
 2. **Custom Core Haptics** for correct (crisp tick), wrong (one soft thud), combo (ramps up), swipe threshold (detent tick) and session done (celebration). See the haptics catalogue in [design-system.md](../design-system.md).
 3. **The keyboard stays up** between typing cards. Return submits; Return again advances. An **ä ö ü ß** row sits above the keyboard.
 4. **No spinners.** Audio for the next three cards is rendered ahead; all data is local.
-5. **Buttons squish on press**, not on release. Spring animations at 120 Hz.
+5. **Buttons are physical keys** that travel down on press, not on release, with a click on touch-down and a softer one on release. Details: [0021](0021-tactile-key-buttons.md). Spring animations at 120 Hz.
 6. **Portrait only.** Sounds respect the silent switch; German audio always plays on headphones.
 
 ## Why

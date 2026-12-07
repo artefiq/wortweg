@@ -53,7 +53,7 @@ SF Pro, system font. Display text uses **Black weight, expanded width**; body an
 
 | Event | Pattern | Paired sound |
 |---|---|---|
-| Press any button | Light transient on touch-down | none |
+| Press any button | Rigid full-strength click on touch-down, soft 45% click on release ([0021](decisions/0021-tactile-key-buttons.md)) | none |
 | Correct answer | One crisp transient (high sharpness) | short rising tone |
 | Wrong answer | One soft, low-sharpness thud | low muted tone |
 | Combo 3 / 5 / 10 | 2 / 3 / 4 transients, each stronger | combo chime, pitch rises |

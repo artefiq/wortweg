@@ -14,21 +14,29 @@ flowchart TB
         FSRS["FSRS scheduler"]
         Checker["Answer checker<br/>umlauts · typos · articles"]
         Diff["Dictation word diff"]
-        Sprint["Sprint builder"]
+        Sprint["Run queue · Sprint<br/>Scheduler"]
         Rate["New-card rule"]
-        Parser["Content parser"]
+        Parser["Deck loader"]
         Tokens["Design tokens<br/>Spacing"]
     end
-    Content[("Content/a1/*.json")]
+    Content[("Resources/a1/*.json<br/>(inside WortwegCore)")]
     Views --> Feel & Audio & Store
     Views --> Sprint & Checker & Diff & Tokens
-    Sprint --> FSRS & Rate
+    Store --> Sprint --> FSRS & Rate
     Store --> Parser --> Content
 ```
 
 Rule: anything that decides *what* or *whether* (scheduling, grading, ordering) lives in `WortwegCore` and is unit-tested. The app only decides *how it looks and feels*. Why: [0013](decisions/0013-core-logic-in-local-package.md).
 
-## Data model (draft)
+## Stored now
+| SwiftData model | What | Core type |
+|---|---|---|
+| `CardProgress` | One row per card answered at least once: phase, stability, difficulty, due, reps, lapses | `ReviewState` |
+| `ReviewLog` | Every answer: card, rating, time, days since the last review | — |
+
+Cards themselves are not stored: they come from the bundled JSON each launch, joined by `cardID`. Why and how scheduling works: [0022](decisions/0022-fsrs-5-scheduler.md).
+
+## Data model (target)
 
 ```mermaid
 erDiagram

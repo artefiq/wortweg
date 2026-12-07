@@ -32,3 +32,5 @@
 | [0018](decisions/0018-mascot-deferred.md) | Mascot later |
 | [0019](decisions/0019-design-exploration-process.md) | How visual directions are explored |
 | [0020](decisions/0020-direction-puls-fokus.md) | Visual direction: Puls · Fokus |
+| [0021](decisions/0021-tactile-key-buttons.md) | Buttons are physical keys |
+| [0022](decisions/0022-fsrs-5-scheduler.md) | FSRS-5 scheduling with one 10-minute step |
