@@ -1,6 +1,6 @@
 # 0018 · Mascot later (week 7b)
 
-- **Status:** Accepted · 2026-12-07
+- **Status:** Superseded by [0036](0036-mascot-uli.md) · 2026-12-08
 
 ## Context
 A mascot adds personality and makes notifications fun, but character design takes time.

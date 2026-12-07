@@ -34,10 +34,13 @@ Rule: anything that decides *what* or *whether* (scheduling, grading, ordering) 
 | `CardProgress` | One row per card answered at least once: phase, stability, difficulty, due, reps, lapses | `ReviewState` |
 | `ReviewLog` | Every answer: card, rating, time, days since the last review | — |
 | `StudyDay` | Seconds per strand per local day ([0025](decisions/0025-strand-time.md)) | `StrandTime` |
-| `Attempt` | Non-FSRS practice: kind `dictation` · `pair` · `output` · `fluency`, ref, speed, score | `MinimalPairs.Attempt` |
+| `Attempt` | Non-FSRS practice: kind `dictation` · `pair` · `output` · `fluency` · `grammar` · `shadow`, ref, speed, score | `MinimalPairs.Attempt` |
+| `MistakeNote` | A mistake from free writing (wrong, right, why, sentence) that became a card ([0034](decisions/0034-ai-correction-and-shadowing.md)) | `StudyCard.mistake` |
 | `CapturedSentence` | Sentences kept after input ([0027](decisions/0027-input-timer.md)) | — |
 
-Outside SwiftData: the `WortwegWidget` extension reads a `DueSnapshot` that the app writes to the app group `group.com.artefiq.wortweg` ([0031](decisions/0031-reminders-and-widget.md)).
+Outside SwiftData: the `WortwegWidget` extension reads a `DueSnapshot` that the app writes to the app group `group.com.artefiq.wortweg` ([0031](decisions/0031-reminders-and-widget.md)). The same extension draws the sprint's Live Activity from `SprintActivityAttributes` ([0038](decisions/0038-sprint-live-activity.md)). Siri intents read the snapshot too ([0037](decisions/0037-siri-shortcuts.md)).
+
+Units and grammar drills come from `Resources/units/a1.json` ([0033](decisions/0033-theme-units-and-grammar.md)). Strings live in String Catalogs, Indonesian as source ([0039](decisions/0039-app-language.md)).
 
 Cards themselves are not stored: they come from the bundled JSON each launch, joined by `cardID`. Why and how scheduling works: [0022](decisions/0022-fsrs-5-scheduler.md).
 

@@ -67,7 +67,21 @@ Two keys under LOS start their own runs. Neither changes the FSRS schedule.
 | Tulis | 8 sentences from words already met | Read Indonesian, type the German sentence; ≥ 90% passes, "Jawabanku juga benar" accepts a variant | Output bar ([0029](decisions/0029-output-sentences.md)) |
 | Kilat | Up to 20 known words, easiest first; needs 5 | Bisa / Lagi, Bisa moves on without reveal; pace shown afterwards | Fluency bar ([0030](decisions/0030-fluency-flash.md)) |
 
+## Units (from the map)
+
+```mermaid
+flowchart LR
+    Map["Jalan ke C1"] --> Unit["Unit: dialogue · grammar"]
+    Unit --> Drill["Latihan: 8 gap / order drills"]
+    Unit --> Shadow["Shadowing: hear, hold, say"]
+    Unit --> Write["Tulis bebas: on-device correction"]
+    Drill -->|80% first try| Dot["Dot filled on the map"]
+    Write -->|each mistake| Cards["New mistake cards"]
+```
+
+Drills fill form; shadowing and writing fill output. Why: [0033](decisions/0033-theme-units-and-grammar.md), [0034](decisions/0034-ai-correction-and-shadowing.md). A weekly recap opens on the first launch of a new week ([0035](decisions/0035-weekly-recap-and-map.md)).
+
 ## Outside the app
-Reminders at your usual hour and a Home/Lock Screen widget with the cards waiting ([0031](decisions/0031-reminders-and-widget.md)). Voice speed in Pengaturan ([0032](decisions/0032-voice-speed-and-background-audio.md)).
+Reminders at your usual hour and a Home/Lock Screen widget with the cards waiting ([0031](decisions/0031-reminders-and-widget.md)). Voice speed and app language in Pengaturan ([0032](decisions/0032-voice-speed-and-background-audio.md), [0039](decisions/0039-app-language.md)). A Live Activity follows a running sprint ([0038](decisions/0038-sprint-live-activity.md)); Siri can start one ([0037](decisions/0037-siri-shortcuts.md)).
 
 Debug launch flags: `-uiTesting`, `-forceMode produce|encode|recognize|dictate`, `-homeState`, `-pairFirst YES`, `-seedKnown N`.

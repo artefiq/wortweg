@@ -29,7 +29,7 @@
 | [0015](decisions/0015-native-feel-rules.md) | Native-feel rules |
 | [0016](decisions/0016-personal-use-scope.md) | Built for one learner first |
 | [0017](decisions/0017-swift-6-language-mode.md) | Swift 6 language mode |
-| [0018](decisions/0018-mascot-deferred.md) | Mascot later |
+| [0018](decisions/0018-mascot-deferred.md) | Mascot later (superseded by 0036) |
 | [0019](decisions/0019-design-exploration-process.md) | How visual directions are explored |
 | [0020](decisions/0020-direction-puls-fokus.md) | Visual direction: Puls · Fokus |
 | [0021](decisions/0021-tactile-key-buttons.md) | Buttons are physical keys |
@@ -44,3 +44,13 @@
 | [0030](decisions/0030-fluency-flash.md) | Fluency: fast runs of words you already know |
 | [0031](decisions/0031-reminders-and-widget.md) | Reminders and a widget for cards waiting |
 | [0032](decisions/0032-voice-speed-and-background-audio.md) | One voice speed for all speech; background audio |
+| [0033](decisions/0033-theme-units-and-grammar.md) | A1 theme units with grammar drills |
+| [0034](decisions/0034-ai-correction-and-shadowing.md) | Free writing with on-device correction, and shadowing |
+| [0035](decisions/0035-weekly-recap-and-map.md) | The A1→C1 map and a weekly recap |
+| [0036](decisions/0036-mascot-uli.md) | Mascot: Üli |
+| [0037](decisions/0037-siri-shortcuts.md) | Siri and Shortcuts |
+| [0038](decisions/0038-sprint-live-activity.md) | A Live Activity for the running sprint |
+| [0039](decisions/0039-app-language.md) | App language: Indonesian by default, English as an option |
+| [0040](decisions/0040-ipad-and-mac.md) | iPad, and Mac as "Designed for iPad" |
+| [0041](decisions/0041-watch-and-carplay-later.md) | Apple Watch and CarPlay: not now |
+| [0042](decisions/0042-content-beyond-a1.md) | Content beyond A1 arrives one stage ahead |
