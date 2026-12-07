@@ -126,3 +126,65 @@ extension LaunchUITests {
         XCTAssertTrue(app.buttons["home.input"].label.contains("Folge 4–6"), app.buttons["home.input"].label)
     }
 }
+
+extension LaunchUITests {
+    /// A minimal pair: hear one word, tap one of two, see which was played (0028).
+    @MainActor
+    func testMinimalPairShowsWhatWasPlayed() {
+        let app = launch(["-pairFirst", "YES"])
+        let first = app.buttons["pair.0"]
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["pair.1"].exists)
+        first.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["pair.result"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 4), "a pair never comes back")
+    }
+
+    /// Output: write the sentence from Indonesian; a different but right answer can be accepted (0029).
+    @MainActor
+    func testOutputSentenceCanBeAccepted() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-seedKnown", "8"]
+        app.launch()
+        let output = app.buttons["home.output"]
+        XCTAssertTrue(output.waitForExistence(timeout: 5))
+        output.tap()
+        let field = app.textFields["answer.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("Hallo, ich bin hier neu\n")
+        let accept = app.buttons["output.accept"]
+        XCTAssertTrue(accept.waitForExistence(timeout: 3))
+        accept.tap()
+        XCTAssertTrue(app.staticTexts["2 / 8"].waitForExistence(timeout: 3), "accepted, so it does not come back")
+    }
+
+    /// Fluency: known words, fast; the beat shows the pace (0030).
+    @MainActor
+    func testFluencyRunEndsWithPace() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-seedKnown", "5"]
+        app.launch()
+        let fluency = app.buttons["home.fluency"]
+        XCTAssertTrue(fluency.waitForExistence(timeout: 5))
+        fluency.tap()
+        let bisa = app.buttons["answer.bisa"]
+        for _ in 0..<5 {
+            XCTAssertTrue(bisa.waitForExistence(timeout: 3))
+            bisa.tap()
+        }
+        let note = app.staticTexts["beat.note"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertTrue(note.label.contains("kartu/menit"), note.label)
+    }
+
+    /// Without known words, fluency waits and says why.
+    @MainActor
+    func testFluencyNeedsKnownWords() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let fluency = app.buttons["home.fluency"]
+        XCTAssertTrue(fluency.waitForExistence(timeout: 5))
+        XCTAssertFalse(fluency.isEnabled)
+    }
+}

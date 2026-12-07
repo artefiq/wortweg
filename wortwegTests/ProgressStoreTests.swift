@@ -11,10 +11,14 @@ struct ProgressStoreTests {
     let container = ProgressStore.container(inMemory: true)
     let now = Date(timeIntervalSince1970: 1_800_000_000)
 
-    @Test("a fresh store offers new cards in deck order")
+    @Test("a fresh store offers new cards in deck order, with one minimal pair in the middle")
     func freshQueue() {
         let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
-        #expect(store.nextSprint(at: now).map(\.id) == SampleDeck.a1.map(\.id))
+        let sprint = store.nextSprint(at: now)
+        #expect(sprint.filter { !$0.isPairSlot }.map(\.id) == SampleDeck.a1.map(\.id))
+        #expect(sprint.filter(\.isPairSlot).count == 1)
+        #expect(sprint[sprint.count / 2].isPairSlot)
+        #expect(store.pairQuestion != nil)
     }
 
     @Test("answers are scheduled, logged and survive a reload")
@@ -148,5 +152,43 @@ struct ProgressStoreTests {
 
         let reloaded = ProgressStore(context: container.mainContext, deck: SampleDeck.a1, defaults: freshDefaults())
         #expect(reloaded.capturedForDictation(at: tomorrow).map(\.sentenceDE) == ["Wo ist der Bahnhof?"])
+    }
+
+    @Test("pair answers are saved and steer the next pair")
+    func pairs() throws {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        _ = store.nextSprint(at: now)
+        let question = try #require(store.pairQuestion)
+        store.recordPair(question, correct: true, at: now)
+        let reloaded = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        #expect(reloaded.pairHistory.map(\.pairID) == [question.pair.id])
+        _ = reloaded.nextSprint(at: now)
+        #expect(reloaded.pairQuestion?.pair.contrast != question.pair.contrast, "contrasts take turns")
+    }
+
+    @Test("output picks met cards and remembers what was written; it never touches the schedule")
+    func output() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        #expect(store.outputSprint().isEmpty)
+        store.record(SampleDeck.a1[0], rating: .good, at: now)
+        store.record(SampleDeck.a1[1], rating: .good, at: now)
+        #expect(store.outputSprint().map(\.id) == ["zug", "wohnung"])
+        let before = store.states
+        store.recordOutput(SampleDeck.a1[0], score: 1, at: now)
+        #expect(store.states == before)
+        #expect(store.outputSprint().map(\.id) == ["wohnung", "zug"])
+    }
+
+    @Test("fluency waits for five known words; the best pace survives a reload")
+    func fluency() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        #expect(store.fluencySprint().isEmpty)
+        #if DEBUG
+            store.seedKnown(5, at: now)
+            #expect(store.fluencySprint().count == 5)
+        #endif
+        #expect(store.recordPace(12.5, at: now))
+        #expect(!store.recordPace(10, at: now))
+        #expect(ProgressStore(context: container.mainContext, deck: SampleDeck.a1).bestPace == 12.5)
     }
 }
