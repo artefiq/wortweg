@@ -139,6 +139,9 @@ public enum AnswerMode: Sendable, Equatable {
     case recognize
     /// Day-interval reviews: see the Indonesian, type the German.
     case produce
+    /// The card's example sentence is heard and typed in full (0026). Chosen by the sprint
+    /// builder, never by phase, so `for(_:)` never returns it.
+    case dictate
 
     public static func `for`(_ state: ReviewState?) -> AnswerMode {
         switch state?.phase ?? .new {

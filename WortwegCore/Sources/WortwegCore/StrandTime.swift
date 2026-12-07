@@ -24,6 +24,8 @@ public enum Strand: String, CaseIterable, Sendable {
 public struct StrandTime: Sendable, Equatable {
     /// Longest a single card can count. Past this the learner has most likely put the phone down.
     public static let cardCap: TimeInterval = 60
+    /// A dictation is a whole sentence, often replayed, so it may count for longer.
+    public static let dictationCap: TimeInterval = 120
 
     private var store: [Strand: TimeInterval]
 
@@ -46,8 +48,8 @@ public struct StrandTime: Sendable, Equatable {
         store[strand, default: 0] += seconds
     }
 
-    /// Time a card counts for: from when it appeared to when it was answered, at most `cardCap`.
-    public static func cardSeconds(shownAt: Date, answeredAt: Date) -> TimeInterval {
-        min(max(answeredAt.timeIntervalSince(shownAt), 0), cardCap)
+    /// Time a card counts for: from when it appeared to when it was answered, at most `cap`.
+    public static func cardSeconds(shownAt: Date, answeredAt: Date, cap: TimeInterval = cardCap) -> TimeInterval {
+        min(max(answeredAt.timeIntervalSince(shownAt), 0), cap)
     }
 }
