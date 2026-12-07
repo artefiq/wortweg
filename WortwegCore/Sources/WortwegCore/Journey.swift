@@ -19,22 +19,23 @@ public enum Level: String, CaseIterable, Sendable, Codable {
     /// Months in the plan, e.g. "Bulan 1–2".
     public var months: String {
         switch self {
-        case .a1: "Bulan 1–2"
-        case .a2: "Bulan 3–4"
-        case .b1: "Bulan 5–8"
-        case .b2: "Bulan 9–13"
-        case .c1: "Bulan 14–20"
+        case .a1: String(localized: "Bulan 1–2", bundle: .module)
+        case .a2: String(localized: "Bulan 3–4", bundle: .module)
+        case .b1: String(localized: "Bulan 5–8", bundle: .module)
+        case .b2: String(localized: "Bulan 9–13", bundle: .module)
+        case .c1: String(localized: "Bulan 14–20", bundle: .module)
         }
     }
 
     /// What the level is for, in Indonesian.
     public var goal: String {
         switch self {
-        case .a1: "Memperkenalkan diri, belanja, tanya jalan, naik kendaraan umum"
-        case .a2: "Percakapan sederhana tentang pengalaman dan rencana"
-        case .b1: "Berpendapat, menulis email formal, ikut rapat sederhana"
-        case .b2: "Rapat dan diskusi teknis, berita dan podcast, teks argumentatif"
-        case .c1: "Bahasa Jerman luwes di kerja dan publik, teks panjang, makna tersirat"
+        case .a1: String(localized: "Memperkenalkan diri, belanja, tanya jalan, naik kendaraan umum", bundle: .module)
+        case .a2: String(localized: "Percakapan sederhana tentang pengalaman dan rencana", bundle: .module)
+        case .b1: String(localized: "Berpendapat, menulis email formal, ikut rapat sederhana", bundle: .module)
+        case .b2: String(localized: "Rapat dan diskusi teknis, berita dan podcast, teks argumentatif", bundle: .module)
+        case .c1:
+            String(localized: "Bahasa Jerman luwes di kerja dan publik, teks panjang, makna tersirat", bundle: .module)
         }
     }
 

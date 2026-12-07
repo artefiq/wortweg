@@ -184,7 +184,7 @@ struct ReminderTests {
     @Test("no message when nothing waits")
     func message() {
         #expect(Reminder.message(waiting: 0) == nil)
-        #expect(Reminder.message(waiting: 12)?.hasPrefix("12 kartu") == true)
+        #expect(Reminder.message(waiting: 12)?.hasPrefix("12 ") == true, "the count leads, in either language")
     }
 
     @Test("the widget counts cards coming due and a new day's new cards")

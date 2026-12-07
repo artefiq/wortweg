@@ -1,0 +1,126 @@
+{
+  "sourceLanguage": "id",
+  "strings": {
+    "%lld kartu menunggu. Satu sprint, 3 menit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cards waiting. One sprint, 3 minutes."
+          }
+        }
+      }
+    },
+    "1 kartu menunggu. Satu sprint, 3 menit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 card waiting. One sprint, 3 minutes."
+          }
+        }
+      }
+    },
+    "Bahasa Jerman luwes di kerja dan publik, teks panjang, makna tersirat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluent German at work and in public, long texts, implied meaning"
+          }
+        }
+      }
+    },
+    "Berpendapat, menulis email formal, ikut rapat sederhana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give opinions, write formal emails, join simple meetings"
+          }
+        }
+      }
+    },
+    "Bulan 14–20": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months 14–20"
+          }
+        }
+      }
+    },
+    "Bulan 1–2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months 1–2"
+          }
+        }
+      }
+    },
+    "Bulan 3–4": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months 3–4"
+          }
+        }
+      }
+    },
+    "Bulan 5–8": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months 5–8"
+          }
+        }
+      }
+    },
+    "Bulan 9–13": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months 9–13"
+          }
+        }
+      }
+    },
+    "Memperkenalkan diri, belanja, tanya jalan, naik kendaraan umum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce yourself, shop, ask the way, take public transport"
+          }
+        }
+      }
+    },
+    "Percakapan sederhana tentang pengalaman dan rencana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple conversations about experiences and plans"
+          }
+        }
+      }
+    },
+    "Rapat dan diskusi teknis, berita dan podcast, teks argumentatif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meetings and technical talks, news and podcasts, argumentative texts"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

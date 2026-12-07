@@ -37,7 +37,8 @@ public enum Reminder {
     public static func message(waiting: Int) -> String? {
         guard waiting > 0 else { return nil }
         return waiting == 1
-            ? "1 kartu menunggu. Satu sprint, 3 menit." : "\(waiting) kartu menunggu. Satu sprint, 3 menit."
+            ? String(localized: "1 kartu menunggu. Satu sprint, 3 menit.", bundle: .module)
+            : String(localized: "\(waiting) kartu menunggu. Satu sprint, 3 menit.", bundle: .module)
     }
 }
 
