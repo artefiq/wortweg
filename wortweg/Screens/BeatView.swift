@@ -19,11 +19,18 @@ struct BeatView: View {
 
     private var ink: Color { flood?.ink ?? Palette.ink }
     private var ground: Color { flood?.ground ?? Palette.ground }
+    /// Proud on a record or a clean sprint, happy when most were right.
+    private var mood: Mascot.Mood {
+        if note?.contains("Rekor") == true || (total > 0 && correct == total) { return .proud }
+        return correct * 3 >= total * 2 ? .happy : .idle
+    }
     private static let autoContinue: Duration = .milliseconds(3600)
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Spacer()
+            Mascot(mood: mood, size: 56)
+                .padding(.bottom, Spacing.s)
             Text("+\(shownXP)")
                 .font(.display(150))
                 .kerning(-6)

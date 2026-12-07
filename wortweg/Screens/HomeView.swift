@@ -30,6 +30,8 @@ struct HomeView: View {
     /// Output and fluency practice (0029, 0030).
     var practice: [PracticeKey] = []
     var onSettings: () -> Void = {}
+    /// Opens the A1→C1 map with the theme units (0033, 0035).
+    var onJourney: () -> Void = {}
     let onStart: () -> Void
 
     private var canStart: Bool { !queue.next(1).isEmpty }
@@ -38,6 +40,14 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: Spacing.s) {
                 StrandBars(time: time)
+                Button(action: onJourney) {
+                    Image(systemName: "map.fill")
+                        .font(.system(size: 17, weight: .black))
+                        .frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Jalan")
+                .accessibilityIdentifier("home.journey")
                 Button(action: onSettings) {
                     Image(systemName: "gearshape.fill")
                         .font(.system(size: 17, weight: .black))
@@ -53,9 +63,14 @@ struct HomeView: View {
                 .kerning(-8)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-            Text(queue.waitingCount > 0 ? "Karten\nwarten." : "Alles\nerledigt.")
-                .font(.display(56))
-                .kerning(-2)
+            HStack(alignment: .bottom, spacing: Spacing.s) {
+                Text(queue.waitingCount > 0 ? "Karten\nwarten." : "Alles\nerledigt.")
+                    .font(.display(56))
+                    .kerning(-2)
+                Spacer(minLength: 0)
+                Mascot(mood: canStart ? .idle : .sleepy, size: 56)
+                    .padding(.bottom, Spacing.xs)
+            }
             Text(caption)
                 .font(.label(17))
                 .padding(.top, Spacing.s)

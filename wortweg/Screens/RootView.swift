@@ -14,6 +14,8 @@ struct RootView: View {
     /// Shown on the beat after a fluency sprint: the pace and whether it is a record.
     @State private var beatNote: String?
     @State private var showsSettings = false
+    @State private var showsJourney = false
+    @State private var recap: WeeklyRecap?
     @Environment(ProgressStore.self) private var store
     @State private var flood: Palette.Flood?
     @State private var floodOrigin: CGPoint = .zero
@@ -38,7 +40,12 @@ struct RootView: View {
             // Leaving the app is when the widget and tomorrow's reminder must be right (0031).
             if phase == .background { Task { await store.refreshNudges() } }
         }
-        .onAppear { Speaker.shared.baseSpeed = store.speechSpeed }
+        .onAppear {
+            Speaker.shared.baseSpeed = store.speechSpeed
+            recap = store.recapToShow()
+        }
+        .fullScreenCover(isPresented: $showsJourney) { JourneyView() }
+        .sheet(item: $recap) { recap in RecapView(recap: recap) }
         .sheet(isPresented: $showsSettings) {
             SettingsView().presentationDetents([.medium])
         }
@@ -56,6 +63,7 @@ struct RootView: View {
                 onInput: { go(.input) },
                 practice: practiceKeys,
                 onSettings: { showsSettings = true },
+                onJourney: { showsJourney = true },
                 onStart: { start(.cards) })
         case .run:
             RunView(
