@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Full gate: everything, including app and UI tests on the simulator.
+exec "$(git rev-parse --show-toplevel)/scripts/test.sh" full
