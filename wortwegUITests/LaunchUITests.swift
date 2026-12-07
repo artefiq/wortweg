@@ -2,9 +2,17 @@ import XCTest
 
 final class LaunchUITests: XCTestCase {
     @MainActor
-    func testLaunchShowsHome() {
+    func testStartAndAnswerACard() {
         let app = XCUIApplication()
         app.launch()
-        XCTAssertTrue(app.staticTexts["Wortweg"].waitForExistence(timeout: 5))
+
+        let los = app.buttons["home.los"]
+        XCTAssertTrue(los.waitForExistence(timeout: 5))
+        los.tap()
+
+        let bisa = app.buttons["answer.bisa"]
+        XCTAssertTrue(bisa.waitForExistence(timeout: 5))
+        bisa.tap()
+        XCTAssertTrue(app.staticTexts["2 / 8"].waitForExistence(timeout: 3))
     }
 }
