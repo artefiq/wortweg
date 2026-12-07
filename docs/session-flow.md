@@ -36,10 +36,10 @@ stateDiagram-v2
 | New card (encode) | See + hear, type it; the word fades as you type | Checker: right → Good, wrong → Again |
 | 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi | Bisa Good · Lagi Again |
 | Day review (produce) | Read the Indonesian, type the German with its article | Checker: correct Good · typo or lowercase noun Hard · wrong Again |
-| Dictation | Listen, type, see word diff | % words correct per speed |
+| Dictation (last item of a sprint, once a card has graduated) | Listen at the ladder speed, type the sentence, see each word marked | % of words right; ≥ 90% counts as known, 100% locks in. Not an FSRS rating ([0026](decisions/0026-dictation.md)) |
 | Minimal pair | Hear one word, tap one of two | correct / wrong |
 
-Why: [0005](decisions/0005-answer-modes.md), [0006](decisions/0006-no-countdown-timers.md), [0023](decisions/0023-typed-answers.md).
+Why: [0005](decisions/0005-answer-modes.md), [0006](decisions/0006-no-countdown-timers.md), [0023](decisions/0023-typed-answers.md), [0026](decisions/0026-dictation.md).
 
 ## Input strand
 

@@ -60,6 +60,6 @@ SF Pro, system font. Display text uses **Black weight, expanded width**; body an
 | Swipe crosses threshold | Rigid tick going past 96 pt, soft tick coming back ([0024](decisions/0024-swipe-to-answer.md)) | none |
 | Card graduates | Rising "click-click" | soft pop |
 | Sprint done | Short celebration burst | fanfare (short) |
-| 100% dictation | Words "lock in" one tick each | per-word click |
+| 100% dictation | Words "lock in" one light tick each, 60 ms apart, up to 12 ([0026](decisions/0026-dictation.md)) | per-word click |
 
 Sounds respect the silent switch and can be turned off. German audio always plays on headphones. Why: [0015](decisions/0015-native-feel-rules.md).
