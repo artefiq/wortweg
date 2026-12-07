@@ -55,3 +55,4 @@
 | [0041](decisions/0041-watch-and-carplay-later.md) | Apple Watch and CarPlay: not now |
 | [0042](decisions/0042-content-beyond-a1.md) | Content beyond A1 arrives one stage ahead |
 | [0043](decisions/0043-app-script-sandbox-off.md) | Script sandboxing off for the app target |
+| [0044](decisions/0044-voice-quality-note.md) | Settings says which German voice speaks |

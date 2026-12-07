@@ -1121,6 +1121,36 @@
         }
       }
     },
+    "Suara: %@ · Enhanced": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice: %@ · Enhanced"
+          }
+        }
+      }
+    },
+    "Suara: %@ · Premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice: %@ · Premium"
+          }
+        }
+      }
+    },
+    "Suara: %@ · standar, terdengar seperti robot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice: %@ · basic, sounds robotic"
+          }
+        }
+      }
+    },
     "Tahan untuk bicara": {
       "localizations": {
         "en": {
@@ -1287,6 +1317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repeat"
+          }
+        }
+      }
+    },
+    "Unduh suara Jerman Premium di Pengaturan iPhone › Aksesibilitas › Konten Lisan › Suara › Jerman, lalu buka ulang Wortweg.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download a Premium German voice in iPhone Settings › Accessibility › Spoken Content › Voices › German, then reopen Wortweg."
           }
         }
       }

@@ -1,7 +1,7 @@
 import SwiftUI
 import WortwegCore
 
-/// The few settings there are (0031, 0032, 0039): the daily reminder, the voice speed and the
+/// The few settings there are (0031, 0032, 0039, 0044): the daily reminder, the voice speed and the
 /// app's language.
 /// A sheet, not a screen: nothing here is part of learning.
 struct SettingsView: View {
@@ -42,6 +42,7 @@ struct SettingsView: View {
                     .font(.label(15))
                     .opacity(0.7)
                     .fixedSize(horizontal: false, vertical: true)
+                voice
             }
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -90,6 +91,30 @@ struct SettingsView: View {
         .background(Palette.ground)
         .sensoryFeedback(.selection, trigger: store.speechSpeed)
         .sensoryFeedback(.selection, trigger: language)
+    }
+
+    /// Which German voice speaks, and how to get a better one when it is the basic one (0044).
+    private var voice: some View {
+        let speaker = Speaker.shared
+        let name = speaker.voiceName
+        return VStack(alignment: .leading, spacing: Spacing.xxs) {
+            switch speaker.quality {
+            case .premium:
+                Text("Suara: \(name) · Premium").font(.label(15)).opacity(0.7)
+            case .enhanced:
+                Text("Suara: \(name) · Enhanced").font(.label(15)).opacity(0.7)
+            case .basic:
+                Text("Suara: \(name) · standar, terdengar seperti robot").font(.displayBold(15))
+                Text(
+                    "Unduh suara Jerman Premium di Pengaturan iPhone › Aksesibilitas › Konten Lisan › Suara › Jerman, lalu buka ulang Wortweg."
+                )
+                .font(.label(15))
+                .opacity(0.7)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("settings.voice")
     }
 
     private var speed: Binding<Double> {

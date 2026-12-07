@@ -221,3 +221,19 @@ extension LaunchUITests {
         XCTAssertTrue(app.staticTexts["4 / 9"].waitForExistence(timeout: 3), "a miss comes back at the end")
     }
 }
+
+extension LaunchUITests {
+    /// Settings names the German voice in use, so a robotic basic voice can be swapped (0044).
+    @MainActor
+    func testSettingsNamesTheVoice() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting"]
+        app.launch()
+        let settings = app.buttons["home.settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        let voice = app.descendants(matching: .any)["settings.voice"]
+        XCTAssertTrue(voice.waitForExistence(timeout: 3))
+        XCTAssertTrue(voice.label.hasPrefix("Suara: "), voice.label)
+    }
+}

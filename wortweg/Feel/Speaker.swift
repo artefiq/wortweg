@@ -17,6 +17,20 @@ final class Speaker {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
     }
 
+    /// How good the German voice in use is (0044). Basic means no Enhanced or Premium voice
+    /// is downloaded, which is what makes it sound robotic.
+    enum Quality { case basic, enhanced, premium }
+
+    var quality: Quality {
+        switch voice?.quality {
+        case .premium: .premium
+        case .enhanced: .enhanced
+        default: .basic
+        }
+    }
+
+    var voiceName: String { voice?.name ?? "—" }
+
     /// The learner's voice speed from Settings, applied to everything but dictation (0032).
     var baseSpeed: Double = 1
 
