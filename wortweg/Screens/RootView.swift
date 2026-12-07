@@ -1,0 +1,85 @@
+import SwiftUI
+import WortwegCore
+
+/// Owns the run: which screen is showing, the current sprint and the colour flood.
+struct RootView: View {
+    enum Screen { case home, run, beat }
+
+    @State private var screen: Screen = .home
+    @State private var sprint = Sprint(cards: SampleDeck.a1)
+    @State private var flood: Palette.Flood?
+    @State private var floodOrigin: CGPoint = .zero
+    @State private var floodCount = 0
+    @State private var calmTask: Task<Void, Never>?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            Palette.ground.ignoresSafeArea()
+            FloodLayer(flood: flood, origin: floodOrigin).ignoresSafeArea()
+            content
+                .transition(.opacity.combined(with: .scale(scale: 0.97)))
+        }
+        .foregroundStyle(flood?.ink ?? Palette.ink)
+        .environment(\.flood, flood)
+        .animation(.easeOut(duration: 0.3), value: flood)
+    }
+
+    @ViewBuilder private var content: some View {
+        switch screen {
+        case .home:
+            HomeView(dueCount: SampleDeck.a1.count, onStart: start)
+        case .run:
+            RunView(
+                sprint: $sprint,
+                onMilestone: { origin in floodNow(at: origin, hold: .milliseconds(700)) },
+                onFinished: { origin in
+                    floodNow(at: origin, hold: nil)
+                    go(.beat)
+                },
+                onClose: goHome)
+        case .beat:
+            BeatView(
+                xp: sprint.xp, bestCombo: sprint.bestCombo, correct: sprint.correctCount,
+                total: sprint.cards.count, onContinue: start, onStop: goHome)
+        }
+    }
+
+    private func start() {
+        calm()
+        sprint = Sprint(cards: SampleDeck.a1)
+        go(.run)
+    }
+
+    private func goHome() {
+        calm()
+        go(.home)
+    }
+
+    private func go(_ next: Screen) {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.38, dampingFraction: 0.9)) { screen = next }
+    }
+
+    /// Floods the screen from `origin`; returns to calm after `hold` (stays when `hold` is nil).
+    private func floodNow(at origin: CGPoint, hold: Duration?) {
+        calmTask?.cancel()
+        floodOrigin = origin
+        flood = Palette.floods[floodCount % Palette.floods.count]
+        floodCount += 1
+        guard let hold else { return }
+        calmTask = Task {
+            try? await Task.sleep(for: hold + .milliseconds(340))
+            guard !Task.isCancelled else { return }
+            flood = nil
+        }
+    }
+
+    private func calm() {
+        calmTask?.cancel()
+        flood = nil
+    }
+}
+
+#Preview {
+    RootView()
+}

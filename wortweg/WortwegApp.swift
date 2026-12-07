@@ -4,7 +4,7 @@ import SwiftUI
 struct WortwegApp: App {
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RootView()
         }
     }
 }

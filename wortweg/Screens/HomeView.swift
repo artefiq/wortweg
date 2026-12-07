@@ -1,0 +1,83 @@
+import SwiftUI
+import WortwegCore
+
+/// One job: start learning. Giant count of waiting cards and one LOS button
+/// (docs/decisions/0004-home-screen.md).
+struct HomeView: View {
+    let dueCount: Int
+    let onStart: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            StrandBars(fractions: [0, 0, 0, 0])
+            Spacer(minLength: Spacing.m)
+            Text("\(dueCount)")
+                .font(.display(200))
+                .kerning(-8)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+            Text("Karten\nwarten.")
+                .font(.display(56))
+                .kerning(-2)
+            Text("\(dueCount) kartu siap diulang · 0 dari 90 menit")
+                .font(.label(17))
+                .padding(.top, Spacing.s)
+            Spacer(minLength: Spacing.m)
+            Button(action: onStart) {
+                HStack {
+                    Text("LOS").font(.display(32))
+                    Spacer()
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 28, weight: .black))
+                        .symbolEffect(.wiggle.right, options: .repeat(.periodic(delay: 1.2)))
+                }
+                .padding(.horizontal, Spacing.m)
+                .frame(height: 88)
+                .foregroundStyle(Palette.ground)
+                .background(Palette.ink, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            }
+            .buttonStyle(PressableButtonStyle())
+            .accessibilityIdentifier("home.los")
+        }
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.xs)
+        .padding(.bottom, Spacing.xs)
+    }
+}
+
+/// Today's four strands (form, input, output, fluency) as thin bars, widths by planned minutes.
+struct StrandBars: View {
+    let fractions: [Double]
+    private let weights: [Double] = [25, 25, 20, 20]
+
+    var body: some View {
+        GeometryReader { geo in
+            let gaps = Spacing.xs * Double(weights.count - 1)
+            let unit = (geo.size.width - gaps) / weights.reduce(0, +)
+            HStack(spacing: Spacing.xs) {
+                ForEach(weights.indices, id: \.self) { i in
+                    Capsule()
+                        .fill(.primary.opacity(0.18))
+                        .overlay(alignment: .leading) {
+                            Capsule().fill(.primary)
+                                .frame(width: unit * weights[i] * fractions[safe: i])
+                        }
+                        .frame(width: unit * weights[i])
+                }
+            }
+        }
+        .frame(height: 6)
+        .accessibilityElement()
+        .accessibilityLabel("Kemajuan hari ini")
+    }
+}
+
+extension Array where Element == Double {
+    fileprivate subscript(safe index: Int) -> Double {
+        indices.contains(index) ? self[index] : 0
+    }
+}
+
+#Preview {
+    HomeView(dueCount: 42, onStart: {})
+}
