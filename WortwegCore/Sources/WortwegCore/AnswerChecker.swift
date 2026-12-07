@@ -142,6 +142,10 @@ public enum AnswerMode: Sendable, Equatable {
     /// The card's example sentence is heard and typed in full (0026). Chosen by the sprint
     /// builder, never by phase, so `for(_:)` never returns it.
     case dictate
+    /// Hear one word of a minimal pair, tap which one (0028). Chosen by the sprint builder.
+    case discriminate
+    /// Output: read the Indonesian sentence, write it in German (0029). Chosen by the output run.
+    case translate
 
     public static func `for`(_ state: ReviewState?) -> AnswerMode {
         switch state?.phase ?? .new {

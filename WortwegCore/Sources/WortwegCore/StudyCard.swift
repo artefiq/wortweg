@@ -77,3 +77,13 @@ extension StudyCard {
 
     public var isCaptured: Bool { tags.contains("captured") }
 }
+
+extension StudyCard {
+    /// Stands in for a minimal-pair question inside a sprint (0028). The question itself
+    /// (which pair, which word is played) is kept by whoever built the sprint.
+    public static func pairSlot(id: String) -> StudyCard {
+        StudyCard(id: id, article: nil, word: "", gloss: "", sentenceDE: "", sentenceID: "", tags: ["pair"])
+    }
+
+    public var isPairSlot: Bool { tags.contains("pair") }
+}

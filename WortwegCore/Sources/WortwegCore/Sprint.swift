@@ -31,13 +31,15 @@ public struct Sprint: Sendable, Equatable {
     /// 1-based position for display, capped at the sprint length.
     public var position: Int { min(index + 1, cards.count) }
 
+    /// `requeues` false keeps a missed item from coming back, for items where a second try
+    /// right after seeing the answer tests nothing (a minimal pair, 0028).
     @discardableResult
-    public mutating func answer(knewIt: Bool) -> Outcome? {
+    public mutating func answer(knewIt: Bool, requeues: Bool = true) -> Outcome? {
         guard !isFinished else { return nil }
         let card = cards[index]
         index += 1
         guard knewIt else {
-            if repeated.insert(card.id).inserted { cards.append(card) }
+            if requeues, repeated.insert(card.id).inserted { cards.append(card) }
             combo = 0
             xp += Reward.xpForAgain
             return .again(xpGained: Reward.xpForAgain)
