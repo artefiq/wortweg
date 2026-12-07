@@ -13,6 +13,7 @@ struct RootView: View {
     @State private var sprintStartedAt = Date.now
     /// Shown on the beat after a fluency sprint: the pace and whether it is a record.
     @State private var beatNote: String?
+    @State private var beatRecord = false
     @State private var showsSettings = false
     @State private var showsJourney = false
     @State private var recap: WeeklyRecap?
@@ -29,6 +30,7 @@ struct RootView: View {
             Palette.ground.ignoresSafeArea()
             FloodLayer(flood: flood, origin: floodOrigin).ignoresSafeArea()
             content
+                .readableColumn()
                 .transition(.opacity.combined(with: .scale(scale: 0.97)))
         }
         .foregroundStyle(flood?.ink ?? Palette.ink)
@@ -63,10 +65,10 @@ struct RootView: View {
         .onChange(of: screen) { _, next in
             if next != .run { SprintLiveActivity.shared.end() }
         }
-        .fullScreenCover(isPresented: $showsJourney) { JourneyView() }
+        .fullScreenCover(isPresented: $showsJourney) { JourneyView().readableColumn().background(Palette.ground) }
         .sheet(item: $recap) { recap in RecapView(recap: recap) }
         .sheet(isPresented: $showsSettings) {
-            SettingsView().presentationDetents([.medium])
+            SettingsView().presentationDetents([.medium, .large])
         }
     }
 
@@ -121,7 +123,8 @@ struct RootView: View {
         case .beat:
             BeatView(
                 xp: sprint.xp, bestCombo: sprint.bestCombo, correct: sprint.correctCount,
-                total: sprint.cards.count, note: beatNote, onContinue: { start(kind) }, onStop: goHome)
+                total: sprint.cards.count, note: beatNote, isRecord: beatRecord, onContinue: { start(kind) },
+                onStop: goHome)
         }
     }
 
@@ -170,15 +173,16 @@ struct RootView: View {
         let time = store.strandTime()
         return [
             HomeView.PracticeKey(
-                kind: .output, title: "Tulis", icon: "pencil",
+                kind: .output, title: String(localized: "Tulis"), icon: "pencil",
                 detail: store.outputSprint().isEmpty
-                    ? "Belum ada kata" : "\(time.minutes(.output))/\(Strand.output.targetMinutes) mnt",
+                    ? String(localized: "Belum ada kata")
+                    : String(localized: "\(time.minutes(.output))/\(Strand.output.targetMinutes) mnt"),
                 isReady: !store.outputSprint().isEmpty, action: { start(.output) }),
             HomeView.PracticeKey(
-                kind: .fluency, title: "Kilat", icon: "bolt.fill",
+                kind: .fluency, title: String(localized: "Kilat"), icon: "bolt.fill",
                 detail: store.fluencySprint().isEmpty
-                    ? "Perlu \(FluencyPractice.minimumWords) kata hafal"
-                    : "\(time.minutes(.fluency))/\(Strand.fluency.targetMinutes) mnt",
+                    ? String(localized: "Perlu \(FluencyPractice.minimumWords) kata hafal")
+                    : String(localized: "\(time.minutes(.fluency))/\(Strand.fluency.targetMinutes) mnt"),
                 isReady: !store.fluencySprint().isEmpty, action: { start(.fluency) }),
         ]
     }
@@ -187,6 +191,7 @@ struct RootView: View {
         calm()
         kind = next
         beatNote = nil
+        beatRecord = false
         let cards: [StudyCard] =
             switch next {
             case .cards: store.nextSprint()
@@ -205,8 +210,10 @@ struct RootView: View {
         guard kind == .fluency else { return }
         let pace = FluencyPractice.pace(cards: sprint.cards.count, seconds: Date.now.timeIntervalSince(sprintStartedAt))
         let isBest = store.recordPace(pace)
-        let shown = pace.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "id_ID")))
-        beatNote = isBest ? "\(shown) kartu/menit\nRekor baru" : "\(shown) kartu/menit"
+        beatRecord = isBest
+        let shown = pace.formatted(.number.precision(.fractionLength(1)).locale(.app))
+        beatNote =
+            isBest ? String(localized: "\(shown) kartu/menit\nRekor baru") : String(localized: "\(shown) kartu/menit")
     }
 
     /// "+5 kata baru": raise today's limit and go straight into the new cards.

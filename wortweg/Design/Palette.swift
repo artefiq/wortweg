@@ -61,3 +61,11 @@ extension UIColor {
             alpha: 1)
     }
 }
+
+extension View {
+    /// Keeps a phone-shaped column on iPad and Mac (0040): lines stay short and the big type keeps
+    /// its weight instead of stretching across a 13-inch screen.
+    func readableColumn() -> some View {
+        frame(maxWidth: 640).frame(maxWidth: .infinity)
+    }
+}

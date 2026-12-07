@@ -3,7 +3,7 @@ import XCTest
 final class LaunchUITests: XCTestCase {
     fileprivate func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"] + extra
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting"] + extra
         app.launch()
         let los = app.buttons["home.los"]
         XCTAssertTrue(los.waitForExistence(timeout: 5))
@@ -64,7 +64,7 @@ extension LaunchUITests {
     @MainActor
     func testStrandBarsNameThemselvesOnTap() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"]
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting"]
         app.launch()
         let bars = app.descendants(matching: .any)["home.strands"]
         XCTAssertTrue(bars.waitForExistence(timeout: 5))
@@ -108,7 +108,7 @@ extension LaunchUITests {
     @MainActor
     func testInputRoundTrip() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"]
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting"]
         app.launch()
         let input = app.buttons["home.input"]
         XCTAssertTrue(input.waitForExistence(timeout: 5))
@@ -144,7 +144,7 @@ extension LaunchUITests {
     @MainActor
     func testOutputSentenceCanBeAccepted() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting", "-seedKnown", "8"]
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting", "-seedKnown", "8"]
         app.launch()
         let output = app.buttons["home.output"]
         XCTAssertTrue(output.waitForExistence(timeout: 5))
@@ -162,7 +162,7 @@ extension LaunchUITests {
     @MainActor
     func testFluencyRunEndsWithPace() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting", "-seedKnown", "5"]
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting", "-seedKnown", "5"]
         app.launch()
         let fluency = app.buttons["home.fluency"]
         XCTAssertTrue(fluency.waitForExistence(timeout: 5))
@@ -181,7 +181,7 @@ extension LaunchUITests {
     @MainActor
     func testFluencyNeedsKnownWords() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"]
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting"]
         app.launch()
         let fluency = app.buttons["home.fluency"]
         XCTAssertTrue(fluency.waitForExistence(timeout: 5))
@@ -194,7 +194,7 @@ extension LaunchUITests {
     @MainActor
     func testUnitDrillsFromTheMap() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"]
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting"]
         app.launch()
         let journey = app.buttons["home.journey"]
         XCTAssertTrue(journey.waitForExistence(timeout: 5))

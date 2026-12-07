@@ -38,7 +38,7 @@ final class Shadower {
         state = .preparing
         do {
             guard await Self.requestPermission() else {
-                return state = .failed("Izinkan mikrofon dan pengenalan suara di Pengaturan iPhone.")
+                return state = .failed(String(localized: "Izinkan mikrofon dan pengenalan suara di Pengaturan iPhone."))
             }
             let module: any SpeechModule
             let stream: Task<String, Error>
@@ -84,7 +84,7 @@ final class Shadower {
             state = .listening
         } catch {
             await reset()
-            state = .failed("Tidak bisa mendengar di perangkat ini.")
+            state = .failed(String(localized: "Tidak bisa mendengar di perangkat ini."))
         }
     }
 

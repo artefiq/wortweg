@@ -150,10 +150,14 @@ struct HomeView: View {
     }
 
     private var caption: String {
-        if canStart && queue.waitingCount == 0 { return "Beberapa kartu bisa diulang lebih awal" }
-        if !canStart { return offerMore ? "Selesai · kamu sedang lancar" : "Selesai untuk hari ini · kembali besok" }
-        let counts = "\(queue.due.count) ulangan · \(queue.fresh.count) kata baru"
-        return slowedDown ? counts + "\nKata baru dikurangi dulu sampai ulangan beres" : counts
+        if canStart && queue.waitingCount == 0 { return String(localized: "Beberapa kartu bisa diulang lebih awal") }
+        if !canStart {
+            return offerMore
+                ? String(localized: "Selesai · kamu sedang lancar")
+                : String(localized: "Selesai untuk hari ini · kembali besok")
+        }
+        let counts = String(localized: "\(queue.due.count) ulangan · \(queue.fresh.count) kata baru")
+        return slowedDown ? counts + String(localized: "\nKata baru dikurangi dulu sampai ulangan beres") : counts
     }
 }
 
@@ -205,7 +209,7 @@ struct StrandBars: View {
         .accessibilityElement()
         .accessibilityLabel("Hari ini")
         .accessibilityValue(
-            Strand.allCases.map { "\($0.title) \(time.minutes($0)) dari \($0.targetMinutes) menit" }
+            Strand.allCases.map { String(localized: "\($0.title) \(time.minutes($0)) dari \($0.targetMinutes) menit") }
                 .joined(separator: ", ")
         )
         .accessibilityIdentifier("home.strands")
@@ -228,10 +232,10 @@ extension Strand {
     /// Indonesian names from the home-screen decision (0004).
     var title: String {
         switch self {
-        case .form: "Bentuk"
-        case .input: "Input"
-        case .output: "Output"
-        case .fluency: "Lancar"
+        case .form: String(localized: "Bentuk")
+        case .input: String(localized: "Input")
+        case .output: String(localized: "Output")
+        case .fluency: String(localized: "Lancar")
         }
     }
 }

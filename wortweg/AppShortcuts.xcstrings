@@ -1,0 +1,76 @@
+{
+  "sourceLanguage": "id",
+  "strings": {
+    "${applicationName} cards": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} cards"
+          }
+        }
+      }
+    },
+    "Fast round in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast round in ${applicationName}"
+          }
+        }
+      }
+    },
+    "How many ${applicationName} cards are waiting": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many ${applicationName} cards are waiting"
+          }
+        }
+      }
+    },
+    "Open the ${applicationName} map": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the ${applicationName} map"
+          }
+        }
+      }
+    },
+    "Start ${applicationName} fluency": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start ${applicationName} fluency"
+          }
+        }
+      }
+    },
+    "Start a ${applicationName} sprint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a ${applicationName} sprint"
+          }
+        }
+      }
+    },
+    "Study with ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study with ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -183,8 +183,10 @@ struct DrillView: View {
                 .accessibilityIdentifier("drill.score")
             Text(
                 run.score >= Units.masteredAt
-                    ? (newlyMastered ? "Dikuasai! Titik ini terisi di peta." : "Masih dikuasai.")
-                    : "Benar di percobaan pertama. \(Int(Units.masteredAt * 100))% untuk menguasai."
+                    ? (newlyMastered
+                        ? String(localized: "Dikuasai! Titik ini terisi di peta.")
+                        : String(localized: "Masih dikuasai."))
+                    : String(localized: "Benar di percobaan pertama. \(Int(Units.masteredAt * 100))% untuk menguasai.")
             )
             .font(.label(17))
             Spacer()

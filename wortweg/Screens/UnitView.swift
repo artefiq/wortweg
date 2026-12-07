@@ -35,8 +35,12 @@ struct UnitView: View {
                 .buttonStyle(KeyButtonStyle(face: Palette.ink, ink: Palette.ground))
                 .accessibilityIdentifier("unit.drill")
                 HStack(spacing: Spacing.s) {
-                    secondaryKey("Shadowing", icon: "waveform", id: "unit.shadow") { shadowing = true }
-                    secondaryKey("Tulis bebas", icon: "pencil.line", id: "unit.write") { writing = true }
+                    secondaryKey(String(localized: "Shadowing"), icon: "waveform", id: "unit.shadow") {
+                        shadowing = true
+                    }
+                    secondaryKey(String(localized: "Tulis bebas"), icon: "pencil.line", id: "unit.write") {
+                        writing = true
+                    }
                 }
             }
             .padding(.horizontal, Spacing.s)
@@ -44,10 +48,12 @@ struct UnitView: View {
         }
         .background(Palette.ground)
         .fullScreenCover(isPresented: $drilling) {
-            DrillView(point: unit.grammar)
+            DrillView(point: unit.grammar).readableColumn().background(Palette.ground)
         }
-        .fullScreenCover(isPresented: $writing) { WriteView(unit: unit) }
-        .fullScreenCover(isPresented: $shadowing) { ShadowView(lines: unit.dialogue + unit.grammar.examples) }
+        .fullScreenCover(isPresented: $writing) { WriteView(unit: unit).readableColumn().background(Palette.ground) }
+        .fullScreenCover(isPresented: $shadowing) {
+            ShadowView(lines: unit.dialogue + unit.grammar.examples).readableColumn().background(Palette.ground)
+        }
     }
 
     private func secondaryKey(_ title: String, icon: String, id: String, action: @escaping () -> Void) -> some View {

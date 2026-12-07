@@ -1,13 +1,15 @@
 import SwiftUI
 import WortwegCore
 
-/// The few settings there are (0031, 0032): the daily reminder and the voice speed.
+/// The few settings there are (0031, 0032, 0039): the daily reminder, the voice speed and the
+/// app's language.
 /// A sheet, not a screen: nothing here is part of learning.
 struct SettingsView: View {
     @Environment(ProgressStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var denied = false
+    @State private var language = AppLanguage.chosen
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
@@ -39,6 +41,7 @@ struct SettingsView: View {
                 Text("Untuk kata dan kalimat. Diktat punya tangganya sendiri.")
                     .font(.label(15))
                     .opacity(0.7)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -49,15 +52,36 @@ struct SettingsView: View {
                 .accessibilityIdentifier("settings.reminders")
                 Text(
                     denied
-                        ? "Notifikasi dimatikan di Pengaturan iPhone."
-                        : "Satu pesan di jam kamu biasa belajar, hanya kalau ada kartu menunggu."
+                        ? String(localized: "Notifikasi dimatikan di Pengaturan iPhone.")
+                        : String(localized: "Satu pesan di jam kamu biasa belajar, hanya kalau ada kartu menunggu.")
                 )
                 .font(.label(15))
                 .opacity(0.7)
+                .fixedSize(horizontal: false, vertical: true)
                 if denied, let url = URL(string: UIApplication.openSettingsURLString) {
                     Button("Buka Pengaturan iPhone") { openURL(url) }
                         .font(.displayBold(15))
                 }
+            }
+
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text("Bahasa aplikasi").font(.label(17))
+                Picker("Bahasa aplikasi", selection: $language) {
+                    ForEach(AppLanguage.allCases, id: \.self) { language in
+                        Text(verbatim: language.name).tag(language)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("settings.language")
+                .onChange(of: language) { _, chosen in AppLanguage.chosen = chosen }
+                Text(
+                    language == AppLanguage.current
+                        ? String(localized: "Arti kata tetap bahasa Indonesia.")
+                        : String(localized: "Berlaku saat aplikasi dibuka lagi. Arti kata tetap bahasa Indonesia.")
+                )
+                .font(.label(15))
+                .opacity(0.7)
+                .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
         }
@@ -65,6 +89,7 @@ struct SettingsView: View {
         .foregroundStyle(Palette.ink)
         .background(Palette.ground)
         .sensoryFeedback(.selection, trigger: store.speechSpeed)
+        .sensoryFeedback(.selection, trigger: language)
     }
 
     private var speed: Binding<Double> {

@@ -39,7 +39,10 @@ struct JourneyView: View {
         return VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("Jalan ke C1").font(.display(40)).kerning(-2)
             Text(
-                "\(known) kata hafal · \(store.totalHours().formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "id_ID")))) jam belajar"
+                String(
+                    localized:
+                        "\(known) kata hafal · \(store.totalHours().formatted(.number.precision(.fractionLength(1)))) jam belajar"
+                )
             )
             .font(.label(17))
             .accessibilityIdentifier("journey.summary")

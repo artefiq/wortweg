@@ -127,7 +127,9 @@ struct WriteView: View {
         do {
             let result = try await Corrector.correct(text, task: unit.writing)
             guard result.isTrustworthy else {
-                failed = "Koreksinya tidak bisa dipercaya kali ini (model menerjemahkan, bukan mengoreksi). Coba lagi."
+                failed = String(
+                    localized:
+                        "Koreksinya tidak bisa dipercaya kali ini (model menerjemahkan, bukan mengoreksi). Coba lagi.")
                 return
             }
             store.addStudy(min(Date.now.timeIntervalSince(openedAt), Self.cap), to: .output)
@@ -137,7 +139,8 @@ struct WriteView: View {
         } catch {
             failed =
                 Corrector.isAvailable
-                ? "Koreksi gagal. Coba lagi sebentar." : "Koreksi butuh Apple Intelligence di perangkat ini."
+                ? String(localized: "Koreksi gagal. Coba lagi sebentar.")
+                : String(localized: "Koreksi butuh Apple Intelligence di perangkat ini.")
         }
     }
 }

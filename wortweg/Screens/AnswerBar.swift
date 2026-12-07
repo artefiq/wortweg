@@ -107,21 +107,21 @@ struct AnswerBar: View {
     static func feedback(for dictation: Dictation.Result) -> Feedback {
         let message =
             dictation.isPerfect
-            ? "Sempurna"
+            ? String(localized: "Sempurna")
             : dictation.score == 1
-                ? "Benar semua · cek huruf besar dan kata tambahan"
-                : "\(Int((dictation.score * 100).rounded()))% kata benar"
+                ? String(localized: "Benar semua · cek huruf besar dan kata tambahan")
+                : String(localized: "\(Int((dictation.score * 100).rounded()))% kata benar")
         return Feedback(message: message, isRight: dictation.score >= DictationSpeed.passScore, strikesAnswer: false)
     }
 
     static func message(for check: AnswerCheck) -> String {
         switch check.verdict {
-        case .correct: "Benar"
+        case .correct: String(localized: "Benar")
         case .almost(.umlautSpelling): "Benar · ditulis \(check.expected)"
-        case .almost(.typo): "Hampir · cek ejaannya"
-        case .almost(.nounCase): "Hampir · kata benda pakai huruf besar"
-        case .wrong(.article): "Artikel salah · \(check.expected)"
-        case .wrong(.ending): "Akhiran salah · \(check.expected)"
+        case .almost(.typo): String(localized: "Hampir · cek ejaannya")
+        case .almost(.nounCase): String(localized: "Hampir · kata benda pakai huruf besar")
+        case .wrong(.article): String(localized: "Artikel salah · \(check.expected)")
+        case .wrong(.ending): String(localized: "Akhiran salah · \(check.expected)")
         case .wrong(.other): "Jawabannya \(check.expected)"
         }
     }

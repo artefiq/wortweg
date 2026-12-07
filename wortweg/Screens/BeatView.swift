@@ -10,6 +10,8 @@ struct BeatView: View {
     let total: Int
     /// An extra line, e.g. a fluency pace.
     var note: String? = nil
+    /// A new fluency record: Üli is proud.
+    var isRecord = false
     let onContinue: () -> Void
     let onStop: () -> Void
 
@@ -21,7 +23,7 @@ struct BeatView: View {
     private var ground: Color { flood?.ground ?? Palette.ground }
     /// Proud on a record or a clean sprint, happy when most were right.
     private var mood: Mascot.Mood {
-        if note?.contains("Rekor") == true || (total > 0 && correct == total) { return .proud }
+        if isRecord || (total > 0 && correct == total) { return .proud }
         return correct * 3 >= total * 2 ? .happy : .idle
     }
     private static let autoContinue: Duration = .milliseconds(3600)

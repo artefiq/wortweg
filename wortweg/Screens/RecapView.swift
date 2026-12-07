@@ -31,11 +31,11 @@ struct RecapView: View {
                 }
             }
             Grid(alignment: .leading, horizontalSpacing: Spacing.m, verticalSpacing: Spacing.xs) {
-                row("Hari belajar", "\(recap.daysStudied) dari 7")
-                row("Ulangan", "\(recap.reviews)")
-                row("Ingat", recap.retention.map { percent($0) } ?? "–")
-                row("Kata baru", "\(recap.newWords)")
-                row("Diktat rata-rata", recap.dictation.map { percent($0) } ?? "–")
+                row(String(localized: "Hari belajar"), String(localized: "\(recap.daysStudied) dari 7"))
+                row(String(localized: "Ulangan"), String(localized: "\(recap.reviews)"))
+                row(String(localized: "Ingat"), recap.retention.map { percent($0) } ?? "–")
+                row(String(localized: "Kata baru"), String(localized: "\(recap.newWords)"))
+                row(String(localized: "Diktat rata-rata"), recap.dictation.map { percent($0) } ?? "–")
             }
             Spacer()
             Button {
@@ -53,7 +53,7 @@ struct RecapView: View {
     }
 
     private var range: String {
-        let style = Date.FormatStyle.dateTime.day().month(.abbreviated).locale(Locale(identifier: "id_ID"))
+        let style = Date.FormatStyle.dateTime.day().month(.abbreviated).locale(.app)
         let last = recap.end.addingTimeInterval(-86_400)
         return "\(recap.start.formatted(style)) – \(last.formatted(style))"
     }

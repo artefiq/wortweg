@@ -280,8 +280,8 @@ struct DictationMarks: View {
         let notes = result.marks.compactMap { mark -> String? in
             switch mark.kind {
             case .correct: nil
-            case .miscased: "\(mark.expected ?? "") huruf besar"
-            case .wrong: "\(mark.expected ?? ""), kamu tulis \(mark.typed ?? "")"
+            case .miscased: String(localized: "\(mark.expected ?? "") huruf besar")
+            case .wrong: String(localized: "\(mark.expected ?? ""), kamu tulis \(mark.typed ?? "")")
             case .missing: "\(mark.expected ?? "") terlewat"
             case .extra: "\(mark.typed ?? "") tambahan"
             }

@@ -60,7 +60,7 @@ struct CardsWaitingIntent: AppIntent {
         let data = UserDefaults(suiteName: DueSnapshot.appGroup)?.data(forKey: DueSnapshot.key)
         let snapshot = data.flatMap { try? JSONDecoder().decode(DueSnapshot.self, from: $0) }
         let waiting = snapshot?.waiting(at: .now) ?? 0
-        let line = Reminder.message(waiting: waiting) ?? "Tidak ada kartu menunggu. Sampai besok."
+        let line = Reminder.message(waiting: waiting) ?? String(localized: "Tidak ada kartu menunggu. Sampai besok.")
         return .result(value: waiting, dialog: IntentDialog(stringLiteral: line))
     }
 }

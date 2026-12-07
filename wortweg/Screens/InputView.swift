@@ -59,8 +59,9 @@ struct InputView: View {
             .accessibilityIdentifier("input.title")
         Text(
             assignment.isCourseFinished
-                ? "Lanjut ke Nicos Weg A2 atau Easy German."
-                : "Tonton untuk memahami ceritanya, bukan tata bahasanya. Timer jalan selama kamu pergi."
+                ? String(localized: "Lanjut ke Nicos Weg A2 atau Easy German.")
+                : String(
+                    localized: "Tonton untuk memahami ceritanya, bukan tata bahasanya. Timer jalan selama kamu pergi.")
         )
         .font(.label(17))
         .opacity(0.7)
@@ -90,11 +91,12 @@ struct InputView: View {
                 if !editing {
                     Text("Selamat datang kembali").font(.label(15)).opacity(0.7)
                     adjuster(
-                        value: "\(minutes) mnt", label: "menit menonton", id: "input.minutes",
+                        value: String(localized: "\(minutes) mnt"), label: String(localized: "menit menonton"),
+                        id: "input.minutes",
                         minus: { minutes = max(minutes - 5, 0) },
                         plus: { minutes = min(minutes + 5, InputSession.capMinutes) })
                     adjuster(
-                        value: episodesLabel, label: "yang ditonton", id: "input.episodes",
+                        value: episodesLabel, label: String(localized: "yang ditonton"), id: "input.episodes",
                         minus: { episodes = max(episodes - 1, 0) },
                         plus: { episodes = min(episodes + 1, store.assignment.episodes.count) })
                 }
@@ -113,7 +115,8 @@ struct InputView: View {
                         .accessibilityIdentifier("input.sentences")
                     Text(
                         sentences.isEmpty
-                            ? "Didiktekan mulai besok" : "\(sentences.count) kalimat · didiktekan mulai besok"
+                            ? String(localized: "Didiktekan mulai besok")
+                            : String(localized: "\(sentences.count) kalimat · didiktekan mulai besok")
                     )
                     .font(.label(15))
                     .opacity(0.7)
@@ -143,7 +146,7 @@ struct InputView: View {
     private var episodesLabel: String {
         let range = store.assignment.episodes
         switch episodes {
-        case 0: return "Belum ada"
+        case 0: return String(localized: "Belum ada")
         case 1: return "Folge \(range.lowerBound)"
         default: return "Folge \(range.lowerBound)–\(range.lowerBound + episodes - 1)"
         }
@@ -165,8 +168,8 @@ struct InputView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(id)
             Spacer()
-            stepKey("minus", action: minus, label: "Kurangi")
-            stepKey("plus", action: plus, label: "Tambah")
+            stepKey("minus", action: minus, label: String(localized: "Kurangi"))
+            stepKey("plus", action: plus, label: String(localized: "Tambah"))
         }
     }
 

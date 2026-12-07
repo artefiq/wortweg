@@ -76,7 +76,9 @@ struct ShadowView: View {
     private var holdKey: some View {
         Text(
             shadower.state == .listening
-                ? "Bicara…" : shadower.state == .preparing ? "Menyiapkan…" : "Tahan untuk bicara"
+                ? String(localized: "Bicara…")
+                : shadower.state == .preparing
+                    ? String(localized: "Menyiapkan…") : String(localized: "Tahan untuk bicara")
         )
         .font(.display(24))
         .frame(maxWidth: .infinity, minHeight: 80)

@@ -1,0 +1,1376 @@
+{
+  "sourceLanguage": "id",
+  "strings": {
+    "\nKata baru dikurangi dulu sampai ulangan beres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\nFewer new words until reviews catch up"
+          }
+        }
+      }
+    },
+    "%@\n%lld mnt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n%lld min"
+          }
+        }
+      }
+    },
+    "%@\n%lld/%lld mnt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n%lld/%lld min"
+          }
+        }
+      }
+    },
+    "%@ %lld dari %lld menit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %lld of %lld minutes"
+          }
+        }
+      }
+    },
+    "%@ huruf besar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ capitalised"
+          }
+        }
+      }
+    },
+    "%@ kartu/menit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ cards/minute"
+          }
+        }
+      }
+    },
+    "%@ kartu/menit\nRekor baru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ cards/minute\nNew record"
+          }
+        }
+      }
+    },
+    "%@ kata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ words"
+          }
+        }
+      }
+    },
+    "%@ · %lld dari %lld kata hafal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld of %lld words known"
+          }
+        }
+      }
+    },
+    "%@, kamu tulis %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, you wrote %@"
+          }
+        }
+      }
+    },
+    "%lld dari 7": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of 7"
+          }
+        }
+      }
+    },
+    "%lld kalimat · didiktekan mulai besok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sentences · dictated from tomorrow"
+          }
+        }
+      }
+    },
+    "%lld kartu baru dari kesalahanmu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld new cards from your mistakes"
+          }
+        }
+      }
+    },
+    "%lld kata hafal · %@ jam belajar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld words known · %@ hours studied"
+          }
+        }
+      }
+    },
+    "%lld mnt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld ulangan · %lld kata baru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld reviews · %lld new words"
+          }
+        }
+      }
+    },
+    "%lld%% kata benar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% words right"
+          }
+        }
+      }
+    },
+    "%lld/%lld mnt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld min"
+          }
+        }
+      }
+    },
+    "+%lld kata baru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld new words"
+          }
+        }
+      }
+    },
+    "/ %lld menit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ %lld minutes"
+          }
+        }
+      }
+    },
+    "3–5 kalimat dari episode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3–5 sentences from the episode"
+          }
+        }
+      }
+    },
+    "Akhiran salah · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong ending · %@"
+          }
+        }
+      }
+    },
+    "Arti kata tetap bahasa Indonesia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word meanings stay in Indonesian."
+          }
+        }
+      }
+    },
+    "Artikel + kata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Article + word"
+          }
+        }
+      }
+    },
+    "Artikel salah · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong article · %@"
+          }
+        }
+      }
+    },
+    "Bahasa aplikasi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App language"
+          }
+        }
+      }
+    },
+    "Batal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Beberapa kartu bisa diulang lebih awal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some cards can be reviewed early"
+          }
+        }
+      }
+    },
+    "Belum ada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None yet"
+          }
+        }
+      }
+    },
+    "Belum ada kata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No words yet"
+          }
+        }
+      }
+    },
+    "Benar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right"
+          }
+        }
+      }
+    },
+    "Benar di percobaan pertama. %lld%% untuk menguasai.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right on the first try. %lld%% to master."
+          }
+        }
+      }
+    },
+    "Benar semua · cek huruf besar dan kata tambahan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All right · check capitals and extra words"
+          }
+        }
+      }
+    },
+    "Bentuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Form"
+          }
+        }
+      }
+    },
+    "Berapa kartu yang menunggu sekarang.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many cards are waiting now."
+          }
+        }
+      }
+    },
+    "Berhenti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "Berlaku saat aplikasi dibuka lagi. Arti kata tetap bahasa Indonesia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies when you next open the app. Word meanings stay in Indonesian."
+          }
+        }
+      }
+    },
+    "Bicara…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speaking…"
+          }
+        }
+      }
+    },
+    "Bisa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        }
+      }
+    },
+    "Buka Pengaturan iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iPhone Settings"
+          }
+        }
+      }
+    },
+    "Buka peta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open map"
+          }
+        }
+      }
+    },
+    "Cek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check"
+          }
+        }
+      }
+    },
+    "Dengar lagi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hear again"
+          }
+        }
+      }
+    },
+    "Dengarkan, lalu tulis kalimatnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen, then write the sentence."
+          }
+        }
+      }
+    },
+    "Dialog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dialogue"
+          }
+        }
+      }
+    },
+    "Didiktekan mulai besok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictated from tomorrow"
+          }
+        }
+      }
+    },
+    "Diktat rata-rata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation average"
+          }
+        }
+      }
+    },
+    "Diktat · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation · %@"
+          }
+        }
+      }
+    },
+    "Dikuasai! Titik ini terisi di peta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mastered! This dot fills in on the map."
+          }
+        }
+      }
+    },
+    "Diterima · jawabanmu juga benar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepted · your answer is right too"
+          }
+        }
+      }
+    },
+    "Hampir · cek ejaannya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost · check the spelling"
+          }
+        }
+      }
+    },
+    "Hampir · kata benda pakai huruf besar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost · nouns take a capital"
+          }
+        }
+      }
+    },
+    "Hapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Hari belajar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days studied"
+          }
+        }
+      }
+    },
+    "Hari ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "Ingat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recall"
+          }
+        }
+      }
+    },
+    "Input": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input"
+          }
+        }
+      }
+    },
+    "Izinkan mikrofon dan pengenalan suara di Pengaturan iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow the microphone and speech recognition in iPhone Settings."
+          }
+        }
+      }
+    },
+    "Jalan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Path"
+          }
+        }
+      }
+    },
+    "Jalan ke C1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Path to C1"
+          }
+        }
+      }
+    },
+    "Jawabanku juga benar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My answer is right too"
+          }
+        }
+      }
+    },
+    "Jawabannya:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The answer:"
+          }
+        }
+      }
+    },
+    "Kamu dengar yang mana?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which one did you hear?"
+          }
+        }
+      }
+    },
+    "Kartu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards"
+          }
+        }
+      }
+    },
+    "Kartu menunggu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards waiting"
+          }
+        }
+      }
+    },
+    "Kata Jerman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "German word"
+          }
+        }
+      }
+    },
+    "Kata baru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New words"
+          }
+        }
+      }
+    },
+    "Kecepatan suara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice speed"
+          }
+        }
+      }
+    },
+    "Ketik di sini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type here"
+          }
+        }
+      }
+    },
+    "Ketuk untuk arti · geser untuk jawab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap for the meaning · swipe to answer"
+          }
+        }
+      }
+    },
+    "Kilat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick"
+          }
+        }
+      }
+    },
+    "Kombo terbaik ×%lld · %lld dari %lld benar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best combo ×%lld · %lld of %lld right"
+          }
+        }
+      }
+    },
+    "Koreksi butuh Apple Intelligence (iPhone 15 Pro atau lebih baru, bahasa perangkat didukung).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction needs Apple Intelligence (iPhone 15 Pro or later, supported device language)."
+          }
+        }
+      }
+    },
+    "Koreksi butuh Apple Intelligence di perangkat ini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction needs Apple Intelligence on this device."
+          }
+        }
+      }
+    },
+    "Koreksi gagal. Coba lagi sebentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction failed. Try again in a moment."
+          }
+        }
+      }
+    },
+    "Koreksinya tidak bisa dipercaya kali ini (model menerjemahkan, bukan mengoreksi). Coba lagi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This correction can't be trusted (the model translated instead of correcting). Try again."
+          }
+        }
+      }
+    },
+    "Kurangi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less"
+          }
+        }
+      }
+    },
+    "Lagi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Again"
+          }
+        }
+      }
+    },
+    "Lancar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluency"
+          }
+        }
+      }
+    },
+    "Lanjut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "Lanjut ke Nicos Weg A2 atau Easy German.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go on to Nicos Weg A2 or Easy German."
+          }
+        }
+      }
+    },
+    "Latihan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice"
+          }
+        }
+      }
+    },
+    "Masih dikuasai.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still mastered."
+          }
+        }
+      }
+    },
+    "Materi menyusul, satu tahap sebelum kamu sampai.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Material comes one stage before you get there."
+          }
+        }
+      }
+    },
+    "Membuka Wortweg langsung ke sprint berikutnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Wortweg straight into the next sprint."
+          }
+        }
+      }
+    },
+    "Membuka jalan dari A1 ke C1.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the path from A1 to C1."
+          }
+        }
+      }
+    },
+    "Membuka latihan kilat dengan kata yang sudah hafal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens a quick round with words you know."
+          }
+        }
+      }
+    },
+    "Memeriksa…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        }
+      }
+    },
+    "Menyiapkan…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing…"
+          }
+        }
+      }
+    },
+    "Minggu ini, lanjut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week, keep going"
+          }
+        }
+      }
+    },
+    "Minggu lalu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last week"
+          }
+        }
+      }
+    },
+    "Mulai Kilat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start quick round"
+          }
+        }
+      }
+    },
+    "Mulai sprint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start sprint"
+          }
+        }
+      }
+    },
+    "Notifikasi dimatikan di Pengaturan iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off in iPhone Settings."
+          }
+        }
+      }
+    },
+    "Output": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output"
+          }
+        }
+      }
+    },
+    "Pasangan bunyi · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound pair · %@"
+          }
+        }
+      }
+    },
+    "Pengaturan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "Pengingat harian": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reminder"
+          }
+        }
+      }
+    },
+    "Periksa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check"
+          }
+        }
+      }
+    },
+    "Perlu %lld kata hafal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs %lld known words"
+          }
+        }
+      }
+    },
+    "Peta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        }
+      }
+    },
+    "Putar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "Satu pesan di jam kamu biasa belajar, hanya kalau ada kartu menunggu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One message at your usual study hour, only when cards are waiting."
+          }
+        }
+      }
+    },
+    "Sekarang: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now: %@"
+          }
+        }
+      }
+    },
+    "Selamat datang kembali": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome back"
+          }
+        }
+      }
+    },
+    "Selesai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Selesai untuk hari ini · kembali besok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done for today · come back tomorrow"
+          }
+        }
+      }
+    },
+    "Selesai · kamu sedang lancar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done · you're on a roll"
+          }
+        }
+      }
+    },
+    "Sempurna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfect"
+          }
+        }
+      }
+    },
+    "Semua kalimat sudah ditirukan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every line shadowed."
+          }
+        }
+      }
+    },
+    "Shadowing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shadowing"
+          }
+        }
+      }
+    },
+    "Simpan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Tahan untuk bicara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to speak"
+          }
+        }
+      }
+    },
+    "Tambah": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "Tata bahasa dikuasai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grammar mastered"
+          }
+        }
+      }
+    },
+    "Tempel atau ketik di sini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste or type here"
+          }
+        }
+      }
+    },
+    "Terdengar · %lld%% kata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heard · %lld%% of words"
+          }
+        }
+      }
+    },
+    "Tidak ada kartu menunggu. Sampai besok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cards waiting. See you tomorrow."
+          }
+        }
+      }
+    },
+    "Tidak bisa mendengar di perangkat ini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't listen on this device."
+          }
+        }
+      }
+    },
+    "Tonton di YouTube": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch on YouTube"
+          }
+        }
+      }
+    },
+    "Tonton untuk memahami ceritanya, bukan tata bahasanya. Timer jalan selama kamu pergi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch for the story, not the grammar. The timer runs while you're away."
+          }
+        }
+      }
+    },
+    "Tulis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write"
+          }
+        }
+      }
+    },
+    "Tulis bebas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free writing"
+          }
+        }
+      }
+    },
+    "Tulis dalam bahasa Jerman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write in German"
+          }
+        }
+      }
+    },
+    "Tulis kalimatnya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write the sentence"
+          }
+        }
+      }
+    },
+    "Tulisanmu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your text"
+          }
+        }
+      }
+    },
+    "Tutup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Ulangan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews"
+          }
+        }
+      }
+    },
+    "Ulangi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat"
+          }
+        }
+      }
+    },
+    "Untuk kata dan kalimat. Diktat punya tangganya sendiri.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For words and sentences. Dictation has its own ladder."
+          }
+        }
+      }
+    },
+    "Yang benar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrected"
+          }
+        }
+      }
+    },
+    "Yang diputar:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What played:"
+          }
+        }
+      }
+    },
+    "jamak: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plural: %@"
+          }
+        }
+      }
+    },
+    "jawaban": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "answer"
+          }
+        }
+      }
+    },
+    "luwes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fluent"
+          }
+        }
+      }
+    },
+    "menit menonton": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutes watched"
+          }
+        }
+      }
+    },
+    "yang ditonton": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "watched"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

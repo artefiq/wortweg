@@ -9,6 +9,7 @@ struct WortwegApp: App {
     @State private var store: ProgressStore
 
     init() {
+        AppLanguage.applyDefault()
         var defaults = UserDefaults.standard
         if ProcessInfo.processInfo.arguments.contains("-uiTesting") {
             // Fresh settings too, so the input timer and episode counter start clean each run.

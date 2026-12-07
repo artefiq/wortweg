@@ -13,9 +13,9 @@ enum RunKind: Equatable {
     /// The name on the Live Activity.
     var title: String {
         switch self {
-        case .cards: "Kartu"
-        case .output: "Tulis"
-        case .fluency: "Kilat"
+        case .cards: String(localized: "Kartu")
+        case .output: String(localized: "Tulis")
+        case .fluency: String(localized: "Kilat")
         }
     }
 
@@ -170,7 +170,8 @@ struct RunView: View {
 
     private var feedback: AnswerBar.Feedback? {
         if accepted {
-            return AnswerBar.Feedback(message: "Diterima · jawabanmu juga benar", isRight: true, strikesAnswer: false)
+            return AnswerBar.Feedback(
+                message: String(localized: "Diterima · jawabanmu juga benar"), isRight: true, strikesAnswer: false)
         }
         return dictation.map(AnswerBar.feedback(for:)) ?? check.map(AnswerBar.feedback(for:))
     }
@@ -187,9 +188,9 @@ struct RunView: View {
 
     private func placeholder(_ card: StudyCard, _ mode: AnswerMode) -> String {
         switch mode {
-        case .encode: "Ketik di sini"
-        case .dictate, .translate: "Tulis kalimatnya"
-        default: card.article == nil ? "Kata Jerman" : "Artikel + kata"
+        case .encode: String(localized: "Ketik di sini")
+        case .dictate, .translate: String(localized: "Tulis kalimatnya")
+        default: card.article == nil ? String(localized: "Kata Jerman") : String(localized: "Artikel + kata")
         }
     }
 
