@@ -57,7 +57,7 @@ SF Pro, system font. Display text uses **Black weight, expanded width**; body an
 | Correct answer | One crisp transient (high sharpness) | short rising tone |
 | Wrong answer | One soft, low-sharpness thud | low muted tone |
 | Combo 3 / 5 / 10 | 2 / 3 / 4 transients, each stronger | combo chime, pitch rises |
-| Swipe crosses threshold | Detent tick (once per crossing) | none |
+| Swipe crosses threshold | Rigid tick going past 96 pt, soft tick coming back ([0024](decisions/0024-swipe-to-answer.md)) | none |
 | Card graduates | Rising "click-click" | soft pop |
 | Sprint done | Short celebration burst | fanfare (short) |
 | 100% dictation | Words "lock in" one tick each | per-word click |

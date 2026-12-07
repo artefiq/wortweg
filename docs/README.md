@@ -34,3 +34,5 @@
 | [0020](decisions/0020-direction-puls-fokus.md) | Visual direction: Puls · Fokus |
 | [0021](decisions/0021-tactile-key-buttons.md) | Buttons are physical keys |
 | [0022](decisions/0022-fsrs-5-scheduler.md) | FSRS-5 scheduling with one 10-minute step |
+| [0023](decisions/0023-typed-answers.md) | Typed answers: modes, grading, feel |
+| [0024](decisions/0024-swipe-to-answer.md) | Swipe to answer recognition cards |

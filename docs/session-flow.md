@@ -22,7 +22,7 @@ Why sprints and auto-continue: [0003](decisions/0003-session-shape-endless-run.m
 stateDiagram-v2
     [*] --> New: never seen
     New --> Encoding: show + play audio
-    Encoding --> Learning: typed once from audio
+    Encoding --> Learning: typed once, word hidden while typing
     Learning --> Review: FSRS graduates
     Review --> Review: Good / Easy (interval grows)
     Review --> Relearning: Again
@@ -33,13 +33,13 @@ stateDiagram-v2
 
 | Item | Interaction | Grades it as |
 |---|---|---|
-| New card | Listen, then type it from audio | Encoding (not graded) |
-| DE→ID review | Audio → reveal → swipe | right Good · left Again · up Easy · down Hard |
-| ID→DE review | Type the German | Checker: correct / typo-accepted / wrong |
+| New card (encode) | See + hear, type it; the word fades as you type | Checker: right → Good, wrong → Again |
+| 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi | Bisa Good · Lagi Again |
+| Day review (produce) | Read the Indonesian, type the German with its article | Checker: correct Good · typo or lowercase noun Hard · wrong Again |
 | Dictation | Listen, type, see word diff | % words correct per speed |
 | Minimal pair | Hear one word, tap one of two | correct / wrong |
 
-Why: [0005](decisions/0005-answer-modes.md), [0006](decisions/0006-no-countdown-timers.md).
+Why: [0005](decisions/0005-answer-modes.md), [0006](decisions/0006-no-countdown-timers.md), [0023](decisions/0023-typed-answers.md).
 
 ## Input strand
 

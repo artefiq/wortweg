@@ -27,7 +27,7 @@ stateDiagram-v2
     relearning --> relearning: Lagi
 ```
 
-- Two buttons map to two ratings: **Lagi = Again**, **Bisa = Good**. Hard and Easy arrive with typed answers ([0005](0005-answer-modes.md)), where speed and typos can grade them honestly.
+- Two buttons map to two ratings: **Lagi = Again**, **Bisa = Good**. Typed answers add **Hard** for typos ([0023](0023-typed-answers.md)); Easy is not used yet.
 - A card answered Lagi also comes back **once at the end of the same sprint** (`Sprint`), so a word met for the first time is retried while it is fresh.
 - **Queue** (`RunQueue`): due cards (most overdue first), then new cards in deck order up to **15 per day**. Cards still in their 10-minute step are pulled ahead only when nothing else is left. Sprints hold 12 cards.
 - **Storage:** `CardProgress` (current state) and `ReviewLog` (every answer) in SwiftData, CloudKit-ready per [0012](0012-local-swiftdata-cloudkit-ready.md). UI tests launch with `-uiTesting` for an in-memory store.
