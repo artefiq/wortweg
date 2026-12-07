@@ -48,12 +48,12 @@ sequenceDiagram
     actor You
     participant App as Wortweg
     participant Ext as YouTube / DW
-    App->>You: Today: Nicos Weg A1 ep. 4–6
-    You->>Ext: Watch (timer runs, Input ring fills)
+    App->>You: Today: Nicos Weg A1 · Folge 4–6
+    You->>Ext: Watch (start time saved)
     Ext-->>You: back to app
-    App->>You: Paste 3–5 sentences
-    You->>App: Sentences
-    App->>App: New cards + tomorrow's dictation
+    App->>You: Minutes away, episodes watched (adjust, then save)
+    You->>App: Paste 3–5 sentences
+    App->>App: Minutes → Input bar · sentences → dictation from tomorrow
 ```
 
-Why: [0008](decisions/0008-input-strand-tracked-outside.md).
+Why: [0008](decisions/0008-input-strand-tracked-outside.md), built as [0027](decisions/0027-input-timer.md).

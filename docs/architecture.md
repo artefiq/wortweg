@@ -44,6 +44,13 @@ erDiagram
     UNIT ||--o{ CARD : contains
     GRAMMAR_POINT ||--o{ UNIT : "taught in"
     STUDY_DAY ||--o{ ATTEMPT : "logs"
+    CAPTURED_SENTENCE ||--o{ ATTEMPT : "dictated in"
+    CAPTURED_SENTENCE {
+        string id
+        string text
+        date capturedAt
+        string source "Nicos Weg A1 · Folge 4–6"
+    }
     CARD {
         string id
         string de

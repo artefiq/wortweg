@@ -1,6 +1,6 @@
 # 0008 · Input strand happens outside the app, but is tracked inside it
 
-- **Status:** Accepted · 2026-12-07
+- **Status:** Accepted · 2026-12-07 · Built as [0027](0027-input-timer.md): the timer counts time away, and sentences become dictations (vocab cards from them are not built yet)
 
 ## Context
 25 minutes a day go to meaning-focused input (Nicos Weg, Easy German). The app cannot legally host those videos.
