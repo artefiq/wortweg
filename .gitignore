@@ -16,3 +16,6 @@ WortwegCore/.swiftpm/
 *.local.xcconfig
 Secrets.xcconfig
 .env
+
+# Local Claude/editor config
+.claude/

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortweg Motion Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Nunito:wght@700;800;900&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful but serious about learning
+   IDEA three different physical metaphors for one study session: a deck of cards, a train line, a pulse
+   PICTURE three live phones, each the whole design, driven by touch
+   COLOUR page is quiet paper/ink so each phone's own world carries colour
+   TYPE Nunito (SF Rounded stand-in), Archivo (signage), Unbounded (kinetic display)
+   LAYOUT three phone columns on a laptop, two at 720px, one stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#121212);--ink:light-dark(#151515,#ececec);--mut:light-dark(#5b5953,#a9a69f);--line:light-dark(#dcd9d2,#2c2c2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
+header{padding:48px max(5vw,16px) 24px;max-width:1340px;margin:0 auto}
+h1{font:800 40px/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+header p{margin:0;color:var(--mut);max-width:62ch}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr));gap:48px 32px;padding:16px max(5vw,16px) 64px;max-width:1340px;margin:0 auto}
+.dir{display:flex;flex-direction:column;gap:16px;align-items:center}
+.dir header{padding:0;margin:0;width:100%;max-width:390px}
+.dir h2{font:800 24px/1.1 Archivo,system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.dir h2 span{color:var(--mut);font-weight:600}
+.dir>header p{margin:0;color:var(--mut);font-size:15px}
+.try{width:100%;max-width:390px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.wrap{width:100%;max-width:390px}
+.phone{width:390px;height:844px;border-radius:52px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #0d0d0d,0 0 0 11px #3a3a3a;margin:11px;touch-action:none;user-select:none;-webkit-user-select:none}
+.phone button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+.phone button:focus-visible,.phone input:focus-visible{outline:3px solid #2346ff;outline-offset:2px}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:56px 16px 32px;opacity:0;transform:scale(.97);pointer-events:none;transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+.press{transition:transform .12s cubic-bezier(.3,.7,.4,1)}
+.press:active{transform:scale(.95)}
+
+/* ---------- Stapel ---------- */
+.st{background:#fff;color:#151515;font-family:Nunito,ui-rounded,system-ui,sans-serif}
+.st .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.st .chip{font-weight:800;font-size:16px;color:#5b5953}
+.st .flame{display:flex;align-items:center;gap:4px;font-weight:900;font-size:18px;color:#d94a12}
+.st .deck{position:relative;flex:1;display:grid;place-items:center}
+.st .pc{position:absolute;width:280px;height:380px;border-radius:32px;transform:translateY(calc(var(--i) * -12px)) rotate(calc(var(--r) * 1deg)) scale(calc(1 - var(--i) * .04))}
+.der{background:#2554ff;color:#fff}.die{background:#d6294f;color:#fff}.das{background:#0b7d48;color:#fff}
+.st .top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 0 rgba(0,0,0,.12);animation:bob 2.4s ease-in-out infinite;cursor:grab}
+.st .top b{font-size:120px;line-height:1;font-weight:900;letter-spacing:-.04em}
+.st .top span{font-size:20px;font-weight:800;opacity:.9}
+@keyframes bob{50%{translate:0 -8px}}
+.st .hint{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;font-weight:800;color:#5b5953}
+.st .hint svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 -6px}}
+.st .go{height:64px;border-radius:24px;background:#151515;color:#fff;font-size:20px;font-weight:900;margin-top:16px;box-shadow:0 6px 0 #000}
+.st .go:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.st .mins{display:flex;flex-direction:column;gap:8px;margin-top:24px;font-weight:800;font-size:14px;color:#5b5953}
+.st .segs{display:grid;grid-template-columns:25fr 25fr 20fr 20fr;gap:4px}
+.st .segs i{height:8px;border-radius:4px;background:#ecebe7;overflow:hidden;display:block}
+.st .segs i b{display:block;height:8px;background:#151515}
+.st .x{width:44px;height:44px;border-radius:24px;background:#f1f0ec;display:grid;place-items:center}
+.st .dots{display:flex;gap:4px;flex:1}
+.st .dots i{flex:1;height:8px;border-radius:4px;background:#ecebe7;transition:background .3s}
+.st .dots i.f{background:#151515}
+.st .combo{font-weight:900;font-size:20px;min-width:48px;text-align:right;color:#d94a12}
+.st .combo.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.5)}}
+.st .stage{position:relative;flex:1;display:grid;place-items:center;perspective:1200px}
+.st .card,.st .under{position:absolute;width:320px;height:460px;border-radius:32px}
+.st .under{transform:scale(.92) translateY(32px);opacity:.9}
+.st .card{cursor:grab;will-change:transform}
+.st .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.st .card.flip .inner{transform:rotateY(180deg)}
+.st .face{position:absolute;inset:0;border-radius:32px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.st .back{transform:rotateY(180deg);background:#fff;color:#151515;border:4px solid}
+.st .art{align-self:flex-start;font-weight:900;font-size:16px;padding:4px 16px;border-radius:16px;background:rgba(255,255,255,.22)}
+.st .word{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.st .sent{font-size:20px;font-weight:800;line-height:1.3}
+.st .spk{width:56px;height:56px;border-radius:32px;background:rgba(255,255,255,.22);color:inherit;display:grid;place-items:center}
+.st .tag{position:absolute;top:24px;font-weight:900;font-size:20px;padding:8px 16px;border-radius:16px;border:3px solid;opacity:0}
+.st .tag.l{right:24px;color:#fff;transform:rotate(12deg)}
+.st .tag.r{left:24px;color:#fff;transform:rotate(-12deg)}
+.st .tag.hit{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.st .legend{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:#5b5953;min-height:44px;align-items:center}
+.st .pile{position:relative;height:280px;display:grid;place-items:center}
+.st .pile i{position:absolute;width:140px;height:190px;border-radius:20px;animation:deal .5s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes deal{from{transform:translate(var(--fx),420px) rotate(40deg)}}
+.st .xp{font-size:96px;font-weight:900;letter-spacing:-.04em;line-height:1;text-align:center}
+.st .sub{text-align:center;font-weight:800;color:#5b5953;margin:8px 0 0}
+.st .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:auto}
+.st .ghost{height:64px;border-radius:24px;background:#f1f0ec;color:#151515;font-weight:900;font-size:18px}
+.st .ring{position:relative}
+.st .ring svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- Linie ---------- */
+.li{background:#fff;color:#0e0e10;font-family:Archivo,system-ui,sans-serif;font-stretch:95%}
+.li .hd{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
+.li .badge{background:#1d3fd9;color:#fff;font-weight:900;font-size:18px;padding:4px 8px;border-radius:8px;font-stretch:100%}
+.li h3{font-size:16px;font-weight:600;color:#55565c;margin:16px 0 0}
+.li .next{font-size:52px;font-weight:900;line-height:1;letter-spacing:-.02em;margin:4px 0 0;font-stretch:80%}
+.li .map{position:relative;flex:1;margin:24px 0 16px 8px}
+.li .map ol{list-style:none;margin:0;padding:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.li .map ol::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:8px;border-radius:4px;background:repeating-linear-gradient(#c9ccd6 0 10px,transparent 10px 16px)}
+.li .map .done-line{position:absolute;left:11px;top:12px;width:8px;border-radius:4px;background:#1d3fd9;height:0;transition:height 1s cubic-bezier(.3,.8,.2,1)}
+.li .map li{display:flex;align-items:center;gap:16px;position:relative;font-size:18px;font-weight:700;color:#8a8b92}
+.li .map li i{width:30px;height:30px;border-radius:16px;background:#fff;border:5px solid #c9ccd6;flex:none}
+.li .map li.d{color:#0e0e10}.li .map li.d i{border-color:#1d3fd9}
+.li .map li.n{color:#0e0e10;font-weight:900;font-size:22px}
+.li .map li.n i{border-color:#e0401c;box-shadow:0 0 0 0 rgba(224,64,28,.5);animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 16px rgba(224,64,28,0)}}
+.li .map small{font-weight:600;color:#8a8b92;font-size:14px;margin-left:auto}
+.li .board{background:#141416;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.li .board span{color:#a8a9b0;font-size:14px;font-weight:600}
+.flaps{display:flex;flex-wrap:wrap;gap:3px}
+.flaps b{display:inline-grid;place-items:center;min-width:22px;height:34px;background:#26262a;color:#f4f4f2;border-radius:4px;font:800 22px/1 Archivo,system-ui,sans-serif;font-stretch:90%;position:relative}
+.flaps b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0b0b0c}
+.flaps b.sp{background:transparent;min-width:10px}
+.flaps b.flip{animation:flap .07s linear}
+@keyframes flap{50%{transform:scaleY(.1)}}
+.li .dep{height:64px;border-radius:16px;background:#1d3fd9;color:#fff;font-weight:900;font-size:20px;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 0 #0f2384}
+.li .dep:active{transform:translateY(4px);box-shadow:0 2px 0 #0f2384}
+.li .mline{position:relative;flex:1;height:44px}
+.li .mline::before{content:"";position:absolute;left:8px;right:8px;top:18px;height:8px;border-radius:4px;background:#e3e5eb}
+.li .mfill{position:absolute;left:8px;top:18px;height:8px;border-radius:4px;background:#1d3fd9;width:0}
+.li .mstops{position:absolute;left:8px;right:8px;top:14px;display:flex;justify-content:space-between}
+.li .mstops i{width:16px;height:16px;border-radius:8px;background:#fff;border:4px solid #c9ccd6}
+.li .mstops i.d{border-color:#1d3fd9}
+.li .train{position:absolute;top:8px;left:0;width:36px;height:28px;border-radius:8px;background:#e0401c;display:grid;place-items:center;will-change:transform}
+.li .x{width:44px;height:44px;border-radius:12px;background:#f0f1f4;display:grid;place-items:center;flex:none}
+.li .ask{font-size:16px;font-weight:600;color:#55565c;margin:24px 0 8px}
+.li .prompt{font-size:30px;font-weight:800;line-height:1.15;margin:0;letter-spacing:-.01em}
+.li .field{margin-top:24px;border-bottom:4px solid #0e0e10;display:flex;align-items:center}
+.li input{flex:1;border:0;background:transparent;font:700 24px/1.2 Archivo,system-ui,sans-serif;padding:8px 0;color:#0e0e10;outline:none}
+.li .out{margin-top:24px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.li .out .flaps b{background:#141416;min-width:18px;height:30px;font-size:19px}
+.li .yours{font-weight:600;color:#55565c;font-size:16px}
+.li .yours s{text-decoration-thickness:2px;text-decoration-color:#e0401c}
+.li .verdict{font-weight:900;font-size:18px}
+.li .keys{display:grid;grid-template-columns:repeat(4,1fr) 2fr;gap:8px;margin-top:auto}
+.li .keys button{height:52px;border-radius:12px;background:#f0f1f4;font-weight:800;font-size:22px;color:#0e0e10}
+.li .keys .ok{background:#0e0e10;color:#fff;font-size:18px}
+.li .sign{background:#1d3fd9;color:#fff;border-radius:16px;padding:24px;transform:translateX(120%);transition:transform .7s cubic-bezier(.2,1.2,.4,1)}
+.li .on .sign{transform:none}
+.li .sign small{display:block;font-weight:600;font-size:16px;opacity:.85}
+.li .sign strong{display:block;font-size:56px;font-weight:900;line-height:1;font-stretch:80%;margin-top:4px}
+.li .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.li .stats div{background:#f0f1f4;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;font-weight:600;color:#55565c;font-size:14px}
+.li .auto{height:6px;border-radius:4px;background:#e3e5eb;overflow:hidden;margin-top:auto}
+.li .auto i{display:block;height:6px;background:#1d3fd9;width:0}
+.li .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.li .row2 button{height:60px;border-radius:16px;font-weight:900;font-size:18px;background:#f0f1f4;color:#0e0e10}
+.li .row2 .pri{background:#1d3fd9;color:#fff}
+
+/* ---------- Puls ---------- */
+.pu{--c:#ff4b1f;--k:#170803;background:var(--c);color:var(--k);font-family:Unbounded,system-ui,sans-serif;transition:background .01s}
+.pu .wipe{position:absolute;inset:0;clip-path:circle(0 at var(--wx) var(--wy));pointer-events:none;z-index:0}
+.pu .scr{z-index:1}
+.pu .strands{display:grid;grid-template-columns:25fr 25fr 20fr 20fr;gap:8px}
+.pu .strands i{height:6px;border-radius:3px;background:color-mix(in srgb,var(--k) 22%,transparent);display:block;overflow:hidden}
+.pu .strands b{display:block;height:6px;background:var(--k)}
+.pu .mega{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0}
+.pu .mega b{font-size:200px;font-weight:900;line-height:.85;letter-spacing:-.06em;display:block}
+.pu .mega span{font-size:56px;font-weight:900;line-height:.95;letter-spacing:-.04em;display:block}
+.pu .mega em{font:700 18px/1.3 system-ui,sans-serif;font-style:normal;margin-top:16px;display:block}
+.pu .los{height:88px;border-radius:24px;background:var(--k);color:var(--c);font:900 32px/1 Unbounded,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.pu .los svg{animation:shove 1.2s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes shove{50%{translate:8px 0}}
+.pu .top{display:flex;align-items:center;justify-content:space-between;min-height:44px;font:800 16px/1 system-ui,sans-serif}
+.pu .x{width:44px;height:44px;border-radius:24px;background:color-mix(in srgb,var(--k) 12%,transparent);color:var(--k);display:grid;place-items:center}
+.pu .tap{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;gap:16px;cursor:pointer;text-align:left;background:none;color:inherit;padding:0}
+.pu .ghost{position:absolute;right:-8px;top:8px;font-size:180px;font-weight:900;letter-spacing:-.06em;line-height:1;opacity:.14;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pu .ghost.bump{transform:scale(1.25)}
+.pu .art{font-size:24px;font-weight:700;opacity:.75}
+.pu .w{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;overflow-wrap:anywhere}
+.pu .w i{display:inline-block;font-style:normal;animation:slam .45s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes slam{from{transform:translateY(60px) scale(.6);opacity:0}}
+.pu .mean{font:800 28px/1.2 system-ui,sans-serif;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .4s cubic-bezier(.2,1.3,.4,1)}
+.pu .shown .mean{opacity:1;transform:none}
+.pu .hint2{font:700 15px/1.3 system-ui,sans-serif;opacity:.7}
+.pu .shown .hint2{opacity:0}
+.pu .shake{animation:shake .4s}
+@keyframes shake{20%,60%{translate:-12px 0}40%,80%{translate:12px 0}}
+.pu .ans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pu .ans button{height:96px;border-radius:24px;font:900 24px/1 Unbounded,system-ui,sans-serif;background:color-mix(in srgb,var(--k) 12%,transparent);color:var(--k)}
+.pu .ans .yes{background:var(--k);color:var(--c)}
+.pu .big{font-size:150px;font-weight:900;letter-spacing:-.06em;line-height:.9}
+.pu .beatw{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.pu .beatw p{margin:0;font:800 20px/1.3 system-ui,sans-serif}
+.pu .autob{height:8px;border-radius:4px;background:color-mix(in srgb,var(--k) 20%,transparent);overflow:hidden;margin-bottom:16px}
+.pu .autob i{display:block;height:8px;background:var(--k);width:0}
+.pu .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pu .row2 button{height:72px;border-radius:24px;font:900 18px/1 Unbounded,system-ui,sans-serif;background:color-mix(in srgb,var(--k) 12%,transparent);color:var(--k)}
+.pu .row2 .pri{background:var(--k);color:var(--c)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Wortweg motion study</h1>
+<p>Three different directions for the same study session, each one live. Touch them like the real app: drag, tap, type. The app text is in Indonesian; the notes are for you.</p>
+</header>
+<main>
+
+<section class="dir">
+<header><h2>Stapel <span>· the deck</span></h2><p>A physical deck of cards. Colour is the article: <b style="color:#2554ff">der</b> blue, <b style="color:#d6294f">die</b> red, <b style="color:#0b7d48">das</b> green, so gender sticks visually.</p></header>
+<div class="wrap"><div class="phone st" id="st">
+ <div class="scr on" data-v="home">
+  <div class="bar"><span class="chip">Hari ini · A1</span><span class="flame"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>12</span></div>
+  <div class="deck">
+   <div class="pc das" style="--i:3;--r:-6"></div><div class="pc die" style="--i:2;--r:5"></div><div class="pc der" style="--i:1;--r:-2"></div>
+   <div class="pc der top" id="stTop" style="--i:0;--r:0"><b>42</b><span>kartu menunggu</span></div>
+  </div>
+  <p class="hint"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Tarik kartu ke atas untuk mulai</p>
+  <button class="go" id="stGo">Mulai sesi</button>
+  <div class="mins"><div class="segs"><i><b style="width:72%"></b></i><i><b style="width:40%"></b></i><i></i><i></i></div><span>28 dari 90 menit</span></div>
+ </div>
+ <div class="scr" data-v="run">
+  <div class="bar"><button class="x press" aria-label="Tutup" data-home><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dots" id="stDots"></div><span class="combo" id="stCombo">×0</span></div>
+  <div class="stage" id="stStage"></div>
+  <div class="legend"><span>← Lagi</span><span>Ketuk: balik</span><span>Bisa →</span></div>
+ </div>
+ <div class="scr" data-v="beat">
+  <div class="pile" id="stPile"></div>
+  <div class="xp" id="stXp">+0</div>
+  <p class="sub" id="stSub">XP</p>
+  <div class="row2"><button class="ghost press" data-home>Berhenti</button><button class="go ring" id="stNext" style="margin:0">Lanjut</button></div>
+ </div>
+</div></div>
+<p class="try">Try: drag the top card up, or tap Mulai. Tap a card to flip it, swipe right if you knew it, left if not. Feel the snap when you pass the threshold.</p>
+</section>
+
+<section class="dir">
+<header><h2>Linie <span>· the line</span></h2><p>Your path A1 → C1 is one train line. Units are stations; every sprint is a short ride where each right answer moves the train one stop.</p></header>
+<div class="wrap"><div class="phone li" id="li">
+ <div class="scr on" data-v="home">
+  <div class="hd"><span class="badge">A1</span><span>Berlin → München</span></div>
+  <h3>Pemberhentian berikutnya</h3>
+  <p class="next">Familie</p>
+  <div class="map"><span class="done-line" id="liDone"></span><ol>
+   <li class="d"><i></i>Hallo<small>selesai</small></li>
+   <li class="d"><i></i>Zahlen<small>selesai</small></li>
+   <li class="n"><i></i>Familie<small>hari ini</small></li>
+   <li><i></i>Einkaufen</li>
+   <li><i></i>Am Bahnhof</li>
+   <li><i></i>Wohnung</li>
+  </ol></div>
+  <div class="board"><span>Hari ini</span><div class="flaps" id="liBoard"></div><div class="flaps" id="liBoard2"></div></div>
+  <button class="dep" id="liGo">Berangkat<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+ </div>
+ <div class="scr" data-v="run">
+  <div class="hd" style="gap:16px"><button class="x press" aria-label="Tutup" data-home><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   <div class="mline" id="liLine"><span class="mfill" id="liFill"></span><span class="mstops" id="liStops"></span><span class="train" id="liTrain"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="#fff"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/></svg></span></div></div>
+  <p class="ask">Tulis dalam bahasa Jerman</p>
+  <p class="prompt" id="liPrompt"></p>
+  <label class="field"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden">Jawaban</span><input id="liIn" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Ketik di sini…"></label>
+  <div class="out" id="liOut"></div>
+  <div class="keys" id="liKeys"><button class="press">ä</button><button class="press">ö</button><button class="press">ü</button><button class="press">ß</button><button class="ok press" id="liOk">Cek</button></div>
+ </div>
+ <div class="scr" data-v="beat">
+  <div class="sign"><small>Tiba di</small><strong>Familie</strong></div>
+  <div class="stats"><div>XP<span class="flaps" id="liXp"></span></div><div>Benar<span class="flaps" id="liRight"></span></div></div>
+  <div class="auto"><i id="liAuto"></i></div>
+  <div class="row2"><button data-home class="press">Berhenti</button><button class="pri press" id="liNext">Lanjut</button></div>
+ </div>
+</div></div>
+<p class="try">Try: tap Berangkat, type the German (ae works for ä), press Enter. The answer arrives like a departure board; the train moves only when you are right.</p>
+</section>
+
+<section class="dir">
+<header><h2>Puls <span>· the pulse</span></h2><p>Full-screen colour and giant type. Every streak of right answers floods the screen in a new colour from where you tapped; the combo is the music.</p></header>
+<div class="wrap"><div class="phone pu" id="pu">
+ <div class="wipe" id="puWipe"></div>
+ <div class="scr on" data-v="home">
+  <div class="strands"><i><b style="width:72%"></b></i><i><b style="width:40%"></b></i><i></i><i></i></div>
+  <div class="mega"><b>42</b><span>Karten<br>warten.</span><em>42 kartu siap diulang · 28 dari 90 menit</em></div>
+  <button class="los press" id="puGo">LOS<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+ </div>
+ <div class="scr" data-v="run">
+  <div class="top"><button class="x press" aria-label="Tutup" data-home><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="puCount">1 / 6</span></div>
+  <button class="tap" id="puTap"><span class="ghost" id="puGhost">×0</span><span class="art" id="puArt"></span><span class="w" id="puW"></span><span class="mean" id="puMean"></span><span class="hint2">Ketuk untuk lihat arti</span></button>
+  <div class="ans"><button class="press" id="puNo">Lagi</button><button class="yes press" id="puYes">Bisa</button></div>
+ </div>
+ <div class="scr" data-v="beat">
+  <div class="beatw"><span class="big" id="puXp">+0</span><p>XP</p><p id="puBest"></p></div>
+  <div class="autob"><i id="puAuto"></i></div>
+  <div class="row2"><button data-home class="press">Berhenti</button><button class="pri press" id="puNext">Lanjut</button></div>
+ </div>
+</div></div>
+<p class="try">Try: tap LOS, tap the word to see its meaning, then Bisa or Lagi. String several Bisa in a row.</p>
+</section>
+
+</main>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CARDS=[
+{a:'der',w:'Zug',de:'Der Zug kommt zu spät.',id:'Keretanya datang terlambat.',gl:'kereta'},
+{a:'die',w:'Wohnung',de:'Die Wohnung ist klein.',id:'Apartemennya kecil.',gl:'apartemen'},
+{a:'das',w:'Brot',de:'Das Brot ist frisch.',id:'Rotinya segar.',gl:'roti'},
+{a:'der',w:'Bahnhof',de:'Wo ist der Bahnhof?',id:'Di mana stasiunnya?',gl:'stasiun'},
+{a:'die',w:'Straße',de:'Die Straße ist lang.',id:'Jalannya panjang.',gl:'jalan'},
+{a:'das',w:'Wasser',de:'Ich brauche Wasser.',id:'Saya butuh air.',gl:'air'},
+{a:'die',w:'Tür',de:'Die Tür ist offen.',id:'Pintunya terbuka.',gl:'pintu'},
+{a:'der',w:'Kaffee',de:'Ich trinke einen Kaffee.',id:'Saya minum kopi.',gl:'kopi'}];
+const ART={der:'#2554ff',die:'#d6294f',das:'#0b7d48'};
+const $=(r,s)=>r.querySelector(s);
+const zoomOf=el=>parseFloat(el.closest('.phone').style.zoom)||1;
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+function spring(o){
+ if(RM){o.on(o.to);o.done&&o.done();return()=>{}}
+ let x=o.from,v=o.v||0,last=performance.now(),id;const k=o.k??340,c=o.c??26;
+ const step=t=>{const dt=Math.min(.032,(t-last)/1000);last=t;const f=-k*(x-o.to)-c*v;v+=f*dt;x+=v*dt;o.on(x);
+  if(Math.abs(v)<.02&&Math.abs(x-o.to)<.01){o.on(o.to);o.done&&o.done();return}id=requestAnimationFrame(step)};
+ id=requestAnimationFrame(step);return()=>cancelAnimationFrame(id)}
+function tween(ms,on,done){if(RM){on(1);done&&done();return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms);on(1-Math.pow(1-p,3));p<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)}
+function show(ph,v){ph.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.dataset.v===v))}
+function fit(){document.querySelectorAll('.phone').forEach(p=>{const w=p.parentElement.clientWidth;p.style.zoom=Math.min(1,(w)/412)})}
+addEventListener('resize',fit);fit();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function flaps(el,text,delay=0,step=22){
+ const chars=[...text];const A='ABCDEFGHIJKLMNOPRSTUWZÄÖÜ0123456789';
+ el.innerHTML=chars.map(c=>c===' '?'<b class="sp"></b>':'<b></b>').join('');
+ const bs=[...el.children];
+ bs.forEach((b,i)=>{if(chars[i]===' ')return;if(RM){b.textContent=chars[i];return}
+  let n=0;const total=4+i%3+Math.floor(i/2);setTimeout(function tick(){
+   b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');
+   b.textContent=n>=total?chars[i]:A[(Math.random()*A.length)|0];
+   if(n++<total)setTimeout(tick,60)},delay+i*step)})}
+function autoBar(bar,ms,done){let dead=false;bar.style.width='0';tween(ms,p=>{if(!dead)bar.style.width=(p*100)+'%'},()=>{if(!dead)done()});return()=>{dead=true}}
+
+/* ===== Stapel ===== */
+{
+const ph=$(document,'#st'),stage=$(ph,'#stStage'),dotsEl=$(ph,'#stDots'),comboEl=$(ph,'#stCombo'),top=$(ph,'#stTop');
+const N=6;let idx=0,done=0,combo=0,best=0,xp=0,card,under;
+const cardHTML=c=>`<div class="inner"><div class="face front ${c.a}"><span class="art">${c.a}</span><div><div class="word">${esc(c.w)}</div></div><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px"><div class="sent">${esc(c.de)}</div><button class="spk press" aria-label="Dengar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button></div></div><div class="face back" style="border-color:${ART[c.a]}"><span class="art" style="background:${ART[c.a]};color:#fff">${c.a} ${esc(c.w)}</span><div class="word" style="font-size:40px">${esc(c.id)}</div><div class="sent" style="color:#5b5953">${esc(c.de)}</div></div></div><span class="tag r" style="background:#0b7d48;border-color:#0b7d48">BISA</span><span class="tag l" style="background:#151515;border-color:#151515">LAGI</span>`;
+function dots(){dotsEl.innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<done?'f':''}"></i>`).join('')}
+function deal(){
+ const c=CARDS[idx%CARDS.length],n=CARDS[(idx+1)%CARDS.length];
+ stage.innerHTML=`<div class="under ${n.a}"></div><div class="card">${cardHTML(c)}</div>`;
+ under=$(stage,'.under');card=$(stage,'.card');
+ let sx,sy,dx=0,dy=0,drag=false,moved=false,over=false,lastX=0,lastT=0,vx=0,stop;
+ const tagR=$(card,'.tag.r'),tagL=$(card,'.tag.l');
+ const set=(x,y)=>{card.style.transform=`translate(${x}px,${y}px) rotate(${x*.06}deg)`;const p=Math.min(1,Math.abs(x)/110);tagR.style.opacity=x>0?p:0;tagL.style.opacity=x<0?p:0;under.style.transform=`scale(${.92+.08*Math.min(1,Math.abs(x)/160)}) translateY(${32-32*Math.min(1,Math.abs(x)/160)}px)`};
+ $(card,'.spk').addEventListener('pointerdown',e=>e.stopPropagation());
+ $(card,'.spk').addEventListener('click',e=>{e.stopPropagation();say(c.de)});
+ card.addEventListener('pointerdown',e=>{stop&&stop();card.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;drag=true;moved=false;lastX=e.clientX;lastT=e.timeStamp;card.style.cursor='grabbing'});
+ card.addEventListener('pointermove',e=>{if(!drag)return;const z=zoomOf(card);dx=(e.clientX-sx)/z;dy=(e.clientY-sy)/z;if(Math.hypot(dx,dy)>6)moved=true;
+  const dt=e.timeStamp-lastT;if(dt>0){vx=(e.clientX-lastX)/z/dt;lastX=e.clientX;lastT=e.timeStamp}
+  set(dx,dy);const o=Math.abs(dx)>110;if(o!==over){over=o;if(o){buzz(8);(dx>0?tagR:tagL).classList.remove('hit');void card.offsetWidth;(dx>0?tagR:tagL).classList.add('hit')}}});
+ card.addEventListener('pointerup',()=>{if(!drag)return;drag=false;card.style.cursor='';
+  if(!moved){card.classList.toggle('flip');return}
+  if(Math.abs(dx)>110||Math.abs(vx)>.8){fly(dx+vx*40>0)}else{const x0=dx,y0=dy;stop=spring({from:1,to:0,k:420,c:24,on:f=>set(x0*f,y0*f)})}});
+ function fly(good){const s=good?1:-1;card.style.transition='transform .34s cubic-bezier(.3,.6,.4,1)';card.style.transform=`translate(${s*560}px,${dy+60}px) rotate(${s*32}deg)`;buzz(good?12:[6,40,6]);
+  under.style.transition='transform .3s cubic-bezier(.3,1.4,.5,1)';under.style.transform='none';
+  setTimeout(()=>grade(good),RM?0:300)}
+ if(!RM){card.animate([{transform:'scale(.92) translateY(32px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.4,.5,1)'})}
+}
+function grade(good){combo=good?combo+1:0;best=Math.max(best,combo);xp+=good?10+Math.min(combo,5)*2:2;comboEl.textContent='×'+combo;comboEl.classList.remove('pop');void comboEl.offsetWidth;if(good)comboEl.classList.add('pop');
+ done++;idx++;dots();if(done>=N){beat()}else deal()}
+let stopAuto;
+function beat(){show(ph,'beat');const pile=$(ph,'#stPile'),cols=['der','die','das'];
+ pile.innerHTML=Array.from({length:N},(_,i)=>`<i class="${cols[i%3]}" style="--fx:${(i-2.5)*60}px;transform:rotate(${(i-2.5)*7}deg) translateY(${-i*4}px);animation-delay:${i*70}ms"></i>`).join('');
+ const xpEl=$(ph,'#stXp');tween(900,p=>xpEl.textContent='+'+Math.round(p*xp));$(ph,'#stSub').textContent=`XP · kombo terbaik ×${best} · +4 kata`;buzz([10,60,10,60,20]);
+ const btn=$(ph,'#stNext');btn.style.background='linear-gradient(90deg,#3a3a3a var(--p,0%),#151515 0)';
+ let dead=false;tween(3200,p=>{if(!dead)btn.style.setProperty('--p',(p*100)+'%')},()=>{if(!dead)start()});stopAuto=()=>{dead=true}}
+function start(){stopAuto&&stopAuto();idx=idx%CARDS.length;done=0;combo=0;best=0;xp=0;comboEl.textContent='×0';dots();show(ph,'run');deal()}
+$(ph,'#stGo').addEventListener('click',start);$(ph,'#stNext').addEventListener('click',start);
+ph.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAuto&&stopAuto();show(ph,'home');top.style.transform=''}));
+let sy0,tdy=0,tdrag=false;
+top.addEventListener('pointerdown',e=>{top.setPointerCapture(e.pointerId);sy0=e.clientY;tdrag=true;top.style.animation='none'});
+top.addEventListener('pointermove',e=>{if(!tdrag)return;tdy=Math.min(0,(e.clientY-sy0)/zoomOf(top));top.style.transform=`translateY(${tdy}px) rotate(${tdy*-.02}deg) scale(${1-tdy*-.0004})`});
+top.addEventListener('pointerup',()=>{tdrag=false;if(tdy<-110){top.style.transition='transform .3s cubic-bezier(.3,.6,.4,1)';top.style.transform='translateY(-700px) rotate(8deg)';buzz(12);setTimeout(()=>{top.style.transition='';top.style.transform='';top.style.animation='';start()},260)}else{const y0=tdy;spring({from:1,to:0,on:f=>top.style.transform=`translateY(${y0*f}px)`,done:()=>{top.style.animation=''}})}tdy=0});
+}
+
+/* ===== Linie ===== */
+{
+const ph=$(document,'#li'),inp=$(ph,'#liIn'),out=$(ph,'#liOut'),train=$(ph,'#liTrain'),fill=$(ph,'#liFill'),stops=$(ph,'#liStops');
+const N=6;let idx=0,pos=0,right=0,xp=0,tries=0,locked=false,stopAuto;
+setTimeout(()=>{$(ph,'#liDone').style.height='38%'},300);
+flaps($(ph,'#liBoard'),'42 ULANGAN',600,30);flaps($(ph,'#liBoard2'),'15 KATA BARU',900,30);
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.?!,]/g,'').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+function line(){stops.innerHTML=Array.from({length:N+1},(_,i)=>`<i class="${i<=pos?'d':''}"></i>`).join('')}
+function moveTrain(){const w=$(ph,'#liLine').clientWidth-16,x=8+(w-16)*pos/N-10,from=parseFloat(train.dataset.x||'0');train.dataset.x=x;
+ spring({from,to:x,k:180,c:20,on:v=>{train.style.transform=`translateX(${v}px)`;fill.style.width=Math.max(0,v-8+10)+'px'}});line()}
+function ask(){locked=false;const c=CARDS[idx%CARDS.length];$(ph,'#liPrompt').textContent=c.id;inp.value='';out.innerHTML='';inp.focus({preventScroll:true})}
+function check(){if(locked)return;const c=CARDS[idx%CARDS.length],v=inp.value.trim();if(!v){inp.focus();return}locked=true;
+ const d=lev(norm(v),norm(c.de)),ok=d===0,close=!ok&&d<=1;
+ out.innerHTML=`${ok?'':`<span class="yours">Kamu: <s>${esc(v)}</s></span>`}<span class="flaps"></span><span class="verdict" style="color:${ok||close?'#0b7d48':'#e0401c'}"></span>`;
+ flaps($(out,'.flaps'),c.de,0,18);const t=RM?0:700+c.de.length*18;
+ setTimeout(()=>{$(out,'.verdict').textContent=ok?'Benar! Kereta maju.':close?'Hampir: cek ejaannya. Tetap maju.':'Belum. Kartu ini kembali nanti.';
+  if(ok||close){right++;xp+=10;pos++;moveTrain();buzz(12)}else{buzz([6,40,6]);train.animate([{translate:'0 0'},{translate:'-6px 0'},{translate:'6px 0'},{translate:'0 0'}],{duration:300})}
+  idx++;tries++;setTimeout(()=>{pos>=N||tries>=N*3?beat():ask()},1100)},t)}
+function beat(){show(ph,'beat');flaps($(ph,'#liXp'),'+'+xp,400,60);flaps($(ph,'#liRight'),right+'/'+tries,500,60);buzz([10,60,10]);stopAuto=autoBar($(ph,'#liAuto'),3600,start)}
+function start(){stopAuto&&stopAuto();pos=0;right=0;xp=0;tries=0;train.dataset.x='0';show(ph,'run');setTimeout(()=>{moveTrain();ask()},50)}
+$(ph,'#liGo').addEventListener('click',()=>{const b=$(ph,'#liGo');b.animate([{transform:'none'},{transform:'translateX(8px)'},{transform:'none'}],{duration:220});setTimeout(start,RM?0:200)});
+$(ph,'#liNext').addEventListener('click',start);
+$(ph,'#liOk').addEventListener('click',check);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+$(ph,'#liKeys').querySelectorAll('button:not(.ok)').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>{const s=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,s)+b.textContent+inp.value.slice(inp.selectionEnd??s);inp.focus();inp.setSelectionRange(s+1,s+1)})});
+ph.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAuto&&stopAuto();show(ph,'home');flaps($(ph,'#liBoard'),'42 ULANGAN',200,30);flaps($(ph,'#liBoard2'),'15 KATA BARU',400,30)}));
+}
+
+/* ===== Puls ===== */
+{
+const ph=$(document,'#pu'),wipe=$(ph,'#puWipe'),tap=$(ph,'#puTap'),ghost=$(ph,'#puGhost');
+const PAL=[['#ff4b1f','#170803'],['#ffd21f','#170803'],['#2346ff','#ffffff'],['#ff8fc2','#170803'],['#19c27a','#06140d']];
+const N=6;let pi=0,idx=0,n=0,combo=0,best=0,xp=0,stopAuto,busy=false;
+function paint(i,x,y){const [c,k]=PAL[i];if(RM){ph.style.setProperty('--c',c);ph.style.setProperty('--k',k);return}
+ wipe.style.background=c;wipe.style.setProperty('--wx',x+'px');wipe.style.setProperty('--wy',y+'px');
+ wipe.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(1000px at ${x}px ${y}px)`}],{duration:520,easing:'cubic-bezier(.3,.7,.2,1)'}).onfinish=()=>{ph.style.setProperty('--c',c);ph.style.setProperty('--k',k);wipe.style.background='transparent'}}
+function card(){busy=false;const c=CARDS[idx%CARDS.length];tap.classList.remove('shown');
+ $(ph,'#puArt').textContent=c.a;$(ph,'#puW').innerHTML=[...c.w].map((ch,i)=>`<i style="animation-delay:${i*45}ms">${esc(ch)}</i>`).join('');
+ $(ph,'#puMean').textContent=c.gl+' · '+c.id;$(ph,'#puCount').textContent=(n+1)+' / '+N;say(c.a+' '+c.w)}
+function answer(good,btn){if(busy)return;busy=true;const r=ph.getBoundingClientRect(),b=btn.getBoundingClientRect(),z=zoomOf(ph);
+ const x=(b.left+b.width/2-r.left)/z,y=(b.top+b.height/2-r.top)/z;
+ if(good){combo++;best=Math.max(best,combo);xp+=10+Math.min(combo,5)*2;buzz(12);if(combo>=2){pi=(pi+1)%PAL.length;paint(pi,x,y)}}
+ else{combo=0;xp+=2;buzz([6,40,6]);const w=$(ph,'#puW');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
+ ghost.textContent='×'+combo;ghost.classList.add('bump');setTimeout(()=>ghost.classList.remove('bump'),220);
+ n++;idx++;setTimeout(()=>{n>=N?beat():card()},good?380:520)}
+function beat(){show(ph,'beat');const el=$(ph,'#puXp');tween(900,p=>el.textContent='+'+Math.round(p*xp));$(ph,'#puBest').textContent='Kombo terbaik ×'+best+' · +4 kata';buzz([10,60,10,60,20]);stopAuto=autoBar($(ph,'#puAuto'),3600,start)}
+function start(){stopAuto&&stopAuto();n=0;combo=0;best=0;xp=0;ghost.textContent='×0';show(ph,'run');card()}
+$(ph,'#puGo').addEventListener('click',start);$(ph,'#puNext').addEventListener('click',start);
+tap.addEventListener('click',()=>{tap.classList.add('shown')});
+$(ph,'#puYes').addEventListener('click',e=>answer(true,e.currentTarget));$(ph,'#puNo').addEventListener('click',e=>answer(false,e.currentTarget));
+ph.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAuto&&stopAuto();show(ph,'home')}));
+}
+}
+</script>
+</body>
+</html>
