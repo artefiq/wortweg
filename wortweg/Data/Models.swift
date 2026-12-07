@@ -113,3 +113,21 @@ final class Attempt {
         self.score = score
     }
 }
+
+/// A sentence pasted or typed after watching input. Dictated from the next day on (0027).
+/// CloudKit-ready.
+@Model
+final class CapturedSentence {
+    var id: String = ""
+    var text: String = ""
+    var capturedAt: Date = Date.distantPast
+    /// Where it came from, e.g. "Nicos Weg A1 · Folge 4–6".
+    var source: String = ""
+
+    init(text: String, capturedAt: Date, source: String) {
+        self.id = "capture-" + UUID().uuidString
+        self.text = text
+        self.capturedAt = capturedAt
+        self.source = source
+    }
+}

@@ -26,13 +26,38 @@ final class ProgressStore {
     private(set) var dictationCardID: String?
     /// Bumped on every study-time change so views reading `strandTime` redraw.
     private var studyRevision = 0
+    /// Sentences captured from input, oldest first (0027).
+    private(set) var capturedSentences: [CapturedSentence] = []
+    /// Where the input timer and the episode counter live. Small settings, not learning data.
+    private let defaults: UserDefaults
+    /// The next Nicos Weg episode to watch.
+    var nextEpisode: Int {
+        didSet { defaults.set(nextEpisode, forKey: Keys.nextEpisode) }
+    }
+    /// When the learner left to watch, if they have not come back and saved yet.
+    var watchStartedAt: Date? {
+        didSet { defaults.set(watchStartedAt, forKey: Keys.watchStartedAt) }
+    }
+    func appendCaptured(_ sentence: CapturedSentence) {
+        capturedSentences.append(sentence)
+    }
+
+    private enum Keys {
+        static let nextEpisode = "input.nextEpisode"
+        static let watchStartedAt = "input.watchStartedAt"
+    }
     private var records: [String: CardProgress] = [:]
-    private let context: ModelContext
+    let context: ModelContext
     private let scheduler = Scheduler()
 
-    init(context: ModelContext, deck: [StudyCard] = Deck.a1) {
+    init(context: ModelContext, deck: [StudyCard] = Deck.a1, defaults: UserDefaults = .standard) {
         self.context = context
         self.deck = deck
+        self.defaults = defaults
+        nextEpisode = max(defaults.integer(forKey: Keys.nextEpisode), 1)
+        watchStartedAt = defaults.object(forKey: Keys.watchStartedAt) as? Date
+        capturedSentences =
+            (try? context.fetch(FetchDescriptor<CapturedSentence>(sortBy: [SortDescriptor(\.capturedAt)]))) ?? []
         let stored = (try? context.fetch(FetchDescriptor<CardProgress>())) ?? []
         for record in stored where records[record.cardID] == nil {
             records[record.cardID] = record
@@ -92,7 +117,8 @@ final class ProgressStore {
     func nextSprint(at now: Date = .now) -> [StudyCard] {
         var cards = queue(at: now).next(Self.sprintSize)
         let dictation = Dictation.pick(
-            deck: deck, states: states, excluding: Set(cards.map(\.id)), lastDictated: lastDictated)
+            deck: deck, states: states, captured: capturedForDictation(at: now), excluding: Set(cards.map(\.id)),
+            lastDictated: lastDictated)
         dictationCardID = cards.isEmpty ? nil : dictation?.id
         if !cards.isEmpty, let dictation { cards.append(dictation) }
         return cards
@@ -161,7 +187,8 @@ final class ProgressStore {
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
         do {
             return try ModelContainer(
-                for: CardProgress.self, ReviewLog.self, StudyDay.self, Attempt.self, configurations: config)
+                for: CardProgress.self, ReviewLog.self, StudyDay.self, Attempt.self, CapturedSentence.self,
+                configurations: config)
         } catch {
             fatalError("Could not open the progress store: \(error)")
         }

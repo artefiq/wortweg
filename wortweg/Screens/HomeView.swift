@@ -12,6 +12,9 @@ struct HomeView: View {
     /// Today is done and going well: offer more new cards.
     var offerMore = false
     var onAddMore: () -> Void = {}
+    /// Today's input assignment while the input bar is not full yet (0027).
+    var input: String? = nil
+    var onInput: () -> Void = {}
     let onStart: () -> Void
 
     private var canStart: Bool { !queue.next(1).isEmpty }
@@ -42,6 +45,23 @@ struct HomeView: View {
                 .accessibilityIdentifier("home.more")
                 .padding(.bottom, Spacing.s)
                 .transition(.opacity)
+            }
+            if let input {
+                Button(action: onInput) {
+                    HStack(spacing: Spacing.s) {
+                        Image(systemName: "play.fill").font(.system(size: 17, weight: .black))
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text("Input").font(.label(13)).opacity(0.7)
+                            Text(input).font(.displayBold(17)).lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        Spacer()
+                    }
+                    .padding(.horizontal, Spacing.m)
+                    .frame(minHeight: 64)
+                }
+                .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
+                .accessibilityIdentifier("home.input")
+                .padding(.bottom, Spacing.s)
             }
             Button(action: onStart) {
                 HStack {

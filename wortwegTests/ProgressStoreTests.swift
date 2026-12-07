@@ -107,4 +107,46 @@ struct ProgressStoreTests {
         #expect(reloaded.dictationSpeed == .normal)
         #expect(reloaded.states[card.id] == nil, "dictation does not reschedule the card")
     }
+
+    /// Fresh settings per test, so the episode counter and timer never leak between tests.
+    func freshDefaults() -> UserDefaults {
+        let suite = "wortweg.tests.\(UUID().uuidString)"
+        return UserDefaults(suiteName: suite) ?? .standard
+    }
+
+    @Test("a watch counts its minutes as input and moves the episodes on")
+    func watch() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1, defaults: freshDefaults())
+        #expect(store.assignment.title == "Nicos Weg A1 · Folge 1–3")
+        store.startWatching(at: now)
+        #expect(store.watchedMinutes(at: now.addingTimeInterval(18 * 60)) == 18)
+        store.finishWatching(minutes: 18, episodes: 2, sentences: [], at: now.addingTimeInterval(18 * 60))
+        #expect(store.watchStartedAt == nil)
+        #expect(store.strandTime(at: now).minutes(.input) == 18)
+        #expect(store.assignment.title == "Nicos Weg A1 · Folge 3–5")
+    }
+
+    @Test("an open watch survives a relaunch")
+    func watchSurvivesRelaunch() {
+        let defaults = freshDefaults()
+        ProgressStore(context: container.mainContext, deck: SampleDeck.a1, defaults: defaults).startWatching(at: now)
+        let relaunched = ProgressStore(context: container.mainContext, deck: SampleDeck.a1, defaults: defaults)
+        #expect(relaunched.watchStartedAt == now)
+    }
+
+    @Test("captured sentences are dictated from the next day, before card sentences")
+    func capturedDictation() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1, defaults: freshDefaults())
+        store.finishWatching(minutes: 10, episodes: 3, sentences: ["Wo ist der Bahnhof?"], at: now)
+        _ = store.nextSprint(at: now)
+        #expect(store.dictationCardID == nil, "not on the same day")
+
+        let tomorrow = now.addingTimeInterval(86_400)
+        let cards = store.nextSprint(at: tomorrow)
+        #expect(cards.last?.sentenceDE == "Wo ist der Bahnhof?")
+        #expect(store.dictationCardID == cards.last?.id)
+
+        let reloaded = ProgressStore(context: container.mainContext, deck: SampleDeck.a1, defaults: freshDefaults())
+        #expect(reloaded.capturedForDictation(at: tomorrow).map(\.sentenceDE) == ["Wo ist der Bahnhof?"])
+    }
 }

@@ -4,7 +4,7 @@ import WortwegCore
 
 /// Owns the run: which screen is showing, the current sprint and the colour flood.
 struct RootView: View {
-    enum Screen { case home, run, beat }
+    enum Screen { case home, run, beat, input }
 
     @State private var screen: Screen = .home
     @State private var sprint = Sprint(cards: [])
@@ -14,6 +14,7 @@ struct RootView: View {
     @State private var floodCount = 0
     @State private var calmTask: Task<Void, Never>?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ZStack {
@@ -25,6 +26,10 @@ struct RootView: View {
         .foregroundStyle(flood?.ink ?? Palette.ink)
         .environment(\.flood, flood)
         .animation(.easeOut(duration: 0.3), value: flood)
+        // Coming back from the video (or relaunching while a watch is open) lands on the input screen.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active, store.watchStartedAt != nil, screen != .input { go(.input) }
+        }
     }
 
     @ViewBuilder private var content: some View {
@@ -34,7 +39,9 @@ struct RootView: View {
                 queue: store.queue(), time: store.strandTime(),
                 slowedDown: Self.homeState == "behind" || store.rate().isBehind,
                 offerMore: Self.homeState == "ahead" || store.canAddMore(),
-                onAddMore: addMore, onStart: start)
+                onAddMore: addMore,
+                input: store.strandTime().fraction(.input) < 1 ? store.assignment.title : nil,
+                onInput: { go(.input) }, onStart: start)
         case .run:
             RunView(
                 sprint: $sprint,
@@ -54,6 +61,8 @@ struct RootView: View {
                     go(.beat)
                 },
                 onClose: goHome)
+        case .input:
+            InputView(onClose: goHome)
         case .beat:
             BeatView(
                 xp: sprint.xp, bestCombo: sprint.bestCombo, correct: sprint.correctCount,

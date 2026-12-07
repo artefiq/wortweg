@@ -9,7 +9,14 @@ struct WortwegApp: App {
     @State private var store: ProgressStore
 
     init() {
-        _store = State(initialValue: ProgressStore(context: container.mainContext))
+        var defaults = UserDefaults.standard
+        if ProcessInfo.processInfo.arguments.contains("-uiTesting") {
+            // Fresh settings too, so the input timer and episode counter start clean each run.
+            let suite = "wortweg.uiTesting"
+            UserDefaults().removePersistentDomain(forName: suite)
+            defaults = UserDefaults(suiteName: suite) ?? .standard
+        }
+        _store = State(initialValue: ProgressStore(context: container.mainContext, defaults: defaults))
     }
 
     var body: some Scene {

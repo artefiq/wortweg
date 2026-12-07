@@ -104,7 +104,9 @@ struct CardFace: View {
             .opacity(0.7)
         if let dictation {
             DictationMarks(result: dictation)
-            Text(card.sentenceID).font(.label(15)).opacity(0.7)
+            if !card.sentenceID.isEmpty {
+                Text(card.sentenceID).font(.label(15)).opacity(0.7)
+            }
             replayKey(size: 44)
         } else {
             Spacer()
