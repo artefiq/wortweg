@@ -36,3 +36,4 @@
 | [0022](decisions/0022-fsrs-5-scheduler.md) | FSRS-5 scheduling with one 10-minute step |
 | [0023](decisions/0023-typed-answers.md) | Typed answers: modes, grading, feel |
 | [0024](decisions/0024-swipe-to-answer.md) | Swipe to answer recognition cards |
+| [0025](decisions/0025-strand-time.md) | Strand time: how the four bars on Home fill |

@@ -64,12 +64,13 @@ erDiagram
     }
     STUDY_DAY {
         date date
-        int minutesForm
-        int minutesInput
-        int minutesOutput
-        int minutesFluency
-        int xp
-        bool streakCounted
+        string day "yyyy-MM-dd, local"
+        double formSeconds
+        double inputSeconds
+        double outputSeconds
+        double fluencySeconds
+        int xp "planned"
+        bool streakCounted "planned"
     }
     ATTEMPT {
         string type "dictation | pair | typing"
