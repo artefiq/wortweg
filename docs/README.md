@@ -31,3 +31,4 @@
 | [0017](decisions/0017-swift-6-language-mode.md) | Swift 6 language mode |
 | [0018](decisions/0018-mascot-deferred.md) | Mascot later |
 | [0019](decisions/0019-design-exploration-process.md) | How visual directions are explored |
+| [0020](decisions/0020-direction-puls-fokus.md) | Visual direction: Puls · Fokus |

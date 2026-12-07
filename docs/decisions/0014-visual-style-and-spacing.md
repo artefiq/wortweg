@@ -1,6 +1,6 @@
 # 0014 · Visual style and spacing scale
 
-- **Status:** Accepted (direction pending; round 1 variants rejected, see [0019](0019-design-exploration-process.md)) · 2026-12-07
+- **Status:** Accepted · 2026-12-07 · Direction settled by [0020](0020-direction-puls-fokus.md)
 
 ## Context
 The app should feel juicy and bold without copying Duolingo.

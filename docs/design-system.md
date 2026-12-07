@@ -1,6 +1,25 @@
 # Design system
 
-Direction: **pending** (Stapel, Linie or Puls; see [design-principles.md](design-principles.md)). Spacing and haptics below hold for any direction.
+Direction: **Puls · Fokus** ([0020](decisions/0020-direction-puls-fokus.md)). Principles: [design-principles.md](design-principles.md). Code: `wortweg/Design/`.
+
+## Colour
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `ground` | `#F5F4F0` | `#111113` | Background while thinking |
+| `ink` | `#141414` | `#F2F2F0` | Text and primary buttons |
+| `der` | `#2554FF` | `#8AA4FF` | Masculine nouns |
+| `die` | `#D1234A` | `#FF8099` | Feminine nouns |
+| `das` | `#0A7A46` | `#46D394` | Neuter nouns |
+
+Flood palette (combo 3, 5, 10 and the sprint beat), each with its own ink for contrast:
+
+| Flood | Ground | Ink |
+|---|---|---|
+| Gelb | `#FFD21F` | `#170803` |
+| Blau | `#2346FF` | `#FFFFFF` |
+| Rosa | `#FF8FC2` | `#170803` |
+| Grün | `#19C27A` | `#06140D` |
 
 ## Spacing
 
@@ -20,7 +39,15 @@ Radii follow the same scale (8, 16, 24). Touch targets are at least 44 pt.
 
 ## Type
 
-System fonts so Dynamic Type works: SF Pro Rounded (variants A and B) or SF Pro (variant C). Headings black weight, body semibold.
+SF Pro, system font. Display text uses **Black weight, expanded width**; body and captions use the default width, semibold.
+
+| Role | Size | Style |
+|---|---|---|
+| Hero number (home) | 200 | Black, expanded |
+| Card word | up to 64, shrinks to fit one line | Black, expanded |
+| Headline / XP | 56 | Black, expanded |
+| Article, buttons | 24 | Bold, expanded |
+| Meaning, captions | 17–28 | Semibold / bold, default width |
 
 ## Haptics catalogue (Core Haptics)
 
