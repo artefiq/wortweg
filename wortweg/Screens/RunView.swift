@@ -10,6 +10,15 @@ enum RunKind: Equatable {
     /// Known words, fast: the fluency strand (0030).
     case fluency
 
+    /// The name on the Live Activity.
+    var title: String {
+        switch self {
+        case .cards: "Kartu"
+        case .output: "Tulis"
+        case .fluency: "Kilat"
+        }
+    }
+
     var strand: Strand {
         switch self {
         case .cards: .form

@@ -44,6 +44,25 @@ struct RootView: View {
             Speaker.shared.baseSpeed = store.speechSpeed
             recap = store.recapToShow()
         }
+        // Siri and Shortcuts land here (0037).
+        .onChange(of: AppRoute.shared.pending, initial: true) { _, route in
+            guard let route else { return }
+            AppRoute.shared.pending = nil
+            showsJourney = route == .map
+            switch route {
+            case .sprint: start(.cards)
+            case .fluency: start(.fluency)
+            case .map: break
+            }
+        }
+        // The Lock Screen and Dynamic Island follow the sprint (0038).
+        .onChange(of: sprint.index) { _, done in
+            guard screen == .run else { return }
+            SprintLiveActivity.shared.update(done: done, total: sprint.cards.count, combo: sprint.combo)
+        }
+        .onChange(of: screen) { _, next in
+            if next != .run { SprintLiveActivity.shared.end() }
+        }
         .fullScreenCover(isPresented: $showsJourney) { JourneyView() }
         .sheet(item: $recap) { recap in RecapView(recap: recap) }
         .sheet(isPresented: $showsSettings) {
@@ -178,6 +197,7 @@ struct RootView: View {
         sprint = Sprint(cards: cards)
         sprintStartedAt = .now
         go(.run)
+        SprintLiveActivity.shared.start(title: next.title, total: cards.count)
     }
 
     /// After a fluency sprint: cards per minute, saved, with a record called out (0030).

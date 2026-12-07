@@ -9,6 +9,7 @@ import WortwegCore
 struct WortwegWidgets: WidgetBundle {
     var body: some Widget {
         DueWidget()
+        SprintActivityWidget()
     }
 }
 
