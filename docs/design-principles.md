@@ -57,5 +57,20 @@ Live: `design/prototypes/motion-study.html` (open it in a browser).
 | **Stapel** (the deck) | A physical card deck; colour = article | Drag, tilt and fling with a threshold snap; the next card rises from the stack | Most tactile; least sense of long-term journey |
 | **Linie** (the line) | A1 → C1 as one train line; units are stations | Departure-board letters flip into the correct answer; the train advances per right answer | Strongest progress story; typing-heavy, so slower per card |
 | **Puls** (the pulse) | Full-screen colour and giant type, like a rhythm game | Colour floods from your tap on each combo; letters slam in | Most energetic and addictive; loud, may tire in 90-minute days |
+| **Puls · Fokus** | Puls tuned for learning: calm ground while you think, colour only where it means something | Noun coloured by article; flood only at combos 3, 5, 10, then back to calm; full colour at the sprint end | Keeps Puls's energy with less distraction; floods are rarer, so each one feels earned |
 
 These can be mixed: for example, Stapel's card interaction inside Linie's journey.
+
+## Colour and learning
+
+Does a loud, colourful style help or hurt learning? What the research says, and the rules that follow:
+
+| Finding | Source | Rule for Wortweg |
+|---|---|---|
+| Interesting details that are unrelated to the content take attention away from it and reduce learning ("seductive details") | Harp & Mayer, 1998, *Journal of Educational Psychology* | Colour never moves while you are *thinking*; effects happen only at feedback and reward moments |
+| Colour that is tied to the content works as a memory cue; colour unrelated to it adds little | Dzulkifli & Mustafar, 2013, review in *Malaysian Journal of Medical Sciences* | Colour carries meaning: der / die / das colour the noun |
+| Seeing red before a test was linked to worse performance; a later meta-analysis found the effect weak or absent | Elliot et al., 2007, *J. Exp. Psych.: General*; Gnambs, 2020, *Psychonomic Bulletin & Review* | Low risk, but no reason to study on a red ground; red is not used as a background during a run |
+| Dark text on a light background is read more accurately than the reverse | Piepenbrock et al., 2013, *Ergonomics* | Calm light ground by day; dark mode follows the system for evenings |
+| Long sessions on large saturated fields tire the eyes | General ergonomics guidance | Saturated colour is brief (under a second) except on the end-of-sprint celebration |
+
+Contrast stays at 4.5:1 or better in every state, including mid-flood.
