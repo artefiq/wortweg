@@ -10,6 +10,7 @@ struct DeckTests {
     func size() throws {
         #expect(deck.count >= 300)
         #expect(try Deck.loadThemes(folder: "a1").count == 10)
+        #expect(Deck.a1Themes.count == 10)
     }
 
     @Test("ids are unique")

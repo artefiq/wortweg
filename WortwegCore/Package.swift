@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "WortwegCore", targets: ["WortwegCore"])
     ],
     targets: [
-        .target(name: "WortwegCore", resources: [.copy("Resources/a1")]),
+        .target(name: "WortwegCore", resources: [.copy("Resources/a1"), .copy("Resources/units")]),
         .testTarget(name: "WortwegCoreTests", dependencies: ["WortwegCore"]),
     ]
 )

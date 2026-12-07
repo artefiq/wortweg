@@ -1,0 +1,329 @@
+[
+  {
+    "id": "01-grundlagen", "level": "A1", "theme": "Grundlagen", "title": "Dasar",
+    "dialogue": [
+      {"de": "Hallo! Ich bin Lena. Wer bist du?", "id": "Halo! Saya Lena. Kamu siapa?"},
+      {"de": "Ich bin Budi. Ich komme aus Indonesien.", "id": "Saya Budi. Saya berasal dari Indonesia."},
+      {"de": "Bist du neu hier?", "id": "Kamu baru di sini?"},
+      {"de": "Ja, und ich habe eine Frage.", "id": "Ya, dan saya punya satu pertanyaan."}
+    ],
+    "grammar": {
+      "id": "sein-haben", "title": "sein & haben",
+      "explanation": [
+        "Kata kerja Jerman berubah sesuai subjek. Dua yang paling sering dan tidak beraturan: sein (adalah/berada) dan haben (punya).",
+        "Hafalkan tabelnya utuh. Hampir setiap kalimat A1 memakai salah satunya."
+      ],
+      "table": [["", "sein", "haben"], ["ich", "bin", "habe"], ["du", "bist", "hast"], ["er/sie/es", "ist", "hat"], ["wir", "sind", "haben"], ["ihr", "seid", "habt"], ["sie/Sie", "sind", "haben"]],
+      "examples": [
+        {"de": "Ich bin müde.", "id": "Saya lelah."},
+        {"de": "Du hast Zeit.", "id": "Kamu punya waktu."},
+        {"de": "Wir sind in Berlin.", "id": "Kami di Berlin."}
+      ],
+      "drills": [
+        {"id": "sh-1", "kind": "gap", "prompt": "Saya Budi.", "sentence": "Ich ___ Budi.", "answers": ["bin"]},
+        {"id": "sh-2", "kind": "gap", "prompt": "Kamu di mana?", "sentence": "Wo ___ du?", "answers": ["bist"]},
+        {"id": "sh-3", "kind": "gap", "prompt": "Dia (laki-laki) punya mobil.", "sentence": "Er ___ ein Auto.", "answers": ["hat"]},
+        {"id": "sh-4", "kind": "gap", "prompt": "Kami lapar.", "sentence": "Wir ___ hungrig.", "answers": ["sind"]},
+        {"id": "sh-5", "kind": "gap", "prompt": "Kalian punya waktu?", "sentence": "___ ihr Zeit?", "answers": ["Habt"]},
+        {"id": "sh-6", "kind": "gap", "prompt": "Anda dari Jerman?", "sentence": "___ Sie aus Deutschland?", "answers": ["Sind"]},
+        {"id": "sh-7", "kind": "gap", "prompt": "Kamu punya pertanyaan?", "sentence": "___ du eine Frage?", "answers": ["Hast"]},
+        {"id": "sh-8", "kind": "order", "prompt": "Dia (perempuan) baru di sini.", "answers": ["Sie ist neu hier."]}
+      ]
+    }
+  },
+  {
+    "id": "02-menschen", "level": "A1", "theme": "Menschen", "title": "Orang",
+    "dialogue": [
+      {"de": "Das ist meine Familie.", "id": "Ini keluargaku."},
+      {"de": "Wo wohnt deine Schwester?", "id": "Kakak/adik perempuanmu tinggal di mana?"},
+      {"de": "Sie wohnt in Hamburg und lernt Deutsch.", "id": "Dia tinggal di Hamburg dan belajar bahasa Jerman."},
+      {"de": "Wir lernen auch Deutsch!", "id": "Kami juga belajar bahasa Jerman!"}
+    ],
+    "grammar": {
+      "id": "praesens", "title": "Präsens: akhiran kata kerja",
+      "explanation": [
+        "Kata kerja beraturan: ambil akar katanya (wohnen → wohn-), lalu tambahkan akhiran sesuai subjek.",
+        "Akar yang berakhir -t atau -d menambah -e- sebelum -st dan -t: du arbeitest, er arbeitet."
+      ],
+      "table": [["", "akhiran", "wohnen"], ["ich", "-e", "wohne"], ["du", "-st", "wohnst"], ["er/sie/es", "-t", "wohnt"], ["wir", "-en", "wohnen"], ["ihr", "-t", "wohnt"], ["sie/Sie", "-en", "wohnen"]],
+      "examples": [
+        {"de": "Ich wohne in Jakarta.", "id": "Saya tinggal di Jakarta."},
+        {"de": "Er lernt Deutsch.", "id": "Dia belajar bahasa Jerman."},
+        {"de": "Du arbeitest viel.", "id": "Kamu banyak bekerja."}
+      ],
+      "drills": [
+        {"id": "pr-1", "kind": "gap", "prompt": "Saya tinggal di Bandung. (wohnen)", "sentence": "Ich ___ in Bandung.", "answers": ["wohne"]},
+        {"id": "pr-2", "kind": "gap", "prompt": "Kamu belajar bahasa Jerman. (lernen)", "sentence": "Du ___ Deutsch.", "answers": ["lernst"]},
+        {"id": "pr-3", "kind": "gap", "prompt": "Dia (perempuan) kenal Paul. (kennen)", "sentence": "Sie ___ Paul.", "answers": ["kennt"]},
+        {"id": "pr-4", "kind": "gap", "prompt": "Kami tinggal di Berlin. (wohnen)", "sentence": "Wir ___ in Berlin.", "answers": ["wohnen"]},
+        {"id": "pr-5", "kind": "gap", "prompt": "Kamu bekerja hari ini. (arbeiten)", "sentence": "Du ___ heute.", "answers": ["arbeitest"]},
+        {"id": "pr-6", "kind": "gap", "prompt": "Kalian datang terlambat. (kommen)", "sentence": "Ihr ___ spät.", "answers": ["kommt"]},
+        {"id": "pr-7", "kind": "gap", "prompt": "Ayah bekerja di Bonn. (arbeiten)", "sentence": "Der Vater ___ in Bonn.", "answers": ["arbeitet"]},
+        {"id": "pr-8", "kind": "order", "prompt": "Kami belajar bahasa Jerman.", "answers": ["Wir lernen Deutsch."]}
+      ]
+    }
+  },
+  {
+    "id": "03-essen", "level": "A1", "theme": "Essen", "title": "Makan",
+    "dialogue": [
+      {"de": "Was möchtest du?", "id": "Kamu mau apa?"},
+      {"de": "Ich möchte einen Kaffee und ein Brot.", "id": "Saya mau satu kopi dan satu roti."},
+      {"de": "Und ich nehme eine Suppe.", "id": "Dan saya ambil satu sup."},
+      {"de": "Hast du keinen Hunger?", "id": "Kamu tidak lapar?"}
+    ],
+    "grammar": {
+      "id": "akkusativ-ein", "title": "Akkusativ: einen, eine, ein",
+      "explanation": [
+        "Benda yang dikenai kata kerja (objek) memakai Akkusativ. Kata kerja seperti möchten, haben, nehmen, kaufen selalu punya objek.",
+        "Hanya maskulin yang berubah: ein → einen, kein → keinen. Feminin dan netral tetap."
+      ],
+      "table": [["", "Nominativ", "Akkusativ"], ["der (m)", "ein Kaffee", "einen Kaffee"], ["die (f)", "eine Suppe", "eine Suppe"], ["das (n)", "ein Brot", "ein Brot"], ["negasi m", "kein Tee", "keinen Tee"]],
+      "examples": [
+        {"de": "Ich möchte einen Tee.", "id": "Saya mau teh."},
+        {"de": "Sie kauft eine Banane.", "id": "Dia membeli pisang."},
+        {"de": "Wir haben keinen Käse.", "id": "Kami tidak punya keju."}
+      ],
+      "drills": [
+        {"id": "ak-1", "kind": "gap", "prompt": "Saya mau satu kopi. (der Kaffee)", "sentence": "Ich möchte ___ Kaffee.", "answers": ["einen"]},
+        {"id": "ak-2", "kind": "gap", "prompt": "Dia mengambil satu sup. (die Suppe)", "sentence": "Er nimmt ___ Suppe.", "answers": ["eine"]},
+        {"id": "ak-3", "kind": "gap", "prompt": "Kami membeli roti. (das Brot)", "sentence": "Wir kaufen ___ Brot.", "answers": ["ein"]},
+        {"id": "ak-4", "kind": "gap", "prompt": "Saya tidak punya teh. (der Tee)", "sentence": "Ich habe ___ Tee.", "answers": ["keinen"]},
+        {"id": "ak-5", "kind": "gap", "prompt": "Kamu mau satu apel? (der Apfel)", "sentence": "Möchtest du ___ Apfel?", "answers": ["einen"]},
+        {"id": "ak-6", "kind": "gap", "prompt": "Dia tidak makan daging. (das Fleisch)", "sentence": "Sie isst ___ Fleisch.", "answers": ["kein"]},
+        {"id": "ak-7", "kind": "gap", "prompt": "Saya mau satu kue. (der Kuchen)", "sentence": "Ich möchte ___ Kuchen.", "answers": ["einen"]},
+        {"id": "ak-8", "kind": "order", "prompt": "Saya mau satu kopi.", "answers": ["Ich möchte einen Kaffee."]}
+      ]
+    }
+  },
+  {
+    "id": "04-wohnen", "level": "A1", "theme": "Wohnen", "title": "Tempat tinggal",
+    "dialogue": [
+      {"de": "Ist die Wohnung groß?", "id": "Apartemennya besar?"},
+      {"de": "Nein, sie ist klein, aber die Küche ist neu.", "id": "Tidak, kecil, tapi dapurnya baru."},
+      {"de": "Gibt es einen Garten?", "id": "Ada kebun?"},
+      {"de": "Nein, das ist kein Haus. Es gibt keinen Garten.", "id": "Tidak, ini bukan rumah. Tidak ada kebun."}
+    ],
+    "grammar": {
+      "id": "nicht-kein", "title": "nicht atau kein",
+      "explanation": [
+        "kein menegasikan kata benda yang tanpa artikel atau dengan ein: Das ist ein Haus → Das ist kein Haus.",
+        "nicht menegasikan kata kerja, kata sifat, atau kata benda dengan der/die/das: Die Wohnung ist nicht groß.",
+        "kein berubah seperti ein: kein (m/n), keine (f, jamak), keinen (m Akkusativ)."
+      ],
+      "table": [["kalimat", "negasi"], ["Das ist ein Tisch.", "Das ist kein Tisch."], ["Ich habe Zeit.", "Ich habe keine Zeit."], ["Das Zimmer ist groß.", "Das Zimmer ist nicht groß."], ["Ich schlafe.", "Ich schlafe nicht."]],
+      "examples": [
+        {"de": "Das ist keine Lampe.", "id": "Itu bukan lampu."},
+        {"de": "Das Bad ist nicht neu.", "id": "Kamar mandinya tidak baru."},
+        {"de": "Wir haben keinen Schrank.", "id": "Kami tidak punya lemari."}
+      ],
+      "drills": [
+        {"id": "nk-1", "kind": "gap", "prompt": "Ini bukan kursi. (der Stuhl)", "sentence": "Das ist ___ Stuhl.", "answers": ["kein"]},
+        {"id": "nk-2", "kind": "gap", "prompt": "Dapurnya tidak besar.", "sentence": "Die Küche ist ___ groß.", "answers": ["nicht"]},
+        {"id": "nk-3", "kind": "gap", "prompt": "Saya tidak punya kunci. (der Schlüssel)", "sentence": "Ich habe ___ Schlüssel.", "answers": ["keinen"]},
+        {"id": "nk-4", "kind": "gap", "prompt": "Itu bukan pintu. (die Tür)", "sentence": "Das ist ___ Tür.", "answers": ["keine"]},
+        {"id": "nk-5", "kind": "gap", "prompt": "Dia tidak tidur.", "sentence": "Er schläft ___.", "answers": ["nicht"]},
+        {"id": "nk-6", "kind": "gap", "prompt": "Kami tidak punya waktu.", "sentence": "Wir haben ___ Zeit.", "answers": ["keine"]},
+        {"id": "nk-7", "kind": "gap", "prompt": "Sewanya tidak mahal.", "sentence": "Die Miete ist ___ teuer.", "answers": ["nicht"]},
+        {"id": "nk-8", "kind": "order", "prompt": "Apartemennya tidak besar.", "answers": ["Die Wohnung ist nicht groß."]}
+      ]
+    }
+  },
+  {
+    "id": "05-stadt", "level": "A1", "theme": "Stadt", "title": "Kota",
+    "dialogue": [
+      {"de": "Entschuldigung, wo ist der Bahnhof?", "id": "Permisi, stasiunnya di mana?"},
+      {"de": "Gehen Sie geradeaus und dann links.", "id": "Jalan lurus lalu belok kiri."},
+      {"de": "Wie weit ist das?", "id": "Seberapa jauh?"},
+      {"de": "Nicht weit. Heute fährt auch ein Bus.", "id": "Tidak jauh. Hari ini juga ada bus."}
+    ],
+    "grammar": {
+      "id": "verb-position", "title": "Kata kerja di posisi 2",
+      "explanation": [
+        "Dalam kalimat berita dan pertanyaan W (wo, wie, was, wann…), kata kerja selalu di posisi kedua.",
+        "Kalau kalimat dimulai dengan kata lain (Heute, Dann…), subjek pindah ke belakang kata kerja: Heute fahre ich.",
+        "Pertanyaan ya/tidak dimulai dengan kata kerja: Fährst du heute?"
+      ],
+      "table": [["posisi 1", "posisi 2", "sisanya"], ["Ich", "fahre", "heute nach Berlin."], ["Heute", "fahre", "ich nach Berlin."], ["Wohin", "fährst", "du heute?"], ["—", "Fährst", "du heute? (ja/tidak)"]],
+      "examples": [
+        {"de": "Wo ist die Haltestelle?", "id": "Halte di mana?"},
+        {"de": "Morgen fahren wir mit dem Zug.", "id": "Besok kami naik kereta."},
+        {"de": "Ist das weit?", "id": "Apakah itu jauh?"}
+      ],
+      "drills": [
+        {"id": "vp-1", "kind": "order", "prompt": "Hari ini saya naik bus.", "answers": ["Heute fahre ich mit dem Bus.", "Ich fahre heute mit dem Bus."]},
+        {"id": "vp-2", "kind": "order", "prompt": "Stasiunnya di mana?", "answers": ["Wo ist der Bahnhof?"]},
+        {"id": "vp-3", "kind": "order", "prompt": "Besok kami ke Hamburg.", "answers": ["Morgen fahren wir nach Hamburg.", "Wir fahren morgen nach Hamburg."]},
+        {"id": "vp-4", "kind": "order", "prompt": "Apakah kamu naik kereta?", "answers": ["Fährst du mit dem Zug?"]},
+        {"id": "vp-5", "kind": "gap", "prompt": "Sekarang saya belok kiri. (gehen)", "sentence": "Jetzt ___ ich links.", "answers": ["gehe"]},
+        {"id": "vp-6", "kind": "gap", "prompt": "Ke mana kamu pergi? (fahren)", "sentence": "Wohin ___ du?", "answers": ["fährst"]},
+        {"id": "vp-7", "kind": "order", "prompt": "Apotek ada di sebelah kanan.", "answers": ["Die Apotheke ist rechts.", "Rechts ist die Apotheke."]},
+        {"id": "vp-8", "kind": "order", "prompt": "Bagaimana saya ke bandara?", "answers": ["Wie komme ich zum Flughafen?"]}
+      ]
+    }
+  },
+  {
+    "id": "06-zeit", "level": "A1", "theme": "Zeit", "title": "Waktu",
+    "dialogue": [
+      {"de": "Wann stehst du auf?", "id": "Kamu bangun jam berapa?"},
+      {"de": "Ich stehe um sechs Uhr auf.", "id": "Saya bangun jam enam."},
+      {"de": "So früh! Ich schlafe am Wochenende immer lange.", "id": "Pagi sekali! Saya selalu tidur lama di akhir pekan."},
+      {"de": "Am Montag fängt der Kurs an.", "id": "Hari Senin kursusnya mulai."}
+    ],
+    "grammar": {
+      "id": "trennbar", "title": "Kata kerja terpisah",
+      "explanation": [
+        "Beberapa kata kerja punya awalan yang lepas: aufstehen, anfangen, einkaufen, anrufen.",
+        "Di kalimat biasa, bagian kata kerjanya di posisi 2 dan awalannya pindah ke akhir kalimat: Ich stehe um sechs Uhr auf.",
+        "Penekanan suara selalu pada awalan: AUFstehen."
+      ],
+      "table": [["infinitif", "kalimat"], ["aufstehen", "Ich stehe früh auf."], ["anfangen", "Der Film fängt um acht an."], ["einkaufen", "Wir kaufen heute ein."], ["anrufen", "Rufst du mich an?"]],
+      "examples": [
+        {"de": "Wann fängt der Kurs an?", "id": "Kursusnya mulai kapan?"},
+        {"de": "Er ruft seine Mutter an.", "id": "Dia menelepon ibunya."},
+        {"de": "Wir kaufen am Samstag ein.", "id": "Kami belanja hari Sabtu."}
+      ],
+      "drills": [
+        {"id": "tr-1", "kind": "order", "prompt": "Saya bangun jam tujuh.", "answers": ["Ich stehe um sieben Uhr auf."]},
+        {"id": "tr-2", "kind": "gap", "prompt": "Filmnya mulai jam delapan. (anfangen)", "sentence": "Der Film fängt um acht ___.", "answers": ["an"]},
+        {"id": "tr-3", "kind": "gap", "prompt": "Kami belanja hari ini. (einkaufen)", "sentence": "Wir ___ heute ein.", "answers": ["kaufen"]},
+        {"id": "tr-4", "kind": "order", "prompt": "Kamu menelepon saya?", "answers": ["Rufst du mich an?"]},
+        {"id": "tr-5", "kind": "gap", "prompt": "Dia bangun pagi. (aufstehen)", "sentence": "Sie ___ früh auf.", "answers": ["steht"]},
+        {"id": "tr-6", "kind": "gap", "prompt": "Kursusnya mulai hari Senin. (anfangen)", "sentence": "Am Montag ___ der Kurs an.", "answers": ["fängt"]},
+        {"id": "tr-7", "kind": "gap", "prompt": "Saya menelepon ibu saya. (anrufen)", "sentence": "Ich rufe meine Mutter ___.", "answers": ["an"]},
+        {"id": "tr-8", "kind": "order", "prompt": "Besok kami belanja.", "answers": ["Morgen kaufen wir ein.", "Wir kaufen morgen ein."]}
+      ]
+    }
+  },
+  {
+    "id": "07-arbeit", "level": "A1", "theme": "Arbeit", "title": "Kerja",
+    "dialogue": [
+      {"de": "Kannst du heute arbeiten?", "id": "Kamu bisa kerja hari ini?"},
+      {"de": "Nein, ich muss zum Kurs gehen.", "id": "Tidak, saya harus pergi ke kursus."},
+      {"de": "Schade. Der Chef will mit dir sprechen.", "id": "Sayang. Bos mau bicara denganmu."},
+      {"de": "Ich kann morgen kommen.", "id": "Saya bisa datang besok."}
+    ],
+    "grammar": {
+      "id": "modal", "title": "Modalverben: können, müssen, wollen",
+      "explanation": [
+        "Modalverb di posisi 2, kata kerja utama dalam bentuk infinitif di akhir kalimat: Ich kann heute arbeiten.",
+        "ich dan er/sie/es tidak punya akhiran dan sama bentuknya: ich kann, er kann.",
+        "möchten (ingin, sopan) bekerja sama: Ich möchte Deutsch lernen."
+      ],
+      "table": [["", "können", "müssen", "wollen"], ["ich", "kann", "muss", "will"], ["du", "kannst", "musst", "willst"], ["er/sie/es", "kann", "muss", "will"], ["wir", "können", "müssen", "wollen"], ["ihr", "könnt", "müsst", "wollt"], ["sie/Sie", "können", "müssen", "wollen"]],
+      "examples": [
+        {"de": "Ich muss heute arbeiten.", "id": "Saya harus kerja hari ini."},
+        {"de": "Kannst du Englisch sprechen?", "id": "Kamu bisa bahasa Inggris?"},
+        {"de": "Wir wollen Deutsch lernen.", "id": "Kami mau belajar bahasa Jerman."}
+      ],
+      "drills": [
+        {"id": "mo-1", "kind": "gap", "prompt": "Saya bisa membaca. (können)", "sentence": "Ich ___ lesen.", "answers": ["kann"]},
+        {"id": "mo-2", "kind": "gap", "prompt": "Kamu harus bekerja. (müssen)", "sentence": "Du ___ arbeiten.", "answers": ["musst"]},
+        {"id": "mo-3", "kind": "gap", "prompt": "Dia mau menulis email. (wollen)", "sentence": "Er ___ eine E-Mail schreiben.", "answers": ["will"]},
+        {"id": "mo-4", "kind": "gap", "prompt": "Kalian bisa bertanya. (können)", "sentence": "Ihr ___ fragen.", "answers": ["könnt"]},
+        {"id": "mo-5", "kind": "order", "prompt": "Saya harus belajar hari ini.", "answers": ["Ich muss heute lernen.", "Heute muss ich lernen."]},
+        {"id": "mo-6", "kind": "order", "prompt": "Kamu bisa membantu saya?", "answers": ["Kannst du mir helfen?"]},
+        {"id": "mo-7", "kind": "gap", "prompt": "Kami harus pergi sekarang. (müssen)", "sentence": "Wir ___ jetzt gehen.", "answers": ["müssen"]},
+        {"id": "mo-8", "kind": "order", "prompt": "Dia (perempuan) mau bekerja di Berlin.", "answers": ["Sie will in Berlin arbeiten."]}
+      ]
+    }
+  },
+  {
+    "id": "08-einkaufen", "level": "A1", "theme": "Einkaufen", "title": "Belanja",
+    "dialogue": [
+      {"de": "Ich suche meine Tasche.", "id": "Saya mencari tas saya."},
+      {"de": "Ist das deine Tasche?", "id": "Apakah ini tasmu?"},
+      {"de": "Ja, danke! Und wo ist mein Handy?", "id": "Ya, terima kasih! Dan HP saya di mana?"},
+      {"de": "Dein Handy ist an der Kasse.", "id": "HP-mu ada di kasir."}
+    ],
+    "grammar": {
+      "id": "possessiv", "title": "mein, dein, sein, ihr",
+      "explanation": [
+        "Kata milik berubah seperti ein: mein (m/n), meine (f, jamak), meinen (m Akkusativ).",
+        "sein = miliknya (laki-laki), ihr = miliknya (perempuan) atau milik mereka, Ihr = milik Anda."
+      ],
+      "table": [["", "m", "f", "n", "jamak"], ["saya", "mein", "meine", "mein", "meine"], ["kamu", "dein", "deine", "dein", "deine"], ["dia (lk)", "sein", "seine", "sein", "seine"], ["dia (pr)", "ihr", "ihre", "ihr", "ihre"], ["kami", "unser", "unsere", "unser", "unsere"]],
+      "examples": [
+        {"de": "Das ist mein Schuh.", "id": "Itu sepatu saya."},
+        {"de": "Wo ist deine Jacke?", "id": "Jaketmu di mana?"},
+        {"de": "Er sucht seinen Schlüssel.", "id": "Dia mencari kuncinya."}
+      ],
+      "drills": [
+        {"id": "po-1", "kind": "gap", "prompt": "Ini tas saya. (die Tasche)", "sentence": "Das ist ___ Tasche.", "answers": ["meine"]},
+        {"id": "po-2", "kind": "gap", "prompt": "Di mana HP-mu? (das Handy)", "sentence": "Wo ist ___ Handy?", "answers": ["dein"]},
+        {"id": "po-3", "kind": "gap", "prompt": "Dia (lk) mencari jaketnya. (die Jacke)", "sentence": "Er sucht ___ Jacke.", "answers": ["seine"]},
+        {"id": "po-4", "kind": "gap", "prompt": "Dia (pr) membeli bajunya. (das Kleid)", "sentence": "Sie kauft ___ Kleid.", "answers": ["ihr"]},
+        {"id": "po-5", "kind": "gap", "prompt": "Saya mencari kunci saya. (der Schlüssel)", "sentence": "Ich suche ___ Schlüssel.", "answers": ["meinen"]},
+        {"id": "po-6", "kind": "gap", "prompt": "Itu sepatu kami. (jamak)", "sentence": "Das sind ___ Schuhe.", "answers": ["unsere"]},
+        {"id": "po-7", "kind": "gap", "prompt": "Apakah ini celana Anda? (die Hose)", "sentence": "Ist das ___ Hose?", "answers": ["Ihre"]},
+        {"id": "po-8", "kind": "order", "prompt": "Di mana tas saya?", "answers": ["Wo ist meine Tasche?"]}
+      ]
+    }
+  },
+  {
+    "id": "09-koerper", "level": "A1", "theme": "Körper", "title": "Tubuh",
+    "dialogue": [
+      {"de": "Was fehlt Ihnen?", "id": "Anda sakit apa?"},
+      {"de": "Mein Kopf tut weh und ich habe Fieber.", "id": "Kepala saya sakit dan saya demam."},
+      {"de": "Trinken Sie viel Wasser und bleiben Sie im Bett.", "id": "Minum banyak air dan tetaplah di tempat tidur."},
+      {"de": "Nimm die Tablette am Abend!", "id": "Minum tabletnya malam hari!"}
+    ],
+    "grammar": {
+      "id": "imperativ", "title": "Imperativ: kalimat perintah",
+      "explanation": [
+        "Sie (sopan): kata kerja + Sie: Trinken Sie Wasser!",
+        "du: akar kata kerja tanpa du dan tanpa -st: du trinkst → Trink! Kata kerja yang berubah e → i tetap berubah: du nimmst → Nimm!",
+        "ihr: sama seperti bentuk ihr, tanpa ihr: Trinkt Wasser!"
+      ],
+      "table": [["infinitif", "Sie", "du", "ihr"], ["trinken", "Trinken Sie!", "Trink!", "Trinkt!"], ["nehmen", "Nehmen Sie!", "Nimm!", "Nehmt!"], ["schlafen", "Schlafen Sie!", "Schlaf!", "Schlaft!"], ["sein", "Seien Sie!", "Sei!", "Seid!"]],
+      "examples": [
+        {"de": "Gehen Sie zum Arzt!", "id": "Pergilah ke dokter!"},
+        {"de": "Nimm eine Tablette!", "id": "Minum satu tablet!"},
+        {"de": "Sei ruhig!", "id": "Tenanglah!"}
+      ],
+      "drills": [
+        {"id": "im-1", "kind": "gap", "prompt": "Minum air! (du, trinken)", "sentence": "___ Wasser!", "answers": ["Trink", "Trinke"]},
+        {"id": "im-2", "kind": "gap", "prompt": "Ambil tabletnya! (du, nehmen)", "sentence": "___ die Tablette!", "answers": ["Nimm"]},
+        {"id": "im-3", "kind": "gap", "prompt": "Pergilah ke dokter! (Sie, gehen)", "sentence": "___ Sie zum Arzt!", "answers": ["Gehen"]},
+        {"id": "im-4", "kind": "gap", "prompt": "Tidurlah lebih lama! (du, schlafen)", "sentence": "___ länger!", "answers": ["Schlaf", "Schlafe"]},
+        {"id": "im-5", "kind": "gap", "prompt": "Tenanglah! (du, sein)", "sentence": "___ ruhig!", "answers": ["Sei"]},
+        {"id": "im-6", "kind": "order", "prompt": "Minum banyak air! (Sie)", "answers": ["Trinken Sie viel Wasser!"]},
+        {"id": "im-7", "kind": "gap", "prompt": "Bantu saya! (ihr, helfen)", "sentence": "___ mir!", "answers": ["Helft"]},
+        {"id": "im-8", "kind": "order", "prompt": "Tetaplah di tempat tidur! (du)", "answers": ["Bleib im Bett!", "Bleibe im Bett!"]}
+      ]
+    }
+  },
+  {
+    "id": "10-freizeit", "level": "A1", "theme": "Freizeit", "title": "Waktu luang",
+    "dialogue": [
+      {"de": "Was hast du am Wochenende gemacht?", "id": "Akhir pekan kamu ngapain?"},
+      {"de": "Ich habe Fußball gespielt.", "id": "Saya main sepak bola."},
+      {"de": "Und ich habe einen Film gesehen.", "id": "Dan saya menonton film."},
+      {"de": "Hast du auch Musik gehört?", "id": "Kamu juga dengar musik?"}
+    ],
+    "grammar": {
+      "id": "perfekt", "title": "Perfekt dengan haben",
+      "explanation": [
+        "Untuk bercerita tentang masa lalu: haben di posisi 2, Partizip II di akhir kalimat.",
+        "Kata kerja beraturan: ge- + akar + -t: spielen → gespielt, machen → gemacht.",
+        "Beberapa tidak beraturan, hafalkan: sehen → gesehen, lesen → gelesen, trinken → getrunken.",
+        "Kata kerja gerak (gehen, fahren) memakai sein. Itu nanti di A2."
+      ],
+      "table": [["infinitif", "Partizip II", "kalimat"], ["spielen", "gespielt", "Ich habe gespielt."], ["machen", "gemacht", "Was hast du gemacht?"], ["hören", "gehört", "Wir haben Musik gehört."], ["sehen", "gesehen", "Sie hat einen Film gesehen."]],
+      "examples": [
+        {"de": "Ich habe Tennis gespielt.", "id": "Saya main tenis."},
+        {"de": "Was hast du gestern gemacht?", "id": "Kemarin kamu ngapain?"},
+        {"de": "Er hat ein Buch gelesen.", "id": "Dia membaca buku."}
+      ],
+      "drills": [
+        {"id": "pf-1", "kind": "gap", "prompt": "Saya main sepak bola. (spielen)", "sentence": "Ich habe Fußball ___.", "answers": ["gespielt"]},
+        {"id": "pf-2", "kind": "gap", "prompt": "Kamu ngapain? (machen)", "sentence": "Was hast du ___?", "answers": ["gemacht"]},
+        {"id": "pf-3", "kind": "gap", "prompt": "Dia (pr) menonton film.", "sentence": "Sie ___ einen Film gesehen.", "answers": ["hat"]},
+        {"id": "pf-4", "kind": "gap", "prompt": "Kami mendengar musik. (hören)", "sentence": "Wir haben Musik ___.", "answers": ["gehört"]},
+        {"id": "pf-5", "kind": "gap", "prompt": "Dia membaca buku. (lesen)", "sentence": "Er hat ein Buch ___.", "answers": ["gelesen"]},
+        {"id": "pf-6", "kind": "order", "prompt": "Kemarin saya main tenis.", "answers": ["Gestern habe ich Tennis gespielt.", "Ich habe gestern Tennis gespielt."]},
+        {"id": "pf-7", "kind": "gap", "prompt": "Kalian minum kopi? (trinken)", "sentence": "Habt ihr Kaffee ___?", "answers": ["getrunken"]},
+        {"id": "pf-8", "kind": "order", "prompt": "Kamu sudah menonton filmnya?", "answers": ["Hast du den Film gesehen?"]}
+      ]
+    }
+  }
+]

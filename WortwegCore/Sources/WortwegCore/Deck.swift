@@ -6,13 +6,20 @@ public enum Deck {
     /// mixes topics while every theme's own list stays in frequency order.
     public static let a1: [StudyCard] = {
         do {
-            return interleave(try loadThemes(folder: "a1"))
+            return interleave(try loadThemes(folder: "a1").map(\.cards))
         } catch {
             preconditionFailure("Bundled A1 deck is unreadable: \(error)")
         }
     }()
 
-    static func loadThemes(folder: String) throws -> [[StudyCard]] {
+    /// Card ids per theme file, keyed by the file name without extension ("01-grundlagen").
+    /// Theme units (0033) join these to their dialogue and grammar.
+    public static let a1Themes: [String: [String]] = {
+        let themes = (try? loadThemes(folder: "a1")) ?? []
+        return Dictionary(uniqueKeysWithValues: themes.map { ($0.name, $0.cards.map(\.id)) })
+    }()
+
+    static func loadThemes(folder: String) throws -> [(name: String, cards: [StudyCard])] {
         guard let url = Bundle.module.url(forResource: folder, withExtension: nil) else {
             throw CocoaError(.fileNoSuchFile)
         }
@@ -20,7 +27,12 @@ public enum Deck {
             .filter { $0.pathExtension == "json" }
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
         let decoder = JSONDecoder()
-        return try files.map { try decoder.decode([StudyCard].self, from: Data(contentsOf: $0)) }
+        return try files.map {
+            (
+                $0.deletingPathExtension().lastPathComponent,
+                try decoder.decode([StudyCard].self, from: Data(contentsOf: $0))
+            )
+        }
     }
 
     static func interleave(_ themes: [[StudyCard]]) -> [StudyCard] {
