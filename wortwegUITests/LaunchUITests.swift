@@ -75,3 +75,30 @@ extension LaunchUITests {
                 .waitForExistence(timeout: 2))
     }
 }
+
+extension LaunchUITests {
+    /// A perfect dictation locks in and moves on by itself (0026).
+    @MainActor
+    func testPerfectDictationMovesOn() {
+        let app = launch(["-forceMode", "dictate"])
+        let field = app.textFields["answer.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("Hallo, ich bin neu hier\n")
+        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 4))
+    }
+
+    /// A dictation under 90% shows the marked sentence, waits for Return and comes back at the end.
+    @MainActor
+    func testMissedDictationShowsMarksAndRequeues() {
+        let app = launch(["-forceMode", "dictate"])
+        let field = app.textFields["answer.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("Hallo ich bin hier\n")
+        XCTAssertTrue(app.descendants(matching: .any)["dictation.marks"].waitForExistence(timeout: 3))
+        let feedback = app.descendants(matching: .any)["answer.feedback"]
+        XCTAssertTrue(feedback.label.contains("80% kata benar"), feedback.label)
+        XCTAssertTrue(app.staticTexts["1 / 12"].exists)
+        app.buttons["answer.submit"].tap()
+        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
+    }
+}
