@@ -1,10 +1,22 @@
+import SwiftData
 import SwiftUI
 
 @main
 struct WortwegApp: App {
+    /// UI tests launch with `-uiTesting` so every run starts from a fresh, in-memory deck.
+    private let container = ProgressStore.container(
+        inMemory: ProcessInfo.processInfo.arguments.contains("-uiTesting"))
+    @State private var store: ProgressStore
+
+    init() {
+        _store = State(initialValue: ProgressStore(context: container.mainContext))
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
+                .environment(store)
         }
+        .modelContainer(container)
     }
 }

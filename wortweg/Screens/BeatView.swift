@@ -45,20 +45,18 @@ struct BeatView: View {
                 Button(action: onStop) {
                     Text("Berhenti")
                         .font(.displayBold(18))
-                        .frame(maxWidth: .infinity, minHeight: 72)
-                        .background(ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .frame(maxWidth: .infinity, minHeight: 64)
                 }
+                .buttonStyle(KeyButtonStyle.secondary(ground: ground, ink: ink))
                 .accessibilityIdentifier("beat.stop")
                 Button(action: onContinue) {
                     Text("Lanjut")
                         .font(.displayBold(18))
-                        .frame(maxWidth: .infinity, minHeight: 72)
-                        .foregroundStyle(ground)
-                        .background(ink, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .frame(maxWidth: .infinity, minHeight: 64)
                 }
+                .buttonStyle(KeyButtonStyle(face: ink, ink: ground))
                 .accessibilityIdentifier("beat.continue")
             }
-            .buttonStyle(PressableButtonStyle())
         }
         .padding(.horizontal, Spacing.s)
         .padding(.vertical, Spacing.xs)

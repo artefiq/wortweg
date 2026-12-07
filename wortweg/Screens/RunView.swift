@@ -5,6 +5,8 @@ import WortwegCore
 /// Colour stays calm while thinking; only milestones flood (docs/decisions/0020-direction-puls-fokus.md).
 struct RunView: View {
     @Binding var sprint: Sprint
+    /// Called once per answer, before the sprint moves on, so the review is scheduled and saved.
+    let onAnswer: (StudyCard, Bool) -> Void
     /// Combo milestone reached; flood from this global point.
     let onMilestone: (CGPoint) -> Void
     /// Sprint over; celebrate from this global point.
@@ -53,9 +55,10 @@ struct RunView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 17, weight: .black))
                     .frame(width: 44, height: 44)
-                    .background(ink.opacity(0.12), in: Circle())
             }
-            .buttonStyle(PressableButtonStyle())
+            .buttonStyle(
+                KeyButtonStyle.secondary(ground: ground, ink: ink, radius: 22, depth: Spacing.xxs)
+            )
             .accessibilityLabel("Tutup")
             Spacer()
             Text("\(sprint.position) / \(sprint.cards.count)")
@@ -66,7 +69,7 @@ struct RunView: View {
 
     private func cardArea(_ card: StudyCard) -> some View {
         Button {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { revealed = true }
+            reveal(card)
         } label: {
             ZStack(alignment: .topTrailing) {
                 Text("×\(shownCombo)")
@@ -91,10 +94,17 @@ struct RunView: View {
                         )
                         .foregroundStyle(flood == nil ? Palette.article(card.article) : ink)
                         .modifier(Shake(travel: shake))
-                        Text("\(card.gloss) · \(card.sentenceID)")
-                            .font(.label(28))
-                            .opacity(revealed ? 1 : 0)
-                            .offset(y: revealed ? 0 : Spacing.s)
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
+                            Text(card.gloss).font(.label(28))
+                            if let plural = card.spokenPlural {
+                                Text("jamak: \(plural)").font(.label(15)).opacity(0.7)
+                            }
+                            Text(card.sentenceDE).font(.label(20)).padding(.top, Spacing.xs)
+                            Text(card.sentenceID).font(.label(17)).opacity(0.7)
+                        }
+                        .opacity(revealed ? 1 : 0)
+                        .offset(y: revealed ? 0 : Spacing.s)
+                        .accessibilityHidden(!revealed)
                         Text("Ketuk untuk lihat arti")
                             .font(.label(15))
                             .opacity(revealed ? 0 : 0.7)
@@ -115,13 +125,13 @@ struct RunView: View {
         } label: {
             Text(title)
                 .font(.displayBold(24))
-                .frame(maxWidth: .infinity, minHeight: 96)
-                .foregroundStyle(knewIt ? ground : ink)
-                .background(
-                    knewIt ? ink : ink.opacity(0.12),
-                    in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .frame(maxWidth: .infinity, minHeight: 88)
         }
-        .buttonStyle(PressableButtonStyle())
+        .buttonStyle(
+            knewIt
+                ? KeyButtonStyle(face: ink, ink: ground, releaseClick: false)
+                : .secondary(ground: ground, ink: ink, releaseClick: false)
+        )
         .disabled(busy)
         .onGeometryChange(for: CGRect.self) {
             $0.frame(in: .global)
@@ -135,12 +145,13 @@ struct RunView: View {
         guard !busy else { return }
         busy = true
         var next = sprint
-        guard let outcome = next.answer(knewIt: knewIt) else { return }
+        guard let card = next.current, let outcome = next.answer(knewIt: knewIt) else { return }
+        onAnswer(card, knewIt)
         let origin = CGPoint(
             x: (knewIt ? bisaFrame : lagiFrame).midX,
             y: (knewIt ? bisaFrame : lagiFrame).midY)
 
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { revealed = true }
+        if !revealed { reveal(card) }
         let pause: Duration
         switch outcome {
         case .correct(let combo, _, let floods):
@@ -173,6 +184,15 @@ struct RunView: View {
             }
             busy = false
         }
+    }
+}
+
+extension RunView {
+    /// Shows the meaning and example, and reads the German sentence aloud.
+    fileprivate func reveal(_ card: StudyCard) {
+        guard !revealed else { return }
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { revealed = true }
+        Speaker.shared.say(card.sentenceDE)
     }
 }
 
@@ -209,5 +229,5 @@ struct SlamText: View {
 
 #Preview {
     @Previewable @State var sprint = Sprint(cards: SampleDeck.a1)
-    RunView(sprint: $sprint, onMilestone: { _ in }, onFinished: { _ in }, onClose: {})
+    RunView(sprint: $sprint, onAnswer: { _, _ in }, onMilestone: { _ in }, onFinished: { _ in }, onClose: {})
 }

@@ -4,22 +4,24 @@ import WortwegCore
 /// One job: start learning. Giant count of waiting cards and one LOS button
 /// (docs/decisions/0004-home-screen.md).
 struct HomeView: View {
-    let dueCount: Int
+    let queue: RunQueue
     let onStart: () -> Void
+
+    private var canStart: Bool { !queue.next(1).isEmpty }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             StrandBars(fractions: [0, 0, 0, 0])
             Spacer(minLength: Spacing.m)
-            Text("\(dueCount)")
+            Text("\(queue.waitingCount)")
                 .font(.display(200))
                 .kerning(-8)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-            Text("Karten\nwarten.")
+            Text(queue.waitingCount > 0 ? "Karten\nwarten." : "Alles\nerledigt.")
                 .font(.display(56))
                 .kerning(-2)
-            Text("\(dueCount) kartu siap diulang · 0 dari 90 menit")
+            Text(caption)
                 .font(.label(17))
                 .padding(.top, Spacing.s)
             Spacer(minLength: Spacing.m)
@@ -32,16 +34,22 @@ struct HomeView: View {
                         .symbolEffect(.wiggle.right, options: .repeat(.periodic(delay: 1.2)))
                 }
                 .padding(.horizontal, Spacing.m)
-                .frame(height: 88)
-                .foregroundStyle(Palette.ground)
-                .background(Palette.ink, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .frame(height: 80)
             }
-            .buttonStyle(PressableButtonStyle())
+            .buttonStyle(KeyButtonStyle(face: Palette.ink, ink: Palette.ground))
+            .disabled(!canStart)
+            .opacity(canStart ? 1 : 0.3)
             .accessibilityIdentifier("home.los")
         }
         .padding(.horizontal, Spacing.s)
         .padding(.top, Spacing.xs)
         .padding(.bottom, Spacing.xs)
+    }
+
+    private var caption: String {
+        if canStart && queue.waitingCount == 0 { return "Beberapa kartu bisa diulang lebih awal" }
+        if !canStart { return "Selesai untuk hari ini · kembali besok" }
+        return "\(queue.due.count) ulangan · \(queue.fresh.count) kata baru"
     }
 }
 
@@ -79,5 +87,5 @@ extension Array where Element == Double {
 }
 
 #Preview {
-    HomeView(dueCount: 42, onStart: {})
+    HomeView(queue: RunQueue(deck: SampleDeck.a1, states: [:], now: .now, newPerDay: 15), onStart: {})
 }

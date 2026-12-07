@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 import WortwegCore
 
@@ -6,7 +7,8 @@ struct RootView: View {
     enum Screen { case home, run, beat }
 
     @State private var screen: Screen = .home
-    @State private var sprint = Sprint(cards: SampleDeck.a1)
+    @State private var sprint = Sprint(cards: [])
+    @Environment(ProgressStore.self) private var store
     @State private var flood: Palette.Flood?
     @State private var floodOrigin: CGPoint = .zero
     @State private var floodCount = 0
@@ -28,10 +30,11 @@ struct RootView: View {
     @ViewBuilder private var content: some View {
         switch screen {
         case .home:
-            HomeView(dueCount: SampleDeck.a1.count, onStart: start)
+            HomeView(queue: store.queue(), onStart: start)
         case .run:
             RunView(
                 sprint: $sprint,
+                onAnswer: { card, knewIt in store.record(card, rating: knewIt ? .good : .again) },
                 onMilestone: { origin in floodNow(at: origin, hold: .milliseconds(700)) },
                 onFinished: { origin in
                     floodNow(at: origin, hold: nil)
@@ -45,9 +48,12 @@ struct RootView: View {
         }
     }
 
+    /// Next sprint from the review queue; back home when nothing is left for today.
     private func start() {
         calm()
-        sprint = Sprint(cards: SampleDeck.a1)
+        let cards = store.nextSprint()
+        guard !cards.isEmpty else { return go(.home) }
+        sprint = Sprint(cards: cards)
         go(.run)
     }
 
@@ -82,4 +88,5 @@ struct RootView: View {
 
 #Preview {
     RootView()
+        .environment(ProgressStore(context: ProgressStore.container(inMemory: true).mainContext))
 }
