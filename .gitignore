@@ -1,0 +1,18 @@
+# Xcode user state and build output
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+
+# SwiftPM
+.build/
+.swiftpm/
+WortwegCore/.swiftpm/
+
+# macOS
+.DS_Store
+
+# Secrets: local, never committed (see docs/decisions/0011-git-workflow.md)
+*.local.xcconfig
+Secrets.xcconfig
+.env
