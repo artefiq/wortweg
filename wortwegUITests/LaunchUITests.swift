@@ -1,19 +1,60 @@
 import XCTest
 
 final class LaunchUITests: XCTestCase {
-    @MainActor
-    func testStartAndAnswerACard() {
+    fileprivate func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"]
+        app.launchArguments = ["-uiTesting"] + extra
         app.launch()
-
         let los = app.buttons["home.los"]
         XCTAssertTrue(los.waitForExistence(timeout: 5))
         los.tap()
+        return app
+    }
 
+    /// A fresh deck starts with new cards: see, hear, type it once (0023).
+    @MainActor
+    func testNewCardIsTypedAndMovesOnByItself() {
+        let app = launch()
+        let field = app.textFields["answer.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("Hallo\n")
+        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
+    }
+
+    /// A wrong typed answer shows the right one and waits for Return; the card comes back at the end.
+    @MainActor
+    func testWrongTypedAnswerWaitsAndRequeues() {
+        let app = launch(["-forceMode", "produce"])
+        let field = app.textFields["answer.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("tschüss\n")
+        let feedback = app.descendants(matching: .any)["answer.feedback"]
+        XCTAssertTrue(feedback.waitForExistence(timeout: 3))
+        XCTAssertTrue(feedback.label.contains("Jawabannya Hallo"), feedback.label)
+        XCTAssertTrue(app.staticTexts["1 / 12"].exists, "waits on the card until Return")
+        app.buttons["answer.submit"].tap()
+        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
+    }
+
+    /// Recognition cards still use Bisa / Lagi.
+    @MainActor
+    func testRecognizeCardUsesButtons() {
+        let app = launch(["-forceMode", "recognize"])
         let bisa = app.buttons["answer.bisa"]
         XCTAssertTrue(bisa.waitForExistence(timeout: 5))
         bisa.tap()
+        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
+    }
+}
+
+extension LaunchUITests {
+    /// Throwing a recognition card right answers Bisa.
+    @MainActor
+    func testSwipeRightAnswersBisa() {
+        let app = launch(["-forceMode", "recognize"])
+        let card = app.descendants(matching: .any)["run.card"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        card.swipeRight(velocity: .fast)
         XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
     }
 }
