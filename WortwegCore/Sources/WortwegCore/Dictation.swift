@@ -173,14 +173,17 @@ extension Array {
 }
 
 extension Dictation {
-    /// The sentence to dictate at the end of a sprint: from a card that has graduated to day
-    /// reviews (so its word is known), not already in the sprint, dictated longest ago first,
-    /// then in deck order. Nil until something has graduated.
+    /// The sentence to dictate at the end of a sprint. Candidates are sentences captured from
+    /// input (0027) and cards that have graduated to day reviews (so their word is known), minus
+    /// anything already in the sprint. Never-dictated first, captured before cards, then the one
+    /// dictated longest ago. Nil when there is nothing yet.
     public static func pick(
-        deck: [StudyCard], states: [String: ReviewState], excluding: Set<String>, lastDictated: [String: Date]
+        deck: [StudyCard], states: [String: ReviewState], captured: [StudyCard] = [], excluding: Set<String>,
+        lastDictated: [String: Date]
     ) -> StudyCard? {
-        deck.enumerated()
-            .filter { states[$0.element.id]?.phase == .review && !excluding.contains($0.element.id) }
+        let graduated = deck.filter { states[$0.id]?.phase == .review }
+        return (captured + graduated).enumerated()
+            .filter { !excluding.contains($0.element.id) }
             .min { a, b in
                 let da = lastDictated[a.element.id] ?? .distantPast
                 let db = lastDictated[b.element.id] ?? .distantPast

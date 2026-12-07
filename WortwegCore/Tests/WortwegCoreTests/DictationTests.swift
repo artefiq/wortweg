@@ -140,4 +140,20 @@ struct DictationPickTests {
             lastDictated: [ids[1]: now, ids[2]: now.addingTimeInterval(60)])
         #expect(next?.id == ids[1])
     }
+
+    @Test("captured sentences come before card sentences, and count without any graduated card")
+    func captured() {
+        let line = StudyCard.captured(id: "capture-1", sentence: "Ich heiße Nico.")
+        #expect(
+            Dictation.pick(deck: deck, states: [:], captured: [line], excluding: [], lastDictated: [:])?.id
+                == "capture-1")
+        let states = [deck[0].id: state(deck[0].id, .review)]
+        #expect(
+            Dictation.pick(deck: deck, states: states, captured: [line], excluding: [], lastDictated: [:])?.id
+                == "capture-1")
+        #expect(
+            Dictation.pick(
+                deck: deck, states: states, captured: [line], excluding: [], lastDictated: ["capture-1": now])?.id
+                == deck[0].id)
+    }
 }

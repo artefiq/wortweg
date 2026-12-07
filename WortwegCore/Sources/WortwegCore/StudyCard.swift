@@ -67,3 +67,13 @@ extension StudyCard {
         plural.map { "die \($0)" }
     }
 }
+
+extension StudyCard {
+    /// A sentence captured from input (0027), carried as a card so it can be dictated like any
+    /// other. It has no headword or translation, and it is never scheduled by FSRS.
+    public static func captured(id: String, sentence: String) -> StudyCard {
+        StudyCard(id: id, article: nil, word: "", gloss: "", sentenceDE: sentence, sentenceID: "", tags: ["captured"])
+    }
+
+    public var isCaptured: Bool { tags.contains("captured") }
+}
