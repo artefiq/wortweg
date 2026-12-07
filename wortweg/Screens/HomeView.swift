@@ -29,13 +29,24 @@ struct HomeView: View {
     var onInput: () -> Void = {}
     /// Output and fluency practice (0029, 0030).
     var practice: [PracticeKey] = []
+    var onSettings: () -> Void = {}
     let onStart: () -> Void
 
     private var canStart: Bool { !queue.next(1).isEmpty }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StrandBars(time: time)
+            HStack(alignment: .top, spacing: Spacing.s) {
+                StrandBars(time: time)
+                Button(action: onSettings) {
+                    Image(systemName: "gearshape.fill")
+                        .font(.system(size: 17, weight: .black))
+                        .frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Pengaturan")
+                .accessibilityIdentifier("home.settings")
+            }
             Spacer(minLength: Spacing.m)
             Text("\(queue.waitingCount)")
                 .font(.display(200))

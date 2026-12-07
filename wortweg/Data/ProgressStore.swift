@@ -38,6 +38,10 @@ final class ProgressStore {
     private(set) var capturedSentences: [CapturedSentence] = []
     /// Where the input timer and the episode counter live. Small settings, not learning data.
     private let defaults: UserDefaults
+    /// Settings storage for the extensions in other files (reminders, voice speed).
+    var settings: UserDefaults { defaults }
+    /// Bumped when a setting changes so views reading it redraw.
+    var settingsRevision = 0
     /// The next Nicos Weg episode to watch.
     var nextEpisode: Int {
         didSet { defaults.set(nextEpisode, forKey: Keys.nextEpisode) }

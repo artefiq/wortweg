@@ -13,6 +13,7 @@ struct RootView: View {
     @State private var sprintStartedAt = Date.now
     /// Shown on the beat after a fluency sprint: the pace and whether it is a record.
     @State private var beatNote: String?
+    @State private var showsSettings = false
     @Environment(ProgressStore.self) private var store
     @State private var flood: Palette.Flood?
     @State private var floodOrigin: CGPoint = .zero
@@ -34,6 +35,12 @@ struct RootView: View {
         // Coming back from the video (or relaunching while a watch is open) lands on the input screen.
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active, store.watchStartedAt != nil, screen != .input { go(.input) }
+            // Leaving the app is when the widget and tomorrow's reminder must be right (0031).
+            if phase == .background { Task { await store.refreshNudges() } }
+        }
+        .onAppear { Speaker.shared.baseSpeed = store.speechSpeed }
+        .sheet(isPresented: $showsSettings) {
+            SettingsView().presentationDetents([.medium])
         }
     }
 
@@ -48,6 +55,7 @@ struct RootView: View {
                 input: store.strandTime().fraction(.input) < 1 ? store.assignment.title : nil,
                 onInput: { go(.input) },
                 practice: practiceKeys,
+                onSettings: { showsSettings = true },
                 onStart: { start(.cards) })
         case .run:
             RunView(
@@ -75,6 +83,10 @@ struct RootView: View {
                     floodNow(at: origin, hold: nil)
                     noteFluencyPace()
                     go(.beat)
+                    Task {
+                        await store.offerRemindersOnce()
+                        await store.refreshNudges()
+                    }
                 },
                 onClose: goHome)
         case .input:
