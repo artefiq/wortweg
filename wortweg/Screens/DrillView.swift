@@ -1,0 +1,250 @@
+import SwiftUI
+import WortwegCore
+
+/// One pass through a grammar point's drills (0033). Gap drills are typed; order drills are
+/// built by tapping tiles. Right answers move on by themselves; wrong ones show the answer,
+/// wait, and come back once at the end.
+struct DrillView: View {
+    let point: GrammarPoint
+    @Environment(ProgressStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var run: DrillRun
+    @State private var typed = ""
+    @State private var placed: [Int] = []
+    @State private var verdict: Bool?
+    @State private var shownAt = Date.now
+    @State private var newlyMastered = false
+    @State private var shake: CGFloat = 0
+    @FocusState private var focused: Bool
+
+    init(point: GrammarPoint) {
+        self.point = point
+        _run = State(initialValue: DrillRun(drills: point.drills))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack {
+                Text(point.title).font(.label(15)).opacity(0.7)
+                Spacer()
+                if !run.isFinished {
+                    Text("\(run.progress.done + 1) / \(run.progress.total)").font(.label(15)).monospacedDigit()
+                }
+                Button("Tutup", systemImage: "xmark") { dismiss() }
+                    .labelStyle(.iconOnly)
+                    .font(.system(size: 17, weight: .black))
+                    .frame(width: 44, height: 44)
+                    .accessibilityIdentifier("drill.close")
+            }
+            if let drill = run.current {
+                question(drill)
+            } else {
+                finished
+            }
+        }
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.xs)
+        .background(Palette.ground)
+        .foregroundStyle(Palette.ink)
+    }
+
+    // MARK: Question
+
+    @ViewBuilder private func question(_ drill: Drill) -> some View {
+        Text(drill.prompt).font(.label(17)).accessibilityIdentifier("drill.prompt")
+        switch drill.kind {
+        case .gap: gap(drill)
+        case .order: order(drill)
+        }
+        if let verdict {
+            feedback(drill, right: verdict)
+        }
+        Spacer()
+        Button {
+            verdict == nil ? submit(drill) : next()
+        } label: {
+            Text(verdict == nil ? "Cek" : "Lanjut").font(.display(24))
+                .frame(maxWidth: .infinity, minHeight: 64)
+        }
+        .buttonStyle(KeyButtonStyle(face: Palette.ink, ink: Palette.ground))
+        .disabled(verdict == nil && answer(drill).isEmpty)
+        .opacity(verdict == nil && answer(drill).isEmpty ? 0.3 : 1)
+        .accessibilityIdentifier("drill.submit")
+        .padding(.bottom, Spacing.xs)
+    }
+
+    private func gap(_ drill: Drill) -> some View {
+        let parts = (drill.sentence ?? "___").components(separatedBy: "___")
+        return VStack(alignment: .leading, spacing: Spacing.s) {
+            Text("\(parts.first ?? "")____\(parts.last ?? "")").font(.display(28)).kerning(-1)
+                .modifier(Shake(travel: shake))
+            TextField("jawaban", text: $typed)
+                .font(.display(28))
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .focused($focused)
+                .submitLabel(.done)
+                .onSubmit { verdict == nil ? submit(drill) : next() }
+                // Stays enabled while the answer shows, so the keyboard never drops between drills.
+                .onChange(of: typed) { old, _ in if verdict != nil { typed = old } }
+                .padding(.vertical, Spacing.xs)
+                .overlay(alignment: .bottom) { Rectangle().frame(height: 2) }
+                .accessibilityIdentifier("drill.field")
+                .onAppear { focused = true }
+        }
+    }
+
+    private func order(_ drill: Drill) -> some View {
+        let tiles = drill.tiles
+        return VStack(alignment: .leading, spacing: Spacing.m) {
+            Text(placed.isEmpty ? " " : placed.map { tiles[$0] }.joined(separator: " ") + drill.closing)
+                .font(.display(28)).kerning(-1)
+                .frame(maxWidth: .infinity, minHeight: 80, alignment: .topLeading)
+                .modifier(Shake(travel: shake))
+                .accessibilityIdentifier("drill.built")
+            FlowLayout(spacing: Spacing.xs) {
+                ForEach(Array(tiles.enumerated()), id: \.offset) { index, tile in
+                    Button(tile) {
+                        if let at = placed.firstIndex(of: index) { placed.remove(at: at) } else { placed.append(index) }
+                    }
+                    .font(.displayBold(17))
+                    .padding(.horizontal, Spacing.s)
+                    .frame(minHeight: 48)
+                    .buttonStyle(
+                        KeyButtonStyle.secondary(
+                            ground: Palette.ground, ink: Palette.ink, radius: 16, depth: Spacing.xxs)
+                    )
+                    .opacity(placed.contains(index) ? 0.3 : 1)
+                    .disabled(verdict != nil)
+                    .accessibilityIdentifier("drill.tile.\(index)")
+                }
+            }
+            if !placed.isEmpty && verdict == nil {
+                Button("Hapus", systemImage: "delete.left") { placed.removeAll() }.font(.label(15))
+            }
+        }
+    }
+
+    private func feedback(_ drill: Drill, right: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(right ? "Benar" : "Jawabannya:").font(.label(15))
+            Text(drill.solution).font(.displayBold(20))
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("drill.feedback")
+    }
+
+    private func answer(_ drill: Drill) -> String {
+        switch drill.kind {
+        case .gap: typed
+        case .order: placed.map { drill.tiles[$0] }.joined(separator: " ")
+        }
+    }
+
+    private func submit(_ drill: Drill) {
+        let given = answer(drill)
+        guard !given.isEmpty else { return }
+        let right = drill.check(given)
+        verdict = right
+        store.addStudy(min(Date.now.timeIntervalSince(shownAt), StrandTime.cardCap), to: .form)
+        Speaker.shared.say(drill.solution)
+        if right {
+            Haptics.shared.correct()
+            Task {
+                try? await Task.sleep(for: .milliseconds(900))
+                if verdict == true, run.current?.id == drill.id { next() }
+            }
+        } else {
+            Haptics.shared.wrong()
+            withAnimation(.linear(duration: 0.4)) { shake += 1 }
+        }
+    }
+
+    private func next() {
+        guard let right = verdict else { return }
+        run.answer(right: right)
+        verdict = nil
+        typed = ""
+        placed = []
+        shownAt = .now
+        if run.current?.kind == .gap { focused = true }
+        if run.isFinished {
+            newlyMastered = store.recordGrammar(point, score: run.score)
+            if newlyMastered { Haptics.shared.celebrate() }
+        }
+    }
+
+    // MARK: Finished
+
+    private var finished: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            Spacer()
+            Text("\(Int((run.score * 100).rounded()))%").font(.display(120)).kerning(-6)
+                .accessibilityIdentifier("drill.score")
+            Text(
+                run.score >= Units.masteredAt
+                    ? (newlyMastered ? "Dikuasai! Titik ini terisi di peta." : "Masih dikuasai.")
+                    : "Benar di percobaan pertama. \(Int(Units.masteredAt * 100))% untuk menguasai."
+            )
+            .font(.label(17))
+            Spacer()
+            Button {
+                run = DrillRun(drills: point.drills)
+                newlyMastered = false
+                shownAt = .now
+            } label: {
+                Text("Ulangi").font(.displayBold(20)).frame(maxWidth: .infinity, minHeight: 56)
+            }
+            .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
+            Button {
+                dismiss()
+            } label: {
+                Text("Selesai").font(.display(24)).frame(maxWidth: .infinity, minHeight: 64)
+            }
+            .buttonStyle(KeyButtonStyle(face: Palette.ink, ink: Palette.ground))
+            .accessibilityIdentifier("drill.done")
+            .padding(.bottom, Spacing.xs)
+        }
+    }
+}
+
+/// Lays children out in rows, wrapping when a row is full.
+struct FlowLayout: Layout {
+    var spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = rows(subviews, width: proposal.width ?? .infinity)
+        let height = rows.map(\.height).reduce(0, +) + spacing * CGFloat(max(rows.count - 1, 0))
+        return CGSize(width: proposal.width ?? rows.map(\.width).max() ?? 0, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in rows(subviews, width: bounds.width) {
+            var x = bounds.minX
+            for index in row.items {
+                let size = subviews[index].sizeThatFits(.unspecified)
+                subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+
+    private func rows(_ subviews: Subviews, width: CGFloat) -> [(items: [Int], width: CGFloat, height: CGFloat)] {
+        var rows: [(items: [Int], width: CGFloat, height: CGFloat)] = []
+        var current: (items: [Int], width: CGFloat, height: CGFloat) = ([], 0, 0)
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(.unspecified)
+            let needed = current.items.isEmpty ? size.width : current.width + spacing + size.width
+            if needed > width, !current.items.isEmpty {
+                rows.append(current)
+                current = ([index], size.width, size.height)
+            } else {
+                current = (current.items + [index], needed, max(current.height, size.height))
+            }
+        }
+        if !current.items.isEmpty { rows.append(current) }
+        return rows
+    }
+}

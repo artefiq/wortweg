@@ -30,4 +30,16 @@ final class Speaker {
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9 * Float(speed)
         synthesizer.speak(utterance)
     }
+
+    /// Several lines one after another, e.g. a unit's dialogue, with a short pause between.
+    func sayAll(_ lines: [String]) {
+        synthesizer.stopSpeaking(at: .immediate)
+        for line in lines {
+            let utterance = AVSpeechUtterance(string: line)
+            utterance.voice = voice
+            utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9 * Float(baseSpeed)
+            utterance.postUtteranceDelay = 0.4
+            synthesizer.speak(utterance)
+        }
+    }
 }

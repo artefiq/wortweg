@@ -111,6 +111,10 @@ final class Attempt {
         static let pair = "pair"
         static let output = "output"
         static let fluency = "fluency"
+        /// One pass through a grammar point's drills; ref = point id, score = first-try share (0033).
+        static let grammar = "grammar"
+        /// One shadowed sentence; score = share of words heard right (0034).
+        static let shadow = "shadow"
     }
 
     init(kind: String, refID: String, at: Date, speed: Double, score: Double) {

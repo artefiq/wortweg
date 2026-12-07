@@ -188,3 +188,36 @@ extension LaunchUITests {
         XCTAssertFalse(fluency.isEnabled)
     }
 }
+
+extension LaunchUITests {
+    /// The map opens a unit; its drills grade typed gaps and tapped tiles (0033).
+    @MainActor
+    func testUnitDrillsFromTheMap() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let journey = app.buttons["home.journey"]
+        XCTAssertTrue(journey.waitForExistence(timeout: 5))
+        journey.tap()
+        let unit = app.buttons["journey.unit.01-grundlagen"]
+        XCTAssertTrue(unit.waitForExistence(timeout: 3))
+        unit.tap()
+        let drill = app.buttons["unit.drill"]
+        XCTAssertTrue(drill.waitForExistence(timeout: 3))
+        app.swipeUp()
+        drill.tap()
+        let field = app.textFields["drill.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 3))
+        field.tap()
+        field.typeText("bin\n")
+        XCTAssertTrue(app.staticTexts["2 / 8"].waitForExistence(timeout: 3), "a right answer moves on")
+        field.typeText("bist\n")
+        XCTAssertTrue(app.staticTexts["3 / 8"].waitForExistence(timeout: 3))
+        field.typeText("ist\n")
+        let feedback = app.descendants(matching: .any)["drill.feedback"]
+        XCTAssertTrue(feedback.waitForExistence(timeout: 3))
+        XCTAssertTrue(feedback.label.contains("Er hat ein Auto."), feedback.label)
+        app.buttons["drill.submit"].tap()
+        XCTAssertTrue(app.staticTexts["4 / 9"].waitForExistence(timeout: 3), "a miss comes back at the end")
+    }
+}

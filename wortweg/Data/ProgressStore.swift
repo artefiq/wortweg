@@ -34,6 +34,8 @@ final class ProgressStore {
     var lastOutput: [String: Date] = [:]
     /// Best fluency pace so far, cards per minute (0030).
     var bestPace: Double = 0
+    /// Best first-try score per grammar point (0033).
+    var grammarScores: [String: Double] = [:]
     /// Sentences captured from input, oldest first (0027).
     private(set) var capturedSentences: [CapturedSentence] = []
     /// Where the input timer and the episode counter live. Small settings, not learning data.
@@ -94,6 +96,8 @@ final class ProgressStore {
                 lastOutput[attempt.refID] = attempt.at
             case Attempt.Kind.fluency:
                 bestPace = max(bestPace, attempt.score)
+            case Attempt.Kind.grammar:
+                grammarScores[attempt.refID] = max(grammarScores[attempt.refID] ?? 0, attempt.score)
             default:
                 break
             }
