@@ -102,3 +102,27 @@ extension LaunchUITests {
         XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
     }
 }
+
+extension LaunchUITests {
+    /// Leave for the video, come back, add sentences, save: Home offers the next episodes (0027).
+    @MainActor
+    func testInputRoundTrip() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let input = app.buttons["home.input"]
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertTrue(input.label.contains("Folge 1–3"), input.label)
+        input.tap()
+        app.buttons["input.watch"].tap()
+        app.activate()
+        let sentences = app.textFields["input.sentences"]
+        XCTAssertTrue(sentences.waitForExistence(timeout: 5), "coming back lands on the save screen")
+        sentences.tap()
+        sentences.typeText("Wo ist der Bahnhof? Das ist super!")
+        XCTAssertTrue(app.staticTexts["2 kalimat · didiktekan mulai besok"].waitForExistence(timeout: 2))
+        app.buttons["input.save"].tap()
+        XCTAssertTrue(app.buttons["home.input"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["home.input"].label.contains("Folge 4–6"), app.buttons["home.input"].label)
+    }
+}
