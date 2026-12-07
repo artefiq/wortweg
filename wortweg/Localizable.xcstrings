@@ -421,6 +421,16 @@
         }
       }
     },
+    "Coba lagi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
     "Dengar lagi": {
       "localizations": {
         "en": {
@@ -881,12 +891,12 @@
         }
       }
     },
-    "Menyiapkan…": {
+    "Menyiapkan suara Jerman…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preparing…"
+            "value": "Getting German speech ready…"
           }
         }
       }

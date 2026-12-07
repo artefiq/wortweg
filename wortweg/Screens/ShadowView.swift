@@ -55,6 +55,7 @@ struct ShadowView: View {
         .padding(.vertical, Spacing.xs)
         .background(Palette.ground)
         .foregroundStyle(Palette.ink)
+        .task { await shadower.prepare() }
         .onAppear { play() }
     }
 
@@ -74,36 +75,41 @@ struct ShadowView: View {
 
     /// Hold to speak, release to check: the walkie-talkie gesture people already know.
     private var holdKey: some View {
-        Text(
-            shadower.state == .listening
-                ? String(localized: "Bicara…")
-                : shadower.state == .preparing
-                    ? String(localized: "Menyiapkan…") : String(localized: "Tahan untuk bicara")
-        )
-        .font(.display(24))
-        .frame(maxWidth: .infinity, minHeight: 80)
-        .foregroundStyle(Palette.ground)
-        .background(Palette.ink, in: .rect(cornerRadius: 24))
-        .scaleEffect(pressing ? 0.97 : 1)
-        .animation(.snappy(duration: 0.12), value: pressing)
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    guard !pressing else { return }
-                    pressing = true
-                    Haptics.shared.correct()
-                    Task { await shadower.start() }
-                }
-                .onEnded { _ in
-                    pressing = false
-                    Task { await finish() }
-                }
-        )
-        .accessibilityElement()
-        .accessibilityLabel("Tahan untuk bicara")
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("shadow.hold")
-        .padding(.bottom, Spacing.xs)
+        Text(holdTitle)
+            .font(.display(24))
+            .frame(maxWidth: .infinity, minHeight: 80)
+            .foregroundStyle(Palette.ground)
+            .background(Palette.ink, in: .rect(cornerRadius: 24))
+            .scaleEffect(pressing ? 0.97 : 1)
+            .animation(.snappy(duration: 0.12), value: pressing)
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in
+                        guard !pressing else { return }
+                        pressing = true
+                        Haptics.shared.correct()
+                        Task { await shadower.start() }
+                    }
+                    .onEnded { _ in
+                        pressing = false
+                        Task { await finish() }
+                    }
+            )
+            .accessibilityElement()
+            .accessibilityLabel("Tahan untuk bicara")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityIdentifier("shadow.hold")
+            .padding(.bottom, Spacing.xs)
+    }
+
+    private var holdTitle: String {
+        switch shadower.state {
+        case .preparing: String(localized: "Menyiapkan suara Jerman…")
+        case .starting, .listening: String(localized: "Bicara…")
+        case .transcribing: String(localized: "Memeriksa…")
+        case .failed: String(localized: "Coba lagi")
+        case .idle: String(localized: "Tahan untuk bicara")
+        }
     }
 
     private var nextKey: some View {
