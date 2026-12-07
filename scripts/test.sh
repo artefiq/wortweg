@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 
 MODE="${1:-fast}"
 SIMULATOR="${WORTWEG_SIMULATOR:-iPhone 17}"
-LINT_PATHS=(wortweg wortwegTests wortwegUITests WortwegCore/Sources WortwegCore/Tests)
+LINT_PATHS=(wortweg WortwegWidget wortwegTests wortwegUITests WortwegCore/Sources WortwegCore/Tests)
 
 echo "==> swift format lint"
 xcrun swift-format lint --strict --recursive --parallel "${LINT_PATHS[@]}"

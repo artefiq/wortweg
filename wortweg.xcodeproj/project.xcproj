@@ -25,10 +25,12 @@
         { "path": "<PRODUCTS>/wortweg.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/wortwegTests.xctest", "id": "61DAE03930C69CC200B3FFF2", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/wortwegUITests.xctest", "id": "61DB8A9930C69CC200A7D574", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/WortwegWidget.appex", "id": "7A1D0E5530C69CC200000001", "type": "wrapper.app-extension", "index": false },
       ],
     },
     { "kind": "folder", "path": "wortwegTests", "target-membership": [ "wortwegTests" ] },
     { "kind": "folder", "path": "wortwegUITests", "target-membership": [ "wortwegUITests" ] },
+    { "kind": "folder", "path": "WortwegWidget", "target-membership": [ "WortwegWidget" ] },
   ],
   "targets": [
     {
@@ -36,10 +38,25 @@
       "id": "000000000000000100000000",
       "product": "Products/wortweg.app",
       "product-type": "application",
+      "dependencies": [
+        "WortwegWidget",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "script",
+          "name": "Embed widget",
+          "shell": "/bin/sh",
+          "script": "# The widget target signs its own .appex; this only places it in PlugIns (docs/decisions/0031).\nset -e\nmkdir -p \"$TARGET_BUILD_DIR/$PLUGINS_FOLDER_PATH\"\nrm -rf \"$TARGET_BUILD_DIR/$PLUGINS_FOLDER_PATH/WortwegWidget.appex\"\nditto \"$BUILT_PRODUCTS_DIR/WortwegWidget.appex\" \"$TARGET_BUILD_DIR/$PLUGINS_FOLDER_PATH/WortwegWidget.appex\"\n",
+          "input-paths": [
+            "$(BUILT_PRODUCTS_DIR)/WortwegWidget.appex",
+          ],
+          "output-paths": [
+            "$(TARGET_BUILD_DIR)/$(PLUGINS_FOLDER_PATH)/WortwegWidget.appex",
+          ],
+        },
       ],
       "package-product-members": [
         {
@@ -49,12 +66,14 @@
         },
       ],
       "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "Support/wortweg.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "7K9RU4HS2D",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_CFBundleDisplayName": "Wortweg",
+        "INFOPLIST_FILE": "Support/wortweg-Info.plist",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]": "YES",
@@ -76,6 +95,44 @@
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "6.0",
+        "TARGETED_DEVICE_FAMILY": "1",
+      },
+    }, {
+      "name": "WortwegWidget",
+      "id": "7A1D0E5430C69CC200000001",
+      "product": "Products/WortwegWidget.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "WortwegCore",
+          "product-name": "WortwegCore",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "Support/WortwegWidget.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "7K9RU4HS2D",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Support/WortwegWidget-Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Wortweg",
+        "LD_RUNPATH_SEARCH_PATHS": "@executable_path/Frameworks @executable_path/../../Frameworks",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.artefiq.wortweg.WortwegWidget",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "iphoneos",
+        "SKIP_INSTALL": "YES",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1",
       },
