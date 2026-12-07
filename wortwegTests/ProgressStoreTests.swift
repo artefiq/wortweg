@@ -35,4 +35,25 @@ struct ProgressStoreTests {
         #expect(!store.nextSprint(at: now).map(\.id).contains("zug"))
         #expect(store.nextSprint(at: now.addingTimeInterval(601)).first?.id == "zug")
     }
+
+    @Test("day reviews in the log steer today's new-card rate")
+    func rateFromLog() {
+        for i in 0..<30 {
+            container.mainContext.insert(
+                ReviewLog(
+                    cardID: "c\(i)", rating: .good, reviewedAt: now.addingTimeInterval(-86_400), elapsedDays: 3,
+                    phaseBefore: .review))
+        }
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        #expect(store.newPerDay(at: now) == 25)
+    }
+
+    @Test("+5 raises today's limit and is gone tomorrow")
+    func bonus() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        #expect(store.newPerDay(at: now) == 15)
+        store.addMoreNew(at: now)
+        #expect(store.newPerDay(at: now) == 20)
+        #expect(store.newPerDay(at: now.addingTimeInterval(86_400 * 2)) == 15)
+    }
 }

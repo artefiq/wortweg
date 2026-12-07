@@ -5,6 +5,11 @@ import WortwegCore
 /// (docs/decisions/0004-home-screen.md).
 struct HomeView: View {
     let queue: RunQueue
+    /// New cards were cut to 5 because reviews are piling up or slipping (0007).
+    var slowedDown = false
+    /// Today is done and going well: offer more new cards.
+    var offerMore = false
+    var onAddMore: () -> Void = {}
     let onStart: () -> Void
 
     private var canStart: Bool { !queue.next(1).isEmpty }
@@ -25,6 +30,17 @@ struct HomeView: View {
                 .font(.label(17))
                 .padding(.top, Spacing.s)
             Spacer(minLength: Spacing.m)
+            if offerMore {
+                Button(action: onAddMore) {
+                    Text("+\(ProgressStore.bonusStep) kata baru")
+                        .font(.displayBold(24))
+                        .frame(maxWidth: .infinity, minHeight: 64)
+                }
+                .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
+                .accessibilityIdentifier("home.more")
+                .padding(.bottom, Spacing.s)
+                .transition(.opacity)
+            }
             Button(action: onStart) {
                 HStack {
                     Text("LOS").font(.display(32))
@@ -48,8 +64,9 @@ struct HomeView: View {
 
     private var caption: String {
         if canStart && queue.waitingCount == 0 { return "Beberapa kartu bisa diulang lebih awal" }
-        if !canStart { return "Selesai untuk hari ini · kembali besok" }
-        return "\(queue.due.count) ulangan · \(queue.fresh.count) kata baru"
+        if !canStart { return offerMore ? "Selesai · kamu sedang lancar" : "Selesai untuk hari ini · kembali besok" }
+        let counts = "\(queue.due.count) ulangan · \(queue.fresh.count) kata baru"
+        return slowedDown ? counts + "\nKata baru dikurangi dulu sampai ulangan beres" : counts
     }
 }
 

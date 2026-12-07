@@ -30,7 +30,10 @@ struct RootView: View {
     @ViewBuilder private var content: some View {
         switch screen {
         case .home:
-            HomeView(queue: store.queue(), onStart: start)
+            HomeView(
+                queue: store.queue(), slowedDown: Self.homeState == "behind" || store.rate().isBehind,
+                offerMore: Self.homeState == "ahead" || store.canAddMore(),
+                onAddMore: addMore, onStart: start)
         case .run:
             RunView(
                 sprint: $sprint,
@@ -65,12 +68,28 @@ struct RootView: View {
         #endif
     }()
 
+    /// Debug builds only: `-homeState ahead|behind` shows Home's "+5" offer or its slow-down note
+    /// without a week of reviews behind it (0007).
+    private static let homeState: String? = {
+        #if DEBUG
+            UserDefaults.standard.string(forKey: "homeState")
+        #else
+            nil
+        #endif
+    }()
+
     private func start() {
         calm()
         let cards = store.nextSprint()
         guard !cards.isEmpty else { return go(.home) }
         sprint = Sprint(cards: cards)
         go(.run)
+    }
+
+    /// "+5 kata baru": raise today's limit and go straight into the new cards.
+    private func addMore() {
+        store.addMoreNew()
+        start()
     }
 
     private func goHome() {
