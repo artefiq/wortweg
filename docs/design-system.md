@@ -1,6 +1,6 @@
 # Design system
 
-Style family: "German-flavoured bold" ([0014](decisions/0014-visual-style-and-spacing.md)). Colour variant: **pending** (A · Papier, B · Nacht or C · Bahn).
+Direction: **pending** (Stapel, Linie or Puls; see [design-principles.md](design-principles.md)). Spacing and haptics below hold for any direction.
 
 ## Spacing
 

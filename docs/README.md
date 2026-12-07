@@ -5,6 +5,7 @@
 | [Learning plan](learning-plan.md) | The zero → C1 roadmap the app serves: research, phases, daily 90 minutes |
 | [Architecture](architecture.md) | Modules, data model, testing layers |
 | [Session flow](session-flow.md) | How a run, a sprint and a card work, with state diagrams |
+| [Design principles](design-principles.md) | UX, visual and motion rules; the round 2 directions |
 | [Design system](design-system.md) | Spacing scale, colours, type, haptics and sound catalogue |
 | [Decisions](decisions/) | One record per decision: context, decision, why, what was dropped |
 
@@ -29,3 +30,4 @@
 | [0016](decisions/0016-personal-use-scope.md) | Built for one learner first |
 | [0017](decisions/0017-swift-6-language-mode.md) | Swift 6 language mode |
 | [0018](decisions/0018-mascot-deferred.md) | Mascot later |
+| [0019](decisions/0019-design-exploration-process.md) | How visual directions are explored |
