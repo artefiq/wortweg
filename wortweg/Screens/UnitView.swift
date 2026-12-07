@@ -7,6 +7,8 @@ struct UnitView: View {
     let unit: ThemeUnit
     @Environment(ProgressStore.self) private var store
     @State private var drilling = false
+    @State private var writing = false
+    @State private var shadowing = false
 
     var body: some View {
         ScrollView {
@@ -32,6 +34,10 @@ struct UnitView: View {
                 }
                 .buttonStyle(KeyButtonStyle(face: Palette.ink, ink: Palette.ground))
                 .accessibilityIdentifier("unit.drill")
+                HStack(spacing: Spacing.s) {
+                    secondaryKey("Shadowing", icon: "waveform", id: "unit.shadow") { shadowing = true }
+                    secondaryKey("Tulis bebas", icon: "pencil.line", id: "unit.write") { writing = true }
+                }
             }
             .padding(.horizontal, Spacing.s)
             .padding(.bottom, Spacing.xl)
@@ -40,6 +46,20 @@ struct UnitView: View {
         .fullScreenCover(isPresented: $drilling) {
             DrillView(point: unit.grammar)
         }
+        .fullScreenCover(isPresented: $writing) { WriteView(unit: unit) }
+        .fullScreenCover(isPresented: $shadowing) { ShadowView(lines: unit.dialogue + unit.grammar.examples) }
+    }
+
+    private func secondaryKey(_ title: String, icon: String, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: Spacing.xs) {
+                Image(systemName: icon).font(.system(size: 17, weight: .black))
+                Text(title).font(.displayBold(17))
+            }
+            .frame(maxWidth: .infinity, minHeight: 56)
+        }
+        .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
+        .accessibilityIdentifier(id)
     }
 
     private var scoreText: String {

@@ -10,7 +10,11 @@ final class ProgressStore {
     /// Cards per sprint (docs/decisions/0003-session-shape-endless-run.md).
     static let sprintSize = 12
 
-    let deck: [StudyCard]
+    /// The bundled deck. `deck` puts cards made from corrected mistakes in front of it (0034).
+    private let baseDeck: [StudyCard]
+    /// Cards from AI-corrected mistakes, newest first, so they are introduced soon.
+    private(set) var mistakeCards: [StudyCard] = []
+    var deck: [StudyCard] { mistakeCards + baseDeck }
     /// Cards one "+5" adds to today's new-card limit (0007).
     static let bonusStep = 5
 
@@ -52,6 +56,10 @@ final class ProgressStore {
     var watchStartedAt: Date? {
         didSet { defaults.set(watchStartedAt, forKey: Keys.watchStartedAt) }
     }
+    func addMistakeCards(_ cards: [StudyCard]) {
+        mistakeCards.insert(contentsOf: cards, at: 0)
+    }
+
     func appendCaptured(_ sentence: CapturedSentence) {
         capturedSentences.append(sentence)
     }
@@ -66,12 +74,15 @@ final class ProgressStore {
 
     init(context: ModelContext, deck: [StudyCard] = Deck.a1, defaults: UserDefaults = .standard) {
         self.context = context
-        self.deck = deck
+        self.baseDeck = deck
         self.defaults = defaults
         nextEpisode = max(defaults.integer(forKey: Keys.nextEpisode), 1)
         watchStartedAt = defaults.object(forKey: Keys.watchStartedAt) as? Date
         capturedSentences =
             (try? context.fetch(FetchDescriptor<CapturedSentence>(sortBy: [SortDescriptor(\.capturedAt)]))) ?? []
+        mistakeCards =
+            ((try? context.fetch(FetchDescriptor<MistakeNote>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])))
+            ?? []).map(\.card)
         let stored = (try? context.fetch(FetchDescriptor<CardProgress>())) ?? []
         for record in stored where records[record.cardID] == nil {
             records[record.cardID] = record
@@ -247,6 +258,7 @@ final class ProgressStore {
         do {
             return try ModelContainer(
                 for: CardProgress.self, ReviewLog.self, StudyDay.self, Attempt.self, CapturedSentence.self,
+                MistakeNote.self,
                 configurations: config)
         } catch {
             fatalError("Could not open the progress store: \(error)")

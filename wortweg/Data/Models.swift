@@ -143,3 +143,27 @@ final class CapturedSentence {
         self.source = source
     }
 }
+
+/// A mistake found by AI correction, kept as a card (0034). CloudKit-ready.
+@Model
+final class MistakeNote {
+    var id: String = ""
+    var wrong: String = ""
+    var right: String = ""
+    var explanation: String = ""
+    var sentence: String = ""
+    var createdAt: Date = Date.distantPast
+
+    init(id: String, mistake: Correction.Mistake, sentence: String, createdAt: Date) {
+        self.id = id
+        wrong = mistake.wrong
+        right = mistake.right
+        explanation = mistake.explanation
+        self.sentence = sentence
+        self.createdAt = createdAt
+    }
+
+    var card: StudyCard {
+        .mistake(id: id, Correction.Mistake(wrong: wrong, right: right, explanation: explanation), sentence: sentence)
+    }
+}
