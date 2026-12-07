@@ -70,4 +70,41 @@ struct ProgressStoreTests {
         let reloaded = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
         #expect(reloaded.strandTime(at: now).minutes(.form) == 2)
     }
+
+    @Test("once a card has graduated, its sentence ends the sprint as a dictation")
+    func dictationInSprint() {
+        let progress = CardProgress(cardID: "brot")
+        progress.apply(
+            ReviewState(
+                cardID: "brot", phase: .review, memory: MemoryState(stability: 3, difficulty: 5),
+                due: now.addingTimeInterval(86_400 * 3), lastReview: now, firstSeen: now, reps: 3, lapses: 0))
+        container.mainContext.insert(progress)
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        let cards = store.nextSprint(at: now)
+        #expect(cards.last?.id == "brot")
+        #expect(store.dictationCardID == "brot")
+        #expect(cards.filter { $0.id == "brot" }.count == 1)
+    }
+
+    @Test("no dictation before anything has graduated")
+    func noDictationYet() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        _ = store.nextSprint(at: now)
+        #expect(store.dictationCardID == nil)
+    }
+
+    @Test("dictations are saved and climb the speed ladder")
+    func dictationLadder() {
+        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        let card = SampleDeck.a1[0]
+        let perfect = Dictation.check(card.sentenceDE, against: card.sentenceDE)
+        for i in 0..<3 {
+            store.recordDictation(
+                card, result: perfect, speed: store.dictationSpeed, at: now.addingTimeInterval(Double(i)))
+        }
+        #expect(store.dictationSpeed == .normal)
+        let reloaded = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
+        #expect(reloaded.dictationSpeed == .normal)
+        #expect(reloaded.states[card.id] == nil, "dictation does not reschedule the card")
+    }
 }

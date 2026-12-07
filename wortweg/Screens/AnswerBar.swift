@@ -5,9 +5,18 @@ import WortwegCore
 /// cards so the keyboard never drops (docs/decisions/0015-native-feel-rules.md, rule 3).
 /// After checking, the feedback line takes the place of the ä ö ü ß keys, right above the answer.
 struct AnswerBar: View {
+    /// The line shown after checking.
+    struct Feedback: Equatable {
+        let message: String
+        let isRight: Bool
+        /// Strike the typed answer through when it is wrong. Off for dictation, whose card shows
+        /// the word-by-word marks instead.
+        var strikesAnswer = true
+    }
+
     @Binding var text: String
     var focused: FocusState<Bool>.Binding
-    let check: AnswerCheck?
+    let check: Feedback?
     let placeholder: String
     let onSubmit: () -> Void
 
@@ -22,7 +31,7 @@ struct AnswerBar: View {
     var body: some View {
         VStack(spacing: Spacing.xs) {
             if let check {
-                Label(Self.message(for: check), systemImage: check.verdict.isRight ? "checkmark" : "xmark")
+                Label(check.message, systemImage: check.isRight ? "checkmark" : "xmark")
                     .font(.label(17))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -80,8 +89,8 @@ struct AnswerBar: View {
             if let check {
                 Text(text)
                     .font(.displayBold(22))
-                    .strikethrough(!check.verdict.isRight, color: ink)
-                    .opacity(check.verdict.isRight ? 1 : 0.6)
+                    .strikethrough(check.strikesAnswer && !check.isRight, color: ink)
+                    .opacity(check.isRight || !check.strikesAnswer ? 1 : 0.6)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
             }
@@ -89,6 +98,20 @@ struct AnswerBar: View {
         .padding(.horizontal, Spacing.s)
         .frame(maxWidth: .infinity, minHeight: 64)
         .background(ground.mix(with: ink, by: 0.08), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    static func feedback(for check: AnswerCheck) -> Feedback {
+        Feedback(message: message(for: check), isRight: check.verdict.isRight)
+    }
+
+    static func feedback(for dictation: Dictation.Result) -> Feedback {
+        let message =
+            dictation.isPerfect
+            ? "Sempurna"
+            : dictation.score == 1
+                ? "Benar semua · cek huruf besar dan kata tambahan"
+                : "\(Int((dictation.score * 100).rounded()))% kata benar"
+        return Feedback(message: message, isRight: dictation.score >= DictationSpeed.passScore, strikesAnswer: false)
     }
 
     static func message(for check: AnswerCheck) -> String {

@@ -19,6 +19,11 @@ final class ProgressStore {
     private var reviewAnswers: [NewCardRate.Answer] = []
     /// New cards added on top of today's rate, and the day they were added.
     private var bonus: (day: Date, extra: Int)?
+    /// Dictation history, oldest first, for the speed ladder and for picking sentences (0026).
+    private var dictations: [DictationSpeed.Attempt] = []
+    private var lastDictated: [String: Date] = [:]
+    /// The card whose sentence ends the current sprint as a dictation, if any.
+    private(set) var dictationCardID: String?
     /// Bumped on every study-time change so views reading `strandTime` redraw.
     private var studyRevision = 0
     private var records: [String: CardProgress] = [:]
@@ -38,6 +43,16 @@ final class ProgressStore {
             (try? context.fetch(FetchDescriptor<ReviewLog>(predicate: #Predicate { $0.phaseBefore == review }))) ?? []
         reviewAnswers = logs.map {
             NewCardRate.Answer(at: $0.reviewedAt, phaseBefore: .review, rating: Rating(rawValue: $0.rating) ?? .again)
+        }
+        let dictation = "dictation"
+        let attempts =
+            (try? context.fetch(
+                FetchDescriptor<Attempt>(predicate: #Predicate { $0.kind == dictation }, sortBy: [SortDescriptor(\.at)])
+            ))
+            ?? []
+        for attempt in attempts {
+            dictations.append(DictationSpeed.Attempt(speed: attempt.speed, score: attempt.score))
+            lastDictated[attempt.refID] = attempt.at
         }
     }
 
@@ -72,8 +87,27 @@ final class ProgressStore {
         RunQueue(deck: deck, states: states, now: now, newPerDay: newPerDay(at: now))
     }
 
+    /// The next sprint's cards. When a card has graduated to day reviews, one of their sentences
+    /// is added at the end as a dictation (0026); `dictationCardID` says which.
     func nextSprint(at now: Date = .now) -> [StudyCard] {
-        queue(at: now).next(Self.sprintSize)
+        var cards = queue(at: now).next(Self.sprintSize)
+        let dictation = Dictation.pick(
+            deck: deck, states: states, excluding: Set(cards.map(\.id)), lastDictated: lastDictated)
+        dictationCardID = cards.isEmpty ? nil : dictation?.id
+        if !cards.isEmpty, let dictation { cards.append(dictation) }
+        return cards
+    }
+
+    /// Today's dictation speed on the ladder.
+    var dictationSpeed: DictationSpeed { DictationSpeed.current(after: dictations) }
+
+    /// Saves a dictation. It does not touch the card's review schedule: hearing a sentence
+    /// is a different skill from recalling the word.
+    func recordDictation(_ card: StudyCard, result: Dictation.Result, speed: DictationSpeed, at now: Date = .now) {
+        dictations.append(DictationSpeed.Attempt(speed: speed.rawValue, score: result.score))
+        lastDictated[card.id] = now
+        context.insert(Attempt(kind: "dictation", refID: card.id, at: now, speed: speed.rawValue, score: result.score))
+        try? context.save()
     }
 
     func record(_ card: StudyCard, rating: Rating, at now: Date = .now) {
@@ -126,7 +160,8 @@ final class ProgressStore {
     static func container(inMemory: Bool) -> ModelContainer {
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
         do {
-            return try ModelContainer(for: CardProgress.self, ReviewLog.self, StudyDay.self, configurations: config)
+            return try ModelContainer(
+                for: CardProgress.self, ReviewLog.self, StudyDay.self, Attempt.self, configurations: config)
         } catch {
             fatalError("Could not open the progress store: \(error)")
         }

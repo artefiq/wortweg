@@ -38,9 +38,16 @@ struct RootView: View {
         case .run:
             RunView(
                 sprint: $sprint,
-                mode: { Self.forcedMode ?? AnswerMode.for(store.states[$0.id]) },
+                mode: { card in
+                    Self.forcedMode
+                        ?? (card.id == store.dictationCardID ? .dictate : AnswerMode.for(store.states[card.id]))
+                },
                 onAnswer: { card, rating in store.record(card, rating: rating) },
                 onStudied: { seconds in store.addStudy(seconds, to: .form) },
+                dictationSpeed: store.dictationSpeed,
+                onDictated: { card, result in
+                    store.recordDictation(card, result: result, speed: store.dictationSpeed)
+                },
                 onMilestone: { origin in floodNow(at: origin, hold: .milliseconds(700)) },
                 onFinished: { origin in
                     floodNow(at: origin, hold: nil)
@@ -55,7 +62,7 @@ struct RootView: View {
     }
 
     /// Next sprint from the review queue; back home when nothing is left for today.
-    /// Debug builds only: `-forceMode produce|encode|recognize` answers every card in one mode,
+    /// Debug builds only: `-forceMode produce|encode|recognize|dictate` answers every card in one mode,
     /// so each mode can be checked in the simulator and UI tests without waiting days for reviews.
     private static let forcedMode: AnswerMode? = {
         #if DEBUG
@@ -63,6 +70,7 @@ struct RootView: View {
             case "produce": .produce
             case "encode": .encode
             case "recognize": .recognize
+            case "dictate": .dictate
             default: nil
             }
         #else

@@ -37,6 +37,12 @@ final class Haptics {
             })
     }
 
+    /// 100% dictation: each word "locks in" with its own light tick (design-system haptics table).
+    func lockIn(words: Int) {
+        let count = min(max(words, 1), 12)
+        play((0..<count).map { tick(at: Double($0) * 0.06, intensity: 0.5, sharpness: 0.95) })
+    }
+
     /// Short celebration burst for the end of a sprint.
     func celebrate() {
         var events = (0..<3).map { step in

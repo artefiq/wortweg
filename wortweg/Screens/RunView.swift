@@ -13,6 +13,9 @@ struct RunView: View {
     let onAnswer: (StudyCard, Rating) -> Void
     /// Seconds the answered card counts toward today's form strand (0025).
     var onStudied: (TimeInterval) -> Void = { _ in }
+    /// Speed on the dictation ladder, and where a checked dictation is saved (0026).
+    var dictationSpeed: DictationSpeed = .slow
+    var onDictated: (StudyCard, Dictation.Result) -> Void = { _, _ in }
     /// Combo milestone reached; flood from this global point.
     let onMilestone: (CGPoint) -> Void
     /// Sprint over; celebrate from this global point.
@@ -31,6 +34,7 @@ struct RunView: View {
 
     @State private var typed = ""
     @State private var check: AnswerCheck?
+    @State private var dictation: Dictation.Result?
     @State private var hidesWord = false
     @FocusState private var fieldFocused: Bool
 
@@ -59,7 +63,7 @@ struct RunView: View {
                 CardFace(
                     card: card, mode: cardMode, revealed: revealed, check: check, hidesWord: hidesWord,
                     combo: shownCombo, ghostBump: ghostBump, onReveal: { reveal(card) },
-                    onReplay: { Speaker.shared.say(card.spokenHeadword) }
+                    onReplay: { speak(card, cardMode) }, dictation: dictation, speed: dictationSpeed
                 )
                 .id("\(card.id)-\(sprint.index)")
                 .modifier(
@@ -71,9 +75,9 @@ struct RunView: View {
             } else {
                 Spacer()
             }
-            if cardMode == .encode || cardMode == .produce, let card, let cardMode {
+            if let card, let cardMode, cardMode != .recognize {
                 AnswerBar(
-                    text: $typed, focused: $fieldFocused, check: check,
+                    text: $typed, focused: $fieldFocused, check: feedback,
                     placeholder: placeholder(card, cardMode), onSubmit: submit
                 )
                 .modifier(Shake(travel: shake))
@@ -100,7 +104,7 @@ struct RunView: View {
             cardShownAt = .now
             guard let card, let cardMode else { return }
             fieldFocused = cardMode != .recognize
-            if cardMode != .produce { Speaker.shared.say(card.spokenHeadword) }
+            if cardMode != .produce { speak(card, cardMode) }
         }
     }
 
@@ -120,9 +124,23 @@ struct RunView: View {
         }
     }
 
+    private var feedback: AnswerBar.Feedback? {
+        dictation.map(AnswerBar.feedback(for:)) ?? check.map(AnswerBar.feedback(for:))
+    }
+
+    /// The word, or for a dictation the whole sentence at the ladder's speed.
+    private func speak(_ card: StudyCard, _ mode: AnswerMode) {
+        if mode == .dictate {
+            Speaker.shared.say(card.sentenceDE, speed: dictationSpeed.rawValue)
+        } else {
+            Speaker.shared.say(card.spokenHeadword)
+        }
+    }
+
     private func placeholder(_ card: StudyCard, _ mode: AnswerMode) -> String {
         switch mode {
         case .encode: "Ketik di sini"
+        case .dictate: "Tulis kalimatnya"
         default: card.article == nil ? "Kata Jerman" : "Artikel + kata"
         }
     }
@@ -158,6 +176,7 @@ struct RunView: View {
         fieldFocused = true
         guard pending == nil else { return advance() }
         guard let card = sprint.current, !typed.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        if currentMode(card) == .dictate { return submitDictation(card) }
         let result = AnswerChecker.check(typed, against: card)
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
             check = result
@@ -169,13 +188,30 @@ struct RunView: View {
         if result.verdict.rating == .good { scheduleAdvance(after: nil) }
     }
 
+    /// Marks a dictation word by word. 90% or better counts as known; anything else comes back
+    /// once at the end of the sprint. A perfect one locks in word by word and moves on by itself.
+    private func submitDictation(_ card: StudyCard) {
+        let result = Dictation.check(typed, against: card.sentenceDE)
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { dictation = result }
+        onDictated(card, result)
+        let knewIt = result.score >= DictationSpeed.passScore
+        grade(card, rating: knewIt ? .good : .again, from: CGPoint(x: fieldFrame.midX, y: fieldFrame.midY), logs: false)
+        if result.isPerfect {
+            Haptics.shared.lockIn(words: result.marks.count)
+            scheduleAdvance(after: .milliseconds(1400))
+        }
+    }
+
     /// Scores the answer, saves the review and plays the feedback. The card stays on screen.
-    private func grade(_ card: StudyCard, rating: Rating, from origin: CGPoint) {
-        frozenMode = currentMode(card)
+    /// `logs` is false for dictation, which is saved separately and does not reschedule the card.
+    private func grade(_ card: StudyCard, rating: Rating, from origin: CGPoint, logs: Bool = true) {
+        let mode = currentMode(card)
+        frozenMode = mode
         var next = sprint
         guard let outcome = next.answer(knewIt: rating != .again) else { return }
-        onAnswer(card, rating)
-        onStudied(StrandTime.cardSeconds(shownAt: cardShownAt, answeredAt: .now))
+        if logs { onAnswer(card, rating) }
+        let cap = mode == .dictate ? StrandTime.dictationCap : StrandTime.cardCap
+        onStudied(StrandTime.cardSeconds(shownAt: cardShownAt, answeredAt: .now, cap: cap))
         pending = next
         pendingOrigin = origin
 
@@ -218,6 +254,7 @@ struct RunView: View {
         frozenMode = nil
         revealed = false
         check = nil
+        dictation = nil
         typed = ""
         hidesWord = false
         if next.isFinished {

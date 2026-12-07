@@ -94,3 +94,22 @@ final class StudyDay {
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 }
+
+/// One scored practice that is not a card review. Only dictation for now (0026); `kind` leaves
+/// room for minimal pairs and speaking later. CloudKit-ready.
+@Model
+final class Attempt {
+    var kind: String = "dictation"
+    var refID: String = ""
+    var at: Date = Date.distantPast
+    var speed: Double = 1
+    var score: Double = 0
+
+    init(kind: String, refID: String, at: Date, speed: Double, score: Double) {
+        self.kind = kind
+        self.refID = refID
+        self.at = at
+        self.speed = speed
+        self.score = score
+    }
+}

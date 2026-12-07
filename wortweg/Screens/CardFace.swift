@@ -14,6 +14,9 @@ struct CardFace: View {
     let ghostBump: Bool
     let onReveal: () -> Void
     let onReplay: () -> Void
+    /// Dictation mode: the marked sentence after checking, and the ladder speed (0026).
+    var dictation: Dictation.Result? = nil
+    var speed: DictationSpeed = .slow
 
     @Environment(\.flood) private var flood
 
@@ -37,6 +40,7 @@ struct CardFace: View {
                     case .recognize: recognize(width: geo.size.width)
                     case .encode: encode(width: geo.size.width)
                     case .produce: produce(width: geo.size.width)
+                    case .dictate: dictate()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -66,16 +70,7 @@ struct CardFace: View {
     @ViewBuilder private func encode(width: CGFloat) -> some View {
         HStack(spacing: Spacing.s) {
             articleLabel
-            Button(action: onReplay) {
-                Image(systemName: "speaker.wave.2.fill")
-                    .font(.system(size: 17, weight: .black))
-                    .frame(width: 44, height: 44)
-            }
-            .buttonStyle(
-                KeyButtonStyle.secondary(
-                    ground: flood?.ground ?? Palette.ground, ink: ink, radius: 22, depth: Spacing.xxs)
-            )
-            .accessibilityLabel("Dengar lagi")
+            replayKey(size: 44)
         }
         SlamText(text: card.word, size: Fit.displaySize(for: card.word, width: width, max: 72))
             .foregroundStyle(wordColor)
@@ -103,7 +98,40 @@ struct CardFace: View {
         }
     }
 
+    @ViewBuilder private func dictate() -> some View {
+        Text("Diktat · \(speed.label)")
+            .font(.label(15))
+            .opacity(0.7)
+        if let dictation {
+            DictationMarks(result: dictation)
+            Text(card.sentenceID).font(.label(15)).opacity(0.7)
+            replayKey(size: 44)
+        } else {
+            Spacer()
+            replayKey(size: 88)
+            Text("Dengarkan, lalu tulis kalimatnya.")
+                .font(.label(17))
+                .opacity(0.7)
+            Spacer()
+        }
+    }
+
     // MARK: Parts
+
+    private func replayKey(size: CGFloat) -> some View {
+        Button(action: onReplay) {
+            Image(systemName: "speaker.wave.2.fill")
+                .font(.system(size: size * 0.4, weight: .black))
+                .frame(width: size, height: size)
+        }
+        .buttonStyle(
+            KeyButtonStyle.secondary(
+                ground: flood?.ground ?? Palette.ground, ink: ink, radius: size / 2,
+                depth: size > 44 ? Spacing.xs : Spacing.xxs)
+        )
+        .accessibilityLabel("Dengar lagi")
+        .accessibilityIdentifier("card.replay")
+    }
 
     @ViewBuilder private var articleLabel: some View {
         if let article = card.article {
@@ -126,6 +154,67 @@ struct CardFace: View {
             .opacity(hidesGerman ? 0.06 : 1)
             Text(card.sentenceID).font(.label(15)).opacity(0.7)
         }
+    }
+}
+
+/// A checked dictation as one flowing sentence. Right words recede; mistakes stay at full
+/// strength and underlined, with what was typed struck through beside them, so the eye lands
+/// on what to fix. Calm ink only: colour is for milestones (0020).
+struct DictationMarks: View {
+    let result: Dictation.Result
+    @Environment(\.flood) private var flood
+
+    var body: some View {
+        Text(attributed)
+            .font(.label(26))
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(spoken)
+            .accessibilityIdentifier("dictation.marks")
+    }
+
+    private var attributed: AttributedString {
+        var out = AttributedString()
+        for (i, mark) in result.marks.enumerated() {
+            if i > 0 { out += AttributedString(" ") }
+            switch mark.kind {
+            case .correct:
+                out += piece(mark.expected, faded: true)
+            case .miscased, .missing:
+                out += piece(mark.expected, underline: true)
+            case .wrong:
+                out += piece(mark.typed, faded: true, strike: true)
+                out += AttributedString(" ")
+                out += piece(mark.expected, underline: true)
+            case .extra:
+                out += piece(mark.typed, faded: true, strike: true)
+            }
+        }
+        return out
+    }
+
+    private func piece(_ word: String?, faded: Bool = false, underline: Bool = false, strike: Bool = false)
+        -> AttributedString
+    {
+        var text = AttributedString(word ?? "")
+        if faded { text.foregroundColor = (flood?.ink ?? Palette.ink).opacity(0.45) }
+        if underline { text.underlineStyle = .single }
+        if strike { text.strikethroughStyle = .single }
+        return text
+    }
+
+    /// VoiceOver: the sentence, then each mistake.
+    private var spoken: String {
+        let sentence = result.marks.compactMap(\.expected).joined(separator: " ")
+        let notes = result.marks.compactMap { mark -> String? in
+            switch mark.kind {
+            case .correct: nil
+            case .miscased: "\(mark.expected ?? "") huruf besar"
+            case .wrong: "\(mark.expected ?? ""), kamu tulis \(mark.typed ?? "")"
+            case .missing: "\(mark.expected ?? "") terlewat"
+            case .extra: "\(mark.typed ?? "") tambahan"
+            }
+        }
+        return notes.isEmpty ? sentence : sentence + ". " + notes.joined(separator: ". ")
     }
 }
 
