@@ -33,6 +33,11 @@ Rule: anything that decides *what* or *whether* (scheduling, grading, ordering) 
 |---|---|---|
 | `CardProgress` | One row per card answered at least once: phase, stability, difficulty, due, reps, lapses | `ReviewState` |
 | `ReviewLog` | Every answer: card, rating, time, days since the last review | — |
+| `StudyDay` | Seconds per strand per local day ([0025](decisions/0025-strand-time.md)) | `StrandTime` |
+| `Attempt` | Non-FSRS practice: kind `dictation` · `pair` · `output` · `fluency`, ref, speed, score | `MinimalPairs.Attempt` |
+| `CapturedSentence` | Sentences kept after input ([0027](decisions/0027-input-timer.md)) | — |
+
+Outside SwiftData: the `WortwegWidget` extension reads a `DueSnapshot` that the app writes to the app group `group.com.artefiq.wortweg` ([0031](decisions/0031-reminders-and-widget.md)).
 
 Cards themselves are not stored: they come from the bundled JSON each launch, joined by `cardID`. Why and how scheduling works: [0022](decisions/0022-fsrs-5-scheduler.md).
 
@@ -80,7 +85,7 @@ erDiagram
         bool streakCounted "planned"
     }
     ATTEMPT {
-        string type "dictation | pair | typing"
+        string kind "dictation | pair | output | fluency"
         double score
     }
 ```

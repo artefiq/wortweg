@@ -1,6 +1,6 @@
 # 0025 · Strand time: how the four bars on Home fill
 
-- **Status:** Accepted · 2026-12-07
+- **Status:** Accepted · 2026-12-07 · Output ([0029](0029-output-sentences.md)) and fluency ([0030](0030-fluency-flash.md)) now fill their bars
 
 ## Context
 Home shows four thin bars for the four strands of the 90-minute day ([learning plan §4](../learning-plan.md)): form 25 min, input 25, output 20, fluency 20. They were drawn but always empty. Only the form strand (cards) exists in the app so far; input ([0008](0008-input-strand-tracked-outside.md)), output and fluency come later.

@@ -39,3 +39,8 @@
 | [0025](decisions/0025-strand-time.md) | Strand time: how the four bars on Home fill |
 | [0026](decisions/0026-dictation.md) | Dictation: one sentence at the end of each sprint |
 | [0027](decisions/0027-input-timer.md) | Input timer: watch outside, come back, keep a few sentences |
+| [0028](decisions/0028-minimal-pairs.md) | Minimal pairs: one ear-training item in each sprint |
+| [0029](decisions/0029-output-sentences.md) | Output: write the card's sentence from Indonesian |
+| [0030](decisions/0030-fluency-flash.md) | Fluency: fast runs of words you already know |
+| [0031](decisions/0031-reminders-and-widget.md) | Reminders and a widget for cards waiting |
+| [0032](decisions/0032-voice-speed-and-background-audio.md) | One voice speed for all speech; background audio |

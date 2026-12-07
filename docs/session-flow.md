@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     Home(["Home<br/>LOS!"]) --> Build["Sprint builder<br/>due reviews → new cards<br/>+ dictation + minimal pair"]
-    Build --> Items["~12 items<br/>or ~3 min"]
+    Build --> Items["12 items: 11 cards + 1 pair<br/>or ~3 min"]
     Items --> Beat["Reward beat (2 s)<br/>XP · combo · words · ring"]
     Beat --> Gate{"3 s window"}
     Gate -- "do nothing" --> Build
@@ -37,9 +37,9 @@ stateDiagram-v2
 | 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi | Bisa Good · Lagi Again |
 | Day review (produce) | Read the Indonesian, type the German with its article | Checker: correct Good · typo or lowercase noun Hard · wrong Again |
 | Dictation (last item of a sprint, once a card has graduated) | Listen at the ladder speed, type the sentence, see each word marked | % of words right; ≥ 90% counts as known, 100% locks in. Not an FSRS rating ([0026](decisions/0026-dictation.md)) |
-| Minimal pair | Hear one word, tap one of two | correct / wrong |
+| Minimal pair (middle of every sprint) | Hear one word, tap one of two; see which was played | correct / wrong; never requeued; not FSRS ([0028](decisions/0028-minimal-pairs.md)) |
 
-Why: [0005](decisions/0005-answer-modes.md), [0006](decisions/0006-no-countdown-timers.md), [0023](decisions/0023-typed-answers.md), [0026](decisions/0026-dictation.md).
+Why: [0005](decisions/0005-answer-modes.md), [0028](decisions/0028-minimal-pairs.md), [0006](decisions/0006-no-countdown-timers.md), [0023](decisions/0023-typed-answers.md), [0026](decisions/0026-dictation.md).
 
 ## Input strand
 
@@ -57,3 +57,17 @@ sequenceDiagram
 ```
 
 Why: [0008](decisions/0008-input-strand-tracked-outside.md), built as [0027](decisions/0027-input-timer.md).
+
+## Output and fluency
+
+Two keys under LOS start their own runs. Neither changes the FSRS schedule.
+
+| Key | Run | Item | Fills |
+|---|---|---|---|
+| Tulis | 8 sentences from words already met | Read Indonesian, type the German sentence; ≥ 90% passes, "Jawabanku juga benar" accepts a variant | Output bar ([0029](decisions/0029-output-sentences.md)) |
+| Kilat | Up to 20 known words, easiest first; needs 5 | Bisa / Lagi, Bisa moves on without reveal; pace shown afterwards | Fluency bar ([0030](decisions/0030-fluency-flash.md)) |
+
+## Outside the app
+Reminders at your usual hour and a Home/Lock Screen widget with the cards waiting ([0031](decisions/0031-reminders-and-widget.md)). Voice speed in Pengaturan ([0032](decisions/0032-voice-speed-and-background-audio.md)).
+
+Debug launch flags: `-uiTesting`, `-forceMode produce|encode|recognize|dictate`, `-homeState`, `-pairFirst YES`, `-seedKnown N`.
