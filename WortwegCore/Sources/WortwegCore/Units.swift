@@ -16,6 +16,8 @@ public struct ThemeUnit: Codable, Identifiable, Sendable, Equatable {
     /// Indonesian title, e.g. "Belanja".
     public let title: String
     public let dialogue: [Line]
+    /// A free-writing task in Indonesian, corrected by the on-device model (0034).
+    public let writing: String
     public let grammar: GrammarPoint
 }
 
