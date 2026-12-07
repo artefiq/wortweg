@@ -19,6 +19,7 @@ final class LaunchUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.typeText("Hallo\n")
         XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
+        XCTAssertFalse((field.value as? String ?? "").contains("Hallo"), "the next card starts with an empty field")
     }
 
     /// A wrong typed answer shows the right one and waits for Return; the card comes back at the end.

@@ -20,8 +20,6 @@ struct AnswerBar: View {
     let placeholder: String
     let onSubmit: () -> Void
 
-    /// What was submitted; edits after checking snap back to it.
-    @State private var locked = ""
     @Environment(\.flood) private var flood
 
     private var ink: Color { flood?.ink ?? Palette.ink }
@@ -53,10 +51,6 @@ struct AnswerBar: View {
                 .accessibilityIdentifier("answer.submit")
             }
         }
-        .onChange(of: check) { locked = text }
-        .onChange(of: text) { _, new in
-            if check != nil, new != locked { text = locked }
-        }
     }
 
     private var extraKeyRow: some View {
@@ -75,9 +69,18 @@ struct AnswerBar: View {
         }
     }
 
+    /// Typing is ignored while the result shows, so the checked answer stays as submitted.
+    /// The lock sits on the field's own edits only: an earlier onChange version also undid the
+    /// clear when the next card came, leaving the old answer in the field.
+    private var typing: Binding<String> {
+        Binding(
+            get: { text },
+            set: { if check == nil { text = $0 } })
+    }
+
     private var field: some View {
         ZStack(alignment: .leading) {
-            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(ink.opacity(0.4)))
+            TextField("", text: typing, prompt: Text(placeholder).foregroundStyle(ink.opacity(0.4)))
                 .font(.displayBold(22))
                 .focused(focused)
                 .autocorrectionDisabled()
