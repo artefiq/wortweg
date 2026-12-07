@@ -11,6 +11,12 @@ public struct StudyCard: Identifiable, Hashable, Codable, Sendable {
     public let gloss: String
     public let sentenceDE: String
     public let sentenceID: String
+    /// Plural form without article, e.g. "Züge". Nil for non-nouns and nouns without a plural.
+    public let plural: String?
+    /// Part of speech and grammar notes, e.g. ["verb", "irregular", "separable"].
+    public let tags: [String]
+    /// False until a tutor has checked it (docs/decisions/0009-bundled-a1-starter-deck.md).
+    public let verified: Bool
 
     public init(
         id: String,
@@ -18,7 +24,10 @@ public struct StudyCard: Identifiable, Hashable, Codable, Sendable {
         word: String,
         gloss: String,
         sentenceDE: String,
-        sentenceID: String
+        sentenceID: String,
+        plural: String? = nil,
+        tags: [String] = [],
+        verified: Bool = false
     ) {
         self.id = id
         self.article = article
@@ -26,11 +35,35 @@ public struct StudyCard: Identifiable, Hashable, Codable, Sendable {
         self.gloss = gloss
         self.sentenceDE = sentenceDE
         self.sentenceID = sentenceID
+        self.plural = plural
+        self.tags = tags
+        self.verified = verified
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(String.self, forKey: .id),
+            article: try c.decodeIfPresent(Article.self, forKey: .article),
+            word: try c.decode(String.self, forKey: .word),
+            gloss: try c.decode(String.self, forKey: .gloss),
+            sentenceDE: try c.decode(String.self, forKey: .sentenceDE),
+            sentenceID: try c.decode(String.self, forKey: .sentenceID),
+            plural: try c.decodeIfPresent(String.self, forKey: .plural),
+            tags: try c.decodeIfPresent([String].self, forKey: .tags) ?? [],
+            verified: try c.decodeIfPresent(Bool.self, forKey: .verified) ?? false)
     }
 
     /// What is spoken aloud for the card's headword, e.g. "der Zug".
     public var spokenHeadword: String {
         guard let article else { return word }
         return "\(article.rawValue) \(word)"
+    }
+}
+
+extension StudyCard {
+    /// "die Züge", shown after the meaning is revealed.
+    public var spokenPlural: String? {
+        plural.map { "die \($0)" }
     }
 }

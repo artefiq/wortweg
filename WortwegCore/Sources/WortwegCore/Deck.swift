@@ -1,0 +1,30 @@
+import Foundation
+
+/// The bundled starter deck (docs/decisions/0009-bundled-a1-starter-deck.md).
+public enum Deck {
+    /// All A1 cards in learning order: themes interleaved one card at a time, so each sprint
+    /// mixes topics while every theme's own list stays in frequency order.
+    public static let a1: [StudyCard] = {
+        do {
+            return interleave(try loadThemes(folder: "a1"))
+        } catch {
+            preconditionFailure("Bundled A1 deck is unreadable: \(error)")
+        }
+    }()
+
+    static func loadThemes(folder: String) throws -> [[StudyCard]] {
+        guard let url = Bundle.module.url(forResource: folder, withExtension: nil) else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        let files = try FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "json" }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+        let decoder = JSONDecoder()
+        return try files.map { try decoder.decode([StudyCard].self, from: Data(contentsOf: $0)) }
+    }
+
+    static func interleave(_ themes: [[StudyCard]]) -> [StudyCard] {
+        let longest = themes.map(\.count).max() ?? 0
+        return (0..<longest).flatMap { row in themes.compactMap { $0.indices.contains(row) ? $0[row] : nil } }
+    }
+}
