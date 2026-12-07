@@ -26,6 +26,14 @@ final class ProgressStore {
     private(set) var dictationCardID: String?
     /// Bumped on every study-time change so views reading `strandTime` redraw.
     private var studyRevision = 0
+    /// Minimal-pair answers, oldest first (0028), and the question behind the current sprint's
+    /// pair slot.
+    var pairHistory: [MinimalPairs.Attempt] = []
+    private(set) var pairQuestion: PairQuestion?
+    /// When each card's sentence was last written in output practice (0029).
+    var lastOutput: [String: Date] = [:]
+    /// Best fluency pace so far, cards per minute (0030).
+    var bestPace: Double = 0
     /// Sentences captured from input, oldest first (0027).
     private(set) var capturedSentences: [CapturedSentence] = []
     /// Where the input timer and the episode counter live. Small settings, not learning data.
@@ -69,15 +77,22 @@ final class ProgressStore {
         reviewAnswers = logs.map {
             NewCardRate.Answer(at: $0.reviewedAt, phaseBefore: .review, rating: Rating(rawValue: $0.rating) ?? .again)
         }
-        let dictation = "dictation"
-        let attempts =
-            (try? context.fetch(
-                FetchDescriptor<Attempt>(predicate: #Predicate { $0.kind == dictation }, sortBy: [SortDescriptor(\.at)])
-            ))
-            ?? []
+        let attempts = (try? context.fetch(FetchDescriptor<Attempt>(sortBy: [SortDescriptor(\.at)]))) ?? []
         for attempt in attempts {
-            dictations.append(DictationSpeed.Attempt(speed: attempt.speed, score: attempt.score))
-            lastDictated[attempt.refID] = attempt.at
+            switch attempt.kind {
+            case Attempt.Kind.dictation:
+                dictations.append(DictationSpeed.Attempt(speed: attempt.speed, score: attempt.score))
+                lastDictated[attempt.refID] = attempt.at
+            case Attempt.Kind.pair:
+                pairHistory.append(
+                    MinimalPairs.Attempt(pairID: attempt.refID, correct: attempt.score >= 1, at: attempt.at))
+            case Attempt.Kind.output:
+                lastOutput[attempt.refID] = attempt.at
+            case Attempt.Kind.fluency:
+                bestPace = max(bestPace, attempt.score)
+            default:
+                break
+            }
         }
     }
 
@@ -112,10 +127,16 @@ final class ProgressStore {
         RunQueue(deck: deck, states: states, now: now, newPerDay: newPerDay(at: now))
     }
 
-    /// The next sprint's cards. When a card has graduated to day reviews, one of their sentences
-    /// is added at the end as a dictation (0026); `dictationCardID` says which.
+    /// The next sprint's cards. A minimal pair takes one of the twelve places, in the middle
+    /// (0028); `pairQuestion` holds it. When a card has graduated to day reviews, one of their
+    /// sentences is added at the end as a dictation (0026); `dictationCardID` says which.
     func nextSprint(at now: Date = .now) -> [StudyCard] {
-        var cards = queue(at: now).next(Self.sprintSize)
+        var cards = queue(at: now).next(Self.sprintSize - 1)
+        var random = SystemRandomNumberGenerator()
+        pairQuestion = cards.isEmpty ? nil : MinimalPairs.next(history: pairHistory, using: &random)
+        if let pairQuestion {
+            cards.insert(.pairSlot(id: "pair-" + pairQuestion.pair.id), at: Self.pairFirst ? 0 : cards.count / 2)
+        }
         let dictation = Dictation.pick(
             deck: deck, states: states, captured: capturedForDictation(at: now), excluding: Set(cards.map(\.id)),
             lastDictated: lastDictated)
@@ -132,7 +153,8 @@ final class ProgressStore {
     func recordDictation(_ card: StudyCard, result: Dictation.Result, speed: DictationSpeed, at now: Date = .now) {
         dictations.append(DictationSpeed.Attempt(speed: speed.rawValue, score: result.score))
         lastDictated[card.id] = now
-        context.insert(Attempt(kind: "dictation", refID: card.id, at: now, speed: speed.rawValue, score: result.score))
+        context.insert(
+            Attempt(kind: Attempt.Kind.dictation, refID: card.id, at: now, speed: speed.rawValue, score: result.score))
         try? context.save()
     }
 
@@ -182,6 +204,35 @@ final class ProgressStore {
         context.insert(fresh)
         return fresh
     }
+
+    /// Debug builds only: `-pairFirst` puts the minimal pair first in the sprint, so it can be
+    /// checked in the simulator and UI tests without answering five cards first.
+    private static let pairFirst: Bool = {
+        #if DEBUG
+            UserDefaults.standard.bool(forKey: "pairFirst")
+        #else
+            false
+        #endif
+    }()
+
+    #if DEBUG
+        /// Debug builds only (`-seedKnown N`): marks the first `count` cards as graduated to
+        /// day reviews, so output and fluency practice have material on a fresh install.
+        func seedKnown(_ count: Int, at now: Date = .now) {
+            for card in deck.prefix(count) {
+                let state = ReviewState(
+                    cardID: card.id, phase: .review, memory: MemoryState(stability: 10, difficulty: 5),
+                    due: now.addingTimeInterval(86_400 * 5), lastReview: now.addingTimeInterval(-86_400),
+                    firstSeen: now.addingTimeInterval(-86_400 * 3), reps: 3, lapses: 0)
+                let record = CardProgress(cardID: card.id)
+                record.apply(state)
+                context.insert(record)
+                records[card.id] = record
+                states[card.id] = state
+            }
+            try? context.save()
+        }
+    #endif
 
     static func container(inMemory: Bool) -> ModelContainer {
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)

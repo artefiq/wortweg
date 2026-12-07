@@ -17,6 +17,12 @@ struct CardFace: View {
     /// Dictation mode: the marked sentence after checking, and the ladder speed (0026).
     var dictation: Dictation.Result? = nil
     var speed: DictationSpeed = .slow
+    /// Minimal-pair mode: the question and the word tapped, if any (0028).
+    var pair: PairQuestion? = nil
+    var chosen: Int? = nil
+    /// Output mode: the learner accepted their own sentence, and how to say so (0029).
+    var accepted = false
+    var onAccept: () -> Void = {}
 
     @Environment(\.flood) private var flood
 
@@ -41,6 +47,8 @@ struct CardFace: View {
                     case .encode: encode(width: geo.size.width)
                     case .produce: produce(width: geo.size.width)
                     case .dictate: dictate()
+                    case .discriminate: discriminate()
+                    case .translate: translate()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -115,6 +123,68 @@ struct CardFace: View {
                 .font(.label(17))
                 .opacity(0.7)
             Spacer()
+        }
+    }
+
+    @ViewBuilder private func discriminate() -> some View {
+        if let pair {
+            Text("Pasangan bunyi · \(pair.pair.contrast)")
+                .font(.label(15))
+                .opacity(0.7)
+            Spacer()
+            if let chosen {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text(chosen == pair.target ? "Benar" : "Yang diputar:")
+                        .font(.label(17))
+                        .opacity(0.7)
+                    Text(pair.played).font(.display(64)).kerning(-1)
+                    ForEach(0..<2, id: \.self) { index in
+                        Text("\(pair.pair.words[index]) · \(pair.pair.glosses[index])")
+                            .font(.label(17))
+                            .opacity(index == pair.target ? 1 : 0.6)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("pair.result")
+                replayKey(size: 44)
+            } else {
+                replayKey(size: 88)
+                Text("Kamu dengar yang mana?")
+                    .font(.label(17))
+                    .opacity(0.7)
+            }
+            Spacer()
+        }
+    }
+
+    @ViewBuilder private func translate() -> some View {
+        Text("Tulis dalam bahasa Jerman")
+            .font(.label(15))
+            .opacity(0.7)
+        Text(card.sentenceID)
+            .font(.display(dictation == nil ? 40 : 24))
+            .kerning(-1)
+            .lineLimit(4)
+            .minimumScaleFactor(0.5)
+            .fixedSize(horizontal: false, vertical: true)
+        if let dictation {
+            DictationMarks(result: dictation)
+            HStack(spacing: Spacing.s) {
+                replayKey(size: 44)
+                if dictation.score < DictationSpeed.passScore && !accepted {
+                    Button(action: onAccept) {
+                        Text("Jawabanku juga benar")
+                            .font(.displayBold(15))
+                            .padding(.horizontal, Spacing.s)
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(
+                        KeyButtonStyle.secondary(
+                            ground: flood?.ground ?? Palette.ground, ink: ink, radius: 22, depth: Spacing.xxs)
+                    )
+                    .accessibilityIdentifier("output.accept")
+                }
+            }
         }
     }
 

@@ -8,6 +8,8 @@ struct BeatView: View {
     let bestCombo: Int
     let correct: Int
     let total: Int
+    /// An extra line, e.g. a fluency pace.
+    var note: String? = nil
     let onContinue: () -> Void
     let onStop: () -> Void
 
@@ -32,6 +34,11 @@ struct BeatView: View {
             Text("XP").font(.label(20))
             Text("Kombo terbaik ×\(bestCombo) · \(correct) dari \(total) benar")
                 .font(.label(20))
+            if let note {
+                Text(note)
+                    .font(.displayBold(24))
+                    .accessibilityIdentifier("beat.note")
+            }
             Spacer()
             GeometryReader { geo in
                 Capsule().fill(ink.opacity(0.2))

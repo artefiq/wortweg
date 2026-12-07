@@ -4,6 +4,18 @@ import WortwegCore
 /// One job: start learning. Giant count of waiting cards and one LOS button
 /// (docs/decisions/0004-home-screen.md).
 struct HomeView: View {
+    struct PracticeKey: Identifiable {
+        let kind: RunKind
+        let title: String
+        let icon: String
+        /// Today's minutes, or why it is not available yet.
+        let detail: String
+        let isReady: Bool
+        let action: () -> Void
+
+        var id: String { title }
+    }
+
     let queue: RunQueue
     /// Today's minutes per strand.
     var time = StrandTime()
@@ -15,6 +27,8 @@ struct HomeView: View {
     /// Today's input assignment while the input bar is not full yet (0027).
     var input: String? = nil
     var onInput: () -> Void = {}
+    /// Output and fluency practice (0029, 0030).
+    var practice: [PracticeKey] = []
     let onStart: () -> Void
 
     private var canStart: Bool { !queue.next(1).isEmpty }
@@ -63,6 +77,12 @@ struct HomeView: View {
                 .accessibilityIdentifier("home.input")
                 .padding(.bottom, Spacing.s)
             }
+            if !practice.isEmpty {
+                HStack(spacing: Spacing.s) {
+                    ForEach(practice) { key in practiceKey(key) }
+                }
+                .padding(.bottom, Spacing.s)
+            }
             Button(action: onStart) {
                 HStack {
                     Text("LOS").font(.display(32))
@@ -82,6 +102,25 @@ struct HomeView: View {
         .padding(.horizontal, Spacing.s)
         .padding(.top, Spacing.xs)
         .padding(.bottom, Spacing.xs)
+    }
+
+    private func practiceKey(_ key: PracticeKey) -> some View {
+        Button(action: key.action) {
+            HStack(spacing: Spacing.xs) {
+                Image(systemName: key.icon).font(.system(size: 17, weight: .black))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(key.title).font(.displayBold(17))
+                    Text(key.detail).font(.label(13)).opacity(0.7).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, Spacing.s)
+            .frame(maxWidth: .infinity, minHeight: 64)
+        }
+        .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
+        .disabled(!key.isReady)
+        .opacity(key.isReady ? 1 : 0.4)
+        .accessibilityIdentifier("home.\(key.kind == .output ? "output" : "fluency")")
     }
 
     private var caption: String {

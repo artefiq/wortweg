@@ -8,6 +8,11 @@ struct RootView: View {
 
     @State private var screen: Screen = .home
     @State private var sprint = Sprint(cards: [])
+    @State private var kind: RunKind = .cards
+    /// When the current sprint started, for the fluency pace.
+    @State private var sprintStartedAt = Date.now
+    /// Shown on the beat after a fluency sprint: the pace and whether it is a record.
+    @State private var beatNote: String?
     @Environment(ProgressStore.self) private var store
     @State private var flood: Palette.Flood?
     @State private var floodOrigin: CGPoint = .zero
@@ -41,23 +46,34 @@ struct RootView: View {
                 offerMore: Self.homeState == "ahead" || store.canAddMore(),
                 onAddMore: addMore,
                 input: store.strandTime().fraction(.input) < 1 ? store.assignment.title : nil,
-                onInput: { go(.input) }, onStart: start)
+                onInput: { go(.input) },
+                practice: practiceKeys,
+                onStart: { start(.cards) })
         case .run:
             RunView(
                 sprint: $sprint,
-                mode: { card in
-                    Self.forcedMode
-                        ?? (card.id == store.dictationCardID ? .dictate : AnswerMode.for(store.states[card.id]))
+                mode: mode(for:),
+                onAnswer: { card, rating in
+                    // Output and fluency practise known material; only card runs move the schedule.
+                    if kind == .cards { store.record(card, rating: rating) }
                 },
-                onAnswer: { card, rating in store.record(card, rating: rating) },
-                onStudied: { seconds in store.addStudy(seconds, to: .form) },
+                onStudied: { seconds in store.addStudy(seconds, to: kind.strand) },
                 dictationSpeed: store.dictationSpeed,
                 onDictated: { card, result in
-                    store.recordDictation(card, result: result, speed: store.dictationSpeed)
+                    if kind == .output {
+                        store.recordOutput(card, score: result.score)
+                    } else {
+                        store.recordDictation(card, result: result, speed: store.dictationSpeed)
+                    }
                 },
+                kind: kind,
+                pair: store.pairQuestion,
+                onPaired: { question, correct in store.recordPair(question, correct: correct) },
+                onAccepted: { card in store.recordOutput(card, score: 1) },
                 onMilestone: { origin in floodNow(at: origin, hold: .milliseconds(700)) },
                 onFinished: { origin in
                     floodNow(at: origin, hold: nil)
+                    noteFluencyPace()
                     go(.beat)
                 },
                 onClose: goHome)
@@ -66,7 +82,7 @@ struct RootView: View {
         case .beat:
             BeatView(
                 xp: sprint.xp, bestCombo: sprint.bestCombo, correct: sprint.correctCount,
-                total: sprint.cards.count, onContinue: start, onStop: goHome)
+                total: sprint.cards.count, note: beatNote, onContinue: { start(kind) }, onStop: goHome)
         }
     }
 
@@ -97,18 +113,66 @@ struct RootView: View {
         #endif
     }()
 
-    private func start() {
+    /// The answer mode for a card in this run. A pair slot is always a pair; output and fluency
+    /// runs have one mode each; card runs follow the review phase (0023).
+    private func mode(for card: StudyCard) -> AnswerMode {
+        if card.isPairSlot { return .discriminate }
+        switch kind {
+        case .output: return .translate
+        case .fluency: return .recognize
+        case .cards:
+            return Self.forcedMode
+                ?? (card.id == store.dictationCardID ? .dictate : AnswerMode.for(store.states[card.id]))
+        }
+    }
+
+    /// Home's output and fluency keys: whether each has material, and today's minutes.
+    private var practiceKeys: [HomeView.PracticeKey] {
+        let time = store.strandTime()
+        return [
+            HomeView.PracticeKey(
+                kind: .output, title: "Tulis", icon: "pencil",
+                detail: store.outputSprint().isEmpty
+                    ? "Belum ada kata" : "\(time.minutes(.output))/\(Strand.output.targetMinutes) mnt",
+                isReady: !store.outputSprint().isEmpty, action: { start(.output) }),
+            HomeView.PracticeKey(
+                kind: .fluency, title: "Kilat", icon: "bolt.fill",
+                detail: store.fluencySprint().isEmpty
+                    ? "Perlu \(FluencyPractice.minimumWords) kata hafal"
+                    : "\(time.minutes(.fluency))/\(Strand.fluency.targetMinutes) mnt",
+                isReady: !store.fluencySprint().isEmpty, action: { start(.fluency) }),
+        ]
+    }
+
+    private func start(_ next: RunKind) {
         calm()
-        let cards = store.nextSprint()
+        kind = next
+        beatNote = nil
+        let cards: [StudyCard] =
+            switch next {
+            case .cards: store.nextSprint()
+            case .output: store.outputSprint()
+            case .fluency: store.fluencySprint()
+            }
         guard !cards.isEmpty else { return go(.home) }
         sprint = Sprint(cards: cards)
+        sprintStartedAt = .now
         go(.run)
+    }
+
+    /// After a fluency sprint: cards per minute, saved, with a record called out (0030).
+    private func noteFluencyPace() {
+        guard kind == .fluency else { return }
+        let pace = FluencyPractice.pace(cards: sprint.cards.count, seconds: Date.now.timeIntervalSince(sprintStartedAt))
+        let isBest = store.recordPace(pace)
+        let shown = pace.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "id_ID")))
+        beatNote = isBest ? "\(shown) kartu/menit\nRekor baru" : "\(shown) kartu/menit"
     }
 
     /// "+5 kata baru": raise today's limit and go straight into the new cards.
     private func addMore() {
         store.addMoreNew()
-        start()
+        start(.cards)
     }
 
     private func goHome() {

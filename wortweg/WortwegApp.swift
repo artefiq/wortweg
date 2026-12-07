@@ -16,7 +16,12 @@ struct WortwegApp: App {
             UserDefaults().removePersistentDomain(forName: suite)
             defaults = UserDefaults(suiteName: suite) ?? .standard
         }
-        _store = State(initialValue: ProgressStore(context: container.mainContext, defaults: defaults))
+        let store = ProgressStore(context: container.mainContext, defaults: defaults)
+        #if DEBUG
+            let known = UserDefaults.standard.integer(forKey: "seedKnown")
+            if known > 0 && store.states.isEmpty { store.seedKnown(known) }
+        #endif
+        _store = State(initialValue: store)
     }
 
     var body: some Scene {

@@ -17,8 +17,13 @@ final class Speaker {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
     }
 
-    /// `speed` scales the normal pace; dictation uses 0.75, 1 or 1.15 (0026).
-    func say(_ text: String, speed: Double = 1) {
+    /// The learner's voice speed from Settings, applied to everything but dictation (0032).
+    var baseSpeed: Double = 1
+
+    /// `speed` scales the normal pace. Dictation passes its ladder speed (0.75, 1 or 1.15, 0026)
+    /// with `ladder` true, so the setting does not stack on top of the ladder.
+    func say(_ text: String, speed: Double = 1, ladder: Bool = false) {
+        let speed = ladder ? speed : speed * baseSpeed
         synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice

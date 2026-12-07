@@ -95,8 +95,9 @@ final class StudyDay {
     }
 }
 
-/// One scored practice that is not a card review. Only dictation for now (0026); `kind` leaves
-/// room for minimal pairs and speaking later. CloudKit-ready.
+/// One scored practice that is not a card review: a dictation (0026), a minimal pair (score 1
+/// or 0, 0028), an output sentence (0029) or a fluency run (score = cards per minute, 0030).
+/// CloudKit-ready.
 @Model
 final class Attempt {
     var kind: String = "dictation"
@@ -104,6 +105,13 @@ final class Attempt {
     var at: Date = Date.distantPast
     var speed: Double = 1
     var score: Double = 0
+
+    enum Kind {
+        static let dictation = "dictation"
+        static let pair = "pair"
+        static let output = "output"
+        static let fluency = "fluency"
+    }
 
     init(kind: String, refID: String, at: Date, speed: Double, score: Double) {
         self.kind = kind
