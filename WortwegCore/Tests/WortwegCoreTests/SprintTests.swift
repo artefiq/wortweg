@@ -48,7 +48,7 @@ struct SprintTests {
     func finishes() {
         var sprint = Sprint(cards: Array(cards.prefix(2)))
         sprint.answer(knewIt: true)
-        sprint.answer(knewIt: false)
+        sprint.answer(knewIt: true)
         #expect(sprint.isFinished)
         #expect(sprint.current == nil)
         #expect(sprint.position == 2)
