@@ -1,0 +1,59 @@
+# Session flow
+
+## A run
+
+```mermaid
+flowchart LR
+    Home(["Home<br/>LOS!"]) --> Build["Sprint builder<br/>due reviews → new cards<br/>+ dictation + minimal pair"]
+    Build --> Items["~12 items<br/>or ~3 min"]
+    Items --> Beat["Reward beat (2 s)<br/>XP · combo · words · ring"]
+    Beat --> Gate{"3 s window"}
+    Gate -- "do nothing" --> Build
+    Gate -- "Stop" --> Summary["Run summary<br/>time per strand"]
+    Gate -- "Skip beat" --> Build
+    Summary --> Home
+```
+
+Why sprints and auto-continue: [0003](decisions/0003-session-shape-endless-run.md).
+
+## One card
+
+```mermaid
+stateDiagram-v2
+    [*] --> New: never seen
+    New --> Encoding: show + play audio
+    Encoding --> Learning: typed once from audio
+    Learning --> Review: FSRS graduates
+    Review --> Review: Good / Easy (interval grows)
+    Review --> Relearning: Again
+    Relearning --> Review: recalled
+```
+
+## How each item is answered
+
+| Item | Interaction | Grades it as |
+|---|---|---|
+| New card | Listen, then type it from audio | Encoding (not graded) |
+| DE→ID review | Audio → reveal → swipe | right Good · left Again · up Easy · down Hard |
+| ID→DE review | Type the German | Checker: correct / typo-accepted / wrong |
+| Dictation | Listen, type, see word diff | % words correct per speed |
+| Minimal pair | Hear one word, tap one of two | correct / wrong |
+
+Why: [0005](decisions/0005-answer-modes.md), [0006](decisions/0006-no-countdown-timers.md).
+
+## Input strand
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant App as Wortweg
+    participant Ext as YouTube / DW
+    App->>You: Today: Nicos Weg A1 ep. 4–6
+    You->>Ext: Watch (timer runs, Input ring fills)
+    Ext-->>You: back to app
+    App->>You: Paste 3–5 sentences
+    You->>App: Sentences
+    App->>App: New cards + tomorrow's dictation
+```
+
+Why: [0008](decisions/0008-input-strand-tracked-outside.md).

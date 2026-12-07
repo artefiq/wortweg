@@ -1,0 +1,31 @@
+# Wortweg docs
+
+| Doc | What's in it |
+|---|---|
+| [Learning plan](learning-plan.md) | The zero → C1 roadmap the app serves: research, phases, daily 90 minutes |
+| [Architecture](architecture.md) | Modules, data model, testing layers |
+| [Session flow](session-flow.md) | How a run, a sprint and a card work, with state diagrams |
+| [Design system](design-system.md) | Spacing scale, colours, type, haptics and sound catalogue |
+| [Decisions](decisions/) | One record per decision: context, decision, why, what was dropped |
+
+## Decision index
+| # | Decision |
+|---|---|
+| [0001](decisions/0001-record-every-decision.md) | Record every decision |
+| [0002](decisions/0002-native-swiftui-iphone-first.md) | Native SwiftUI, iPhone first, iOS 27 |
+| [0003](decisions/0003-session-shape-endless-run.md) | A session is one endless run of sprints |
+| [0004](decisions/0004-home-screen.md) | Home: one LOS! button and four rings |
+| [0005](decisions/0005-answer-modes.md) | Produce German; no tiles or multiple choice |
+| [0006](decisions/0006-no-countdown-timers.md) | No countdown on learning cards |
+| [0007](decisions/0007-adaptive-new-cards.md) | Adaptive new cards per day (5–25) |
+| [0008](decisions/0008-input-strand-tracked-outside.md) | Input strand outside the app, tracked inside |
+| [0009](decisions/0009-bundled-a1-starter-deck.md) | Bundled A1 starter deck |
+| [0010](decisions/0010-ui-language-indonesian-first.md) | UI in Indonesian first |
+| [0011](decisions/0011-git-workflow.md) | Git workflow and local quality gates |
+| [0012](decisions/0012-local-swiftdata-cloudkit-ready.md) | Local SwiftData, CloudKit in week 8 |
+| [0013](decisions/0013-core-logic-in-local-package.md) | Learning logic in a local Swift package |
+| [0014](decisions/0014-visual-style-and-spacing.md) | Visual style and spacing scale |
+| [0015](decisions/0015-native-feel-rules.md) | Native-feel rules |
+| [0016](decisions/0016-personal-use-scope.md) | Built for one learner first |
+| [0017](decisions/0017-swift-6-language-mode.md) | Swift 6 language mode |
+| [0018](decisions/0018-mascot-deferred.md) | Mascot later |
