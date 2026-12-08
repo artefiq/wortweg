@@ -91,7 +91,7 @@ struct HomeView: View {
                     HStack(spacing: Spacing.s) {
                         Image(systemName: "play.fill").font(.system(size: 17, weight: .black))
                         VStack(alignment: .leading, spacing: 0) {
-                            Text("Input").font(.label(13)).opacity(0.7)
+                            Text("Tonton").font(.label(13)).opacity(0.7)
                             Text(input).font(.displayBold(17)).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         Spacer()
@@ -111,7 +111,10 @@ struct HomeView: View {
             }
             Button(action: onStart) {
                 HStack {
-                    Text("LOS").font(.display(32))
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("LOS").font(.display(32))
+                        Text("Kartu hari ini").font(.label(13)).opacity(0.7)
+                    }
                     Spacer()
                     Image(systemName: "arrow.right")
                         .font(.system(size: 28, weight: .black))

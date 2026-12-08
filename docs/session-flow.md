@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    Home(["Home<br/>LOS!"]) --> Build["Sprint builder<br/>due reviews → new cards<br/>+ dictation + minimal pair"]
+    Home(["Home<br/>LOS · Kartu hari ini"]) --> Build["Sprint builder<br/>due reviews → new cards<br/>+ dictation + minimal pair"]
     Build --> Items["12 items: 11 cards + 1 pair<br/>or ~3 min"]
     Items --> Beat["Reward beat (2 s)<br/>XP · combo · words · ring"]
     Beat --> Gate{"3 s window"}
@@ -61,11 +61,11 @@ Why: [0008](decisions/0008-input-strand-tracked-outside.md), built as [0027](dec
 
 ## Output and fluency
 
-Two keys under LOS start their own runs. Neither moves a word forward in FSRS; a Kilat Lagi on a known word sends it back to relearning, and Tulis skips words being relearned ([0047](decisions/0047-fluency-lapses-and-output-words.md)).
+Two keys under LOS start their own runs (names: [0049](decisions/0049-home-key-names.md)). Neither moves a word forward in FSRS; a Kilat Lagi on a known word sends it back to relearning, and Kalimat skips words being relearned ([0047](decisions/0047-fluency-lapses-and-output-words.md)).
 
 | Key | Run | Item | Fills |
 |---|---|---|---|
-| Tulis | 8 sentences from words already met and not being relearned | Read Indonesian, type the German sentence; ≥ 90% passes, "Jawabanku juga benar" accepts a variant | Output bar ([0029](decisions/0029-output-sentences.md)) |
+| Kalimat | 8 sentences from words already met and not being relearned | Read Indonesian, type the German sentence; ≥ 90% passes, "Jawabanku juga benar" accepts a variant | Output bar ([0029](decisions/0029-output-sentences.md)) |
 | Kilat | Up to 20 known words, easiest first; needs 5 | Bisa / Lagi, Bisa moves on without reveal; Lagi = Again in FSRS; pace shown afterwards | Fluency bar ([0030](decisions/0030-fluency-flash.md)) |
 
 ## Units (from the map)

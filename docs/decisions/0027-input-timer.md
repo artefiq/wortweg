@@ -2,6 +2,7 @@
 
 - **Status:** Accepted · 2026-12-07
 - **Builds:** [0008](0008-input-strand-tracked-outside.md)
+- **Changed by:** [0049](0049-home-key-names.md) (the Home key is now "Tonton")
 
 ## Context
 25 of the 90 daily minutes are meaning-focused input: Nicos Weg first ([learning plan §4](../learning-plan.md)). 0008 decided the videos stay outside the app while the app keeps the time and the sentences. This record says how that is built.

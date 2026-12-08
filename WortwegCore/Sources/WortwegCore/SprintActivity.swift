@@ -19,7 +19,7 @@ import Foundation
             public var fraction: Double { total == 0 ? 0 : min(Double(done) / Double(total), 1) }
         }
 
-        /// "Kartu", "Tulis" or "Kilat".
+        /// "Kartu", "Kalimat" or "Kilat".
         public var title: String
         public var startedAt: Date
         public init(title: String, startedAt: Date) {

@@ -631,6 +631,16 @@
         }
       }
     },
+    "Kalimat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sentences"
+          }
+        }
+      }
+    },
     "Kamu dengar yang mana?": {
       "localizations": {
         "en": {
@@ -647,6 +657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cards"
+          }
+        }
+      }
+    },
+    "Kartu hari ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's cards"
           }
         }
       }
@@ -1231,6 +1251,16 @@
         }
       }
     },
+    "Tonton": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch"
+          }
+        }
+      }
+    },
     "Tonton di YouTube": {
       "localizations": {
         "en": {
@@ -1247,16 +1277,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Watch for the story, not the grammar. The timer runs while you're away."
-          }
-        }
-      }
-    },
-    "Tulis": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write"
           }
         }
       }

@@ -30,7 +30,7 @@ struct InputView: View {
                 )
                 .accessibilityLabel("Tutup")
                 Spacer()
-                Text("Input").font(.label(16))
+                Text("Tonton").font(.label(16))
             }
             if store.watchStartedAt == nil {
                 ready

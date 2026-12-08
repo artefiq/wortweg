@@ -14,7 +14,7 @@ enum RunKind: Equatable {
     var title: String {
         switch self {
         case .cards: String(localized: "Kartu")
-        case .output: String(localized: "Tulis")
+        case .output: String(localized: "Kalimat")
         case .fluency: String(localized: "Kilat")
         }
     }

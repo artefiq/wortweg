@@ -1,6 +1,7 @@
 # 0039 · App language: Indonesian by default, English as an option
 
 - **Status:** Accepted · 2026-12-08
+- **Changed by:** [0049](0049-home-key-names.md) (only LOS stays German)
 - **Builds:** [0010](0010-ui-language-indonesian-first.md)
 
 ## Context

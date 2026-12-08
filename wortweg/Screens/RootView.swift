@@ -183,7 +183,7 @@ struct RootView: View {
         let time = store.strandTime()
         return [
             HomeView.PracticeKey(
-                kind: .output, title: String(localized: "Tulis"), icon: "pencil",
+                kind: .output, title: String(localized: "Kalimat"), icon: "pencil",
                 detail: store.outputSprint().isEmpty
                     ? String(localized: "Belum ada kata")
                     : String(localized: "\(time.minutes(.output))/\(Strand.output.targetMinutes) mnt"),
