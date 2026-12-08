@@ -152,7 +152,8 @@ struct RunView: View {
             cardShownAt = .now
             guard let card, let cardMode else { return }
             fieldFocused = cardMode != .recognize
-            if cardMode != .produce && cardMode != .translate { speak(card, cardMode) }
+            // Produce, output and gaps would hear their own answer, so they stay quiet until checked.
+            if ![.produce, .translate, .cloze].contains(cardMode) { speak(card, cardMode) }
         }
     }
 
@@ -193,6 +194,7 @@ struct RunView: View {
     private func placeholder(_ card: StudyCard, _ mode: AnswerMode) -> String {
         switch mode {
         case .encode: String(localized: "Ketik di sini")
+        case .cloze: String(localized: "Kata yang hilang")
         case .dictate, .translate: String(localized: "Tulis kalimatnya")
         default: card.article == nil ? String(localized: "Kata Jerman") : String(localized: "Artikel + kata")
         }
@@ -232,12 +234,13 @@ struct RunView: View {
         guard pending == nil else { return advance() }
         guard let card = sprint.current, !typed.trimmingCharacters(in: .whitespaces).isEmpty else { return }
         if currentMode(card) == .dictate || currentMode(card) == .translate { return submitSentence(card) }
-        let result = AnswerChecker.check(typed, against: card)
+        let isGap = currentMode(card) == .cloze
+        let result = isGap ? AnswerChecker.checkWord(typed, against: card) : AnswerChecker.check(typed, against: card)
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
             check = result
             hidesWord = false
         }
-        Speaker.shared.say(card.spokenHeadword)
+        Speaker.shared.say(isGap ? card.sentenceDE : card.spokenHeadword)
         grade(card, rating: result.verdict.rating, from: CGPoint(x: fieldFrame.midX, y: fieldFrame.midY))
         // Clean answers move on by themselves; anything flagged waits for Return so it can be read.
         if result.verdict.rating == .good { scheduleAdvance(after: nil) }
@@ -283,7 +286,7 @@ struct RunView: View {
                 switch mode {
                 case .recognize: .flicked
                 case .discriminate: .picked
-                case .encode, .produce, .dictate, .translate: .typed
+                case .encode, .produce, .dictate, .translate, .cloze: .typed
                 }
             if floods {
                 Haptics.shared.combo(combo)

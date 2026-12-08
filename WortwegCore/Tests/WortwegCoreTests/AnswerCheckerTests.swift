@@ -124,3 +124,46 @@ struct AnswerModeTests {
         #expect(AnswerMode.for(state(.review, lapses: 6)) == .produce)
     }
 }
+
+@Suite("Review variants")
+struct ReviewVariantTests {
+    let zug = StudyCard(
+        id: "zug", article: .der, word: "Zug", gloss: "kereta", sentenceDE: "Der Zug kommt.",
+        sentenceID: "Keretanya datang.")
+    let gehen = StudyCard(
+        id: "gehen", article: nil, word: "gehen", gloss: "pergi", sentenceDE: "Ich gehe nach Hause.",
+        sentenceID: "Saya pulang.")
+
+    func review(reps: Int) -> ReviewState {
+        ReviewState(
+            cardID: "x", phase: .review, memory: nil, due: .distantPast, lastReview: nil, firstSeen: nil, reps: reps,
+            lapses: 0)
+    }
+
+    @Test("the gap hides the word itself, as a whole word, in any case")
+    func blank() {
+        #expect(Cloze.blank(zug) == "Der ____ kommt.")
+        #expect(Cloze.blank(gehen) == nil, "an inflected form cannot be blanked")
+        let tag = StudyCard(
+            id: "tag", article: .der, word: "Tag", gloss: "hari", sentenceDE: "Guten Tag, Tagesschau.", sentenceID: "")
+        #expect(Cloze.blank(tag) == "Guten ____, Tagesschau.")
+    }
+
+    @Test("one day review in four is a variant: a gap or the German shown")
+    func rotation() {
+        #expect(AnswerMode.for(review(reps: 2), card: zug) == .produce)
+        #expect(AnswerMode.for(review(reps: 3), card: zug) == .cloze)
+        #expect(AnswerMode.for(review(reps: 3), card: gehen) == .produce, "no gap without the word in the sentence")
+        #expect(AnswerMode.for(review(reps: 7), card: zug) == .recognize)
+        #expect(AnswerMode.for(review(reps: 11), card: zug) == .cloze)
+    }
+
+    @Test("a gap takes the word alone, an article is allowed, the noun still needs its capital")
+    func checkWord() {
+        #expect(AnswerChecker.checkWord("Zug", against: zug).verdict == .correct)
+        #expect(AnswerChecker.checkWord("der Zug", against: zug).verdict == .correct)
+        #expect(AnswerChecker.checkWord("zug", against: zug).verdict == .almost(.nounCase))
+        #expect(AnswerChecker.checkWord("Bus", against: zug).verdict.isRight == false)
+        #expect(AnswerChecker.checkWord("Zug", against: zug).expected == "Zug")
+    }
+}

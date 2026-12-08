@@ -63,3 +63,4 @@
 | [0049](decisions/0049-home-key-names.md) | Home keys say what they do |
 | [0050](decisions/0050-right-answer-feedback.md) | Right answers you can feel, see and hear |
 | [0051](decisions/0051-next-unit-on-home.md) | The next unit on Home (proposed) |
+| [0052](decisions/0052-review-variants.md) | Some day reviews are a gap or the German side |

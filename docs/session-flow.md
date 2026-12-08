@@ -37,6 +37,7 @@ stateDiagram-v2
 | New card (encode) | See + hear, type it; the word fades as you type | Checker: right → Good, wrong → Again |
 | 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi. A word forgotten 4+ times is encoded again instead ([0048](decisions/0048-hard-words-are-met-again.md)) | Bisa Good · Lagi Again |
 | Day review (produce) | Read the Indonesian, type the German with its article | Checker: correct Good · typo or lowercase noun Hard · wrong Again |
+| Day review, every 4th (gap or German side) | Gap: type the word missing from its German sentence. German side: see the word, Bisa / Lagi ([0052](decisions/0052-review-variants.md)) | Gap: same checker on the word alone · German side: Bisa Good · Lagi Again |
 | Dictation (last item of a sprint, once a card has graduated) | Listen at the ladder speed, type the sentence, see each word marked | % of words right; ≥ 90% counts as known, 100% locks in. Not an FSRS rating ([0026](decisions/0026-dictation.md)) |
 | Minimal pair (middle of every sprint) | Hear one word, tap one of two; see which was played | correct / wrong; never requeued; not FSRS ([0028](decisions/0028-minimal-pairs.md)) |
 
@@ -85,4 +86,4 @@ Drills fill form; shadowing and writing fill output. Why: [0033](decisions/0033-
 ## Outside the app
 Reminders at your usual hour and a Home/Lock Screen widget with the cards waiting ([0031](decisions/0031-reminders-and-widget.md)). Voice speed and app language in Pengaturan ([0032](decisions/0032-voice-speed-and-background-audio.md), [0039](decisions/0039-app-language.md)). A Live Activity follows a running sprint ([0038](decisions/0038-sprint-live-activity.md)); Siri can start one ([0037](decisions/0037-siri-shortcuts.md)).
 
-Debug launch flags: `-uiTesting`, `-forceMode produce|encode|recognize|dictate`, `-homeState`, `-pairFirst YES`, `-seedKnown N`.
+Debug launch flags: `-uiTesting`, `-forceMode produce|encode|recognize|dictate|cloze`, `-homeState`, `-pairFirst YES`, `-seedKnown N`.

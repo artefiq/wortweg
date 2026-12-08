@@ -69,6 +69,15 @@ public enum AnswerChecker {
         return AnswerCheck(verdict: noun, expected: expected)
     }
 
+    /// A gap in the card's sentence (0052): the word alone is the answer. A typed article is
+    /// allowed and ignored, because the sentence may use another one ("ein Zug").
+    public static func checkWord(_ input: String, against card: StudyCard) -> AnswerCheck {
+        var tokens = normalize(input).split(separator: " ").map(String.init)
+        if tokens.count > 1, let first = tokens.first, articles.contains(first.lowercased()) { tokens.removeFirst() }
+        let verdict = compare(tokens.joined(separator: " "), card.word, isNoun: card.article != nil)
+        return AnswerCheck(verdict: verdict, expected: card.word)
+    }
+
     /// Trims, collapses spaces, drops end punctuation and turns `a"` into `ä`.
     static func normalize(_ input: String) -> String {
         var text = input.precomposedStringWithCanonicalMapping
@@ -146,10 +155,25 @@ public enum AnswerMode: Sendable, Equatable {
     case discriminate
     /// Output: read the Indonesian sentence, write it in German (0029). Chosen by the output run.
     case translate
+    /// A day review as a gap: the card's German sentence with the word blanked out (0052).
+    case cloze
 
     /// Forgotten this many times, a word is a hard word: while it is relearned it is met again
     /// like a new one instead of only recognised (0048).
     public static let hardWordLapses = 4
+
+    /// Every fourth day review is a variant, so a word is not only ever recalled from its
+    /// Indonesian gloss (0052): reps 3, 11, 19… are a gap in the sentence (when the sentence
+    /// holds the word as written), reps 7, 15, 23… show the German to recall the meaning.
+    public static func `for`(_ state: ReviewState?, card: StudyCard) -> AnswerMode {
+        let base = self.for(state)
+        guard base == .produce, let reps = state?.reps else { return base }
+        switch reps % 8 {
+        case 3: return Cloze.blank(card) == nil ? .produce : .cloze
+        case 7: return .recognize
+        default: return .produce
+        }
+    }
 
     public static func `for`(_ state: ReviewState?) -> AnswerMode {
         switch state?.phase ?? .new {
@@ -158,5 +182,22 @@ public enum AnswerMode: Sendable, Equatable {
         case .learning, .relearning: .recognize
         case .review: .produce
         }
+    }
+}
+
+/// Gaps in example sentences (0052).
+public enum Cloze {
+    public static let gap = "____"
+
+    /// The card's German sentence with its word replaced by a gap, matched as a whole word in
+    /// any case. Nil when the sentence only has another form of the word.
+    public static func blank(_ card: StudyCard) -> String? {
+        let pattern = "(?<![\\p{L}])" + NSRegularExpression.escapedPattern(for: card.word) + "(?![\\p{L}])"
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return nil }
+        let sentence = card.sentenceDE
+        let range = NSRange(sentence.startIndex..., in: sentence)
+        guard let match = regex.firstMatch(in: sentence, range: range), let found = Range(match.range, in: sentence)
+        else { return nil }
+        return sentence.replacingCharacters(in: found, with: gap)
     }
 }

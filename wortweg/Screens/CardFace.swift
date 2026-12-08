@@ -49,6 +49,7 @@ struct CardFace: View {
                     case .dictate: dictate()
                     case .discriminate: discriminate()
                     case .translate: translate()
+                    case .cloze: cloze()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -100,6 +101,38 @@ struct CardFace: View {
                 .font(.display(44))
                 .lineLimit(3)
                 .minimumScaleFactor(0.5)
+            Text(card.sentenceID)
+                .font(.label(20))
+                .opacity(0.7)
+        }
+    }
+
+    /// A day review as a gap in the card's own sentence (0052). After checking, the whole
+    /// sentence shows with the word in its article colour, and the meaning below.
+    @ViewBuilder private func cloze() -> some View {
+        Text("Isi yang kosong")
+            .font(.label(15))
+            .opacity(0.7)
+        if check != nil {
+            Text(card.sentenceDE)
+                .font(.display(36))
+                .kerning(-1)
+                .lineLimit(4)
+                .minimumScaleFactor(0.5)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: Spacing.xs) {
+                articleLabel
+                Text(card.word).font(.displayBold(24)).foregroundStyle(wordColor)
+            }
+            Text(card.gloss).font(.label(22))
+            Text(card.sentenceID).font(.label(15)).opacity(0.7)
+        } else {
+            Text(Cloze.blank(card) ?? card.sentenceDE)
+                .font(.display(36))
+                .kerning(-1)
+                .lineLimit(4)
+                .minimumScaleFactor(0.5)
+                .fixedSize(horizontal: false, vertical: true)
             Text(card.sentenceID)
                 .font(.label(20))
                 .opacity(0.7)

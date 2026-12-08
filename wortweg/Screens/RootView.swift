@@ -170,6 +170,7 @@ struct RootView: View {
             case "encode": .encode
             case "recognize": .recognize
             case "dictate": .dictate
+            case "cloze": .cloze
             default: nil
             }
         #else
@@ -196,7 +197,7 @@ struct RootView: View {
         case .fluency: return .recognize
         case .cards:
             return Self.forcedMode
-                ?? (card.id == store.dictationCardID ? .dictate : AnswerMode.for(store.states[card.id]))
+                ?? (card.id == store.dictationCardID ? .dictate : AnswerMode.for(store.states[card.id], card: card))
         }
     }
 
