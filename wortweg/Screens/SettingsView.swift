@@ -10,6 +10,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @State private var denied = false
     @State private var language = AppLanguage.chosen
+    @AppStorage(Sounds.settingKey) private var soundEffects = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
@@ -43,6 +44,18 @@ struct SettingsView: View {
                     .opacity(0.7)
                     .fixedSize(horizontal: false, vertical: true)
                 voice
+            }
+
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Toggle(isOn: $soundEffects) {
+                    Text("Suara efek").font(.label(17))
+                }
+                .tint(Palette.ink)
+                .accessibilityIdentifier("settings.sounds")
+                Text("Ketukan kayu pendek saat jawaban benar. Tetap berbunyi walau iPhone senyap.")
+                    .font(.label(15))
+                    .opacity(0.7)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             VStack(alignment: .leading, spacing: Spacing.xs) {

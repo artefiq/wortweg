@@ -15,6 +15,9 @@ struct DrillView: View {
     @State private var shownAt = Date.now
     @State private var newlyMastered = false
     @State private var shake: CGFloat = 0
+    /// Right answers in a row, and a counter whose changes play the right-answer pop (0050).
+    @State private var combo = 0
+    @State private var rightPulse = 0
     @FocusState private var focused: Bool
     @Namespace private var tileSpace
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -30,6 +33,12 @@ struct DrillView: View {
                 Text(point.title).font(.label(15)).opacity(0.7)
                 Spacer()
                 if !run.isFinished {
+                    if combo >= 2 {
+                        Text("×\(combo)").font(.displayBold(17)).foregroundStyle(Cheer.glow)
+                            .contentTransition(.numericText())
+                            .rightPop(rightPulse)
+                            .accessibilityLabel("Kombo \(combo)")
+                    }
                     Text("\(run.progress.done + 1) / \(run.progress.total)").font(.label(15)).monospacedDigit()
                 }
                 Button("Tutup", systemImage: "xmark") { dismiss() }
@@ -46,6 +55,7 @@ struct DrillView: View {
         }
         .padding(.horizontal, Spacing.s)
         .padding(.top, Spacing.xs)
+        .rightGlow(rightPulse)
         .background(Palette.ground)
         .foregroundStyle(Palette.ink)
     }
@@ -91,6 +101,7 @@ struct DrillView: View {
                 .onChange(of: typed) { old, _ in if verdict != nil { typed = old } }
                 .padding(.vertical, Spacing.xs)
                 .overlay(alignment: .bottom) { Rectangle().frame(height: 2) }
+                .rightPop(rightPulse)
                 .accessibilityIdentifier("drill.field")
                 .onAppear { focused = true }
         }
@@ -105,6 +116,7 @@ struct DrillView: View {
                 ForEach(tiles.indices, id: \.self) { slot in
                     if slot < placed.count {
                         tile(tiles[placed[slot]], index: placed[slot])
+                            .rightPop(rightPulse, delay: Double(slot) * 0.06)
                     } else {
                         emptySlot
                     }
@@ -194,12 +206,15 @@ struct DrillView: View {
         store.addStudy(min(Date.now.timeIntervalSince(shownAt), StrandTime.cardCap), to: .form)
         Speaker.shared.say(drill.solution)
         if right {
-            Haptics.shared.correct()
+            combo += 1
+            rightPulse += 1
+            Cheer.right(.typed, combo: combo)
             Task {
                 try? await Task.sleep(for: .milliseconds(900))
                 if verdict == true, run.current?.id == drill.id { next() }
             }
         } else {
+            combo = 0
             Haptics.shared.wrong()
             withAnimation(.linear(duration: 0.4)) { shake += 1 }
         }
@@ -237,6 +252,7 @@ struct DrillView: View {
             Spacer()
             Button {
                 run = DrillRun(drills: point.drills)
+                combo = 0
                 newlyMastered = false
                 shownAt = .now
             } label: {

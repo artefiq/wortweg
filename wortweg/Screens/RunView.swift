@@ -60,6 +60,8 @@ struct RunView: View {
     @State private var shownCombo = 0
     @State private var ghostBump = false
     @State private var shake: CGFloat = 0
+    /// Counts right typed answers; each change glows the screen and pops the answer (0050).
+    @State private var rightPulse = 0
     @State private var bisaFrame: CGRect = .zero
     @State private var lagiFrame: CGRect = .zero
     @State private var fieldFrame: CGRect = .zero
@@ -125,6 +127,7 @@ struct RunView: View {
                     placeholder: placeholder(card, cardMode), onSubmit: submit
                 )
                 .modifier(Shake(travel: shake))
+                .rightPop(rightPulse)
                 .onGeometryChange(for: CGRect.self) {
                     $0.frame(in: .global)
                 } action: {
@@ -139,6 +142,7 @@ struct RunView: View {
         }
         .padding(.horizontal, Spacing.s)
         .padding(.vertical, Spacing.xs)
+        .rightGlow(rightPulse)
         .onChange(of: typed) { _, new in
             if !new.isEmpty, cardMode == .encode, !hidesWord, check == nil {
                 withAnimation(.easeOut(duration: 0.25)) { hidesWord = true }
@@ -275,11 +279,19 @@ struct RunView: View {
 
         switch outcome {
         case .correct(let combo, _, let floods):
+            let effort: Cheer.Effort =
+                switch mode {
+                case .recognize: .flicked
+                case .discriminate: .picked
+                case .encode, .produce, .dictate, .translate: .typed
+                }
             if floods {
                 Haptics.shared.combo(combo)
+                if effort != .flicked { Sounds.shared.play(.right(step: combo - 1)) }
                 onMilestone(origin)
             } else {
-                Haptics.shared.correct()
+                Cheer.right(effort, combo: combo)
+                if effort == .typed { rightPulse += 1 }
             }
         case .again:
             Haptics.shared.wrong()
@@ -375,7 +387,8 @@ struct RunView: View {
         shownCombo = next.combo
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { accepted = true }
         onAccepted(card)
-        Haptics.shared.correct()
+        Cheer.right(.typed, combo: next.combo)
+        rightPulse += 1
         scheduleAdvance(after: nil)
     }
 

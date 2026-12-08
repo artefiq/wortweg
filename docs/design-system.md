@@ -54,12 +54,13 @@ SF Pro, system font. Display text uses **Black weight, expanded width**; body an
 | Event | Pattern | Paired sound |
 |---|---|---|
 | Press any button | Rigid full-strength click on touch-down, soft 45% click on release ([0021](decisions/0021-tactile-key-buttons.md)) | none |
-| Correct answer | One crisp transient (high sharpness) | short rising tone |
-| Wrong answer | One soft, low-sharpness thud | low muted tone |
+| Correct answer, typed or built | Two rising transients, plus a green glow and a pop ([0050](decisions/0050-right-answer-feedback.md)) | two-note wooden knock, a semitone higher per combo step |
+| Correct answer, picked / flicked | One crisp transient (high sharpness) | picked: one short knock · flicked: none |
+| Wrong answer | One soft, low-sharpness thud | none |
 | Combo 3 / 5 / 10 | 2 / 3 / 4 transients, each stronger | combo chime, pitch rises |
 | Swipe crosses threshold | Rigid tick going past 96 pt, soft tick coming back ([0024](decisions/0024-swipe-to-answer.md)) | none |
 | Card graduates | Rising "click-click" | soft pop |
 | Sprint done | Short celebration burst | fanfare (short) |
 | 100% dictation | Words "lock in" one light tick each, 60 ms apart, up to 12 ([0026](decisions/0026-dictation.md)) | per-word click |
 
-Sounds respect the silent switch and can be turned off. German audio always plays on headphones. Why: [0015](decisions/0015-native-feel-rules.md).
+Sounds play in silent mode, like the German voice, and **Suara efek** in Settings turns them off ([0050](decisions/0050-right-answer-feedback.md)). Only the right-answer sounds exist so far; the others in this table are planned.

@@ -731,12 +731,32 @@
         }
       }
     },
+    "Ketukan kayu pendek saat jawaban benar. Tetap berbunyi walau iPhone senyap.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short wooden knock when you are right. Plays even when the iPhone is on silent."
+          }
+        }
+      }
+    },
     "Kilat": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Quick"
+          }
+        }
+      }
+    },
+    "Kombo %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combo %lld"
           }
         }
       }
@@ -1147,6 +1167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "Suara efek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound effects"
           }
         }
       }

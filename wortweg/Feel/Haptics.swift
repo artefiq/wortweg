@@ -23,6 +23,12 @@ final class Haptics {
         play([tick(at: 0, intensity: 0.8, sharpness: 0.9)])
     }
 
+    /// A typed or built answer was right: two taps, the second stronger, like the rising
+    /// two-note sound that goes with it (0050).
+    func right() {
+        play([tick(at: 0, intensity: 0.6, sharpness: 0.6), tick(at: 0.075, intensity: 1, sharpness: 0.9)])
+    }
+
     /// One soft, dull thud. Never a long buzz: mistakes are part of learning.
     func wrong() {
         play([tick(at: 0, intensity: 0.6, sharpness: 0.1)])

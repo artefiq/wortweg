@@ -61,3 +61,4 @@
 | [0047](decisions/0047-fluency-lapses-and-output-words.md) | A fluency Lagi counts as forgotten; output skips forgotten words |
 | [0048](decisions/0048-hard-words-are-met-again.md) | Hard words are met again like new words |
 | [0049](decisions/0049-home-key-names.md) | Home keys say what they do |
+| [0050](decisions/0050-right-answer-feedback.md) | Right answers you can feel, see and hear |

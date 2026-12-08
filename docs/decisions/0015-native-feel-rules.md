@@ -12,7 +12,7 @@ Every screen follows these rules; breaking one is a bug:
 3. **The keyboard stays up** between typing cards. Return submits; Return again advances. An **ä ö ü ß** row sits above the keyboard.
 4. **No spinners.** Audio for the next three cards is rendered ahead; all data is local.
 5. **Buttons are physical keys** that travel down on press, not on release, with a click on touch-down and a softer one on release. Details: [0021](0021-tactile-key-buttons.md). Spring animations at 120 Hz.
-6. **Portrait only.** Sounds respect the silent switch; German audio always plays on headphones.
+6. **Portrait only.** German audio always plays on headphones. Sound effects play in silent mode and can be turned off ([0050](0050-right-answer-feedback.md)).
 
 ## Why
 These details are what make an app feel alive and fast, and they reinforce the learning loop instead of decorating it.
