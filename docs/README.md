@@ -64,3 +64,4 @@
 | [0050](decisions/0050-right-answer-feedback.md) | Right answers you can feel, see and hear |
 | [0051](decisions/0051-next-unit-on-home.md) | The next unit on Home (proposed) |
 | [0052](decisions/0052-review-variants.md) | Some day reviews are a gap or the German side |
+| [0053](decisions/0053-more-example-sentences.md) | Two more example sentences per word |

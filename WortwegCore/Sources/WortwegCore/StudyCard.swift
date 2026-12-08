@@ -17,6 +17,19 @@ public struct StudyCard: Identifiable, Hashable, Codable, Sendable {
     public let tags: [String]
     /// False until a tutor has checked it (docs/decisions/0009-bundled-a1-starter-deck.md).
     public let verified: Bool
+    /// More sentences using the word, so practice does not repeat one sentence (0053).
+    public let examples: [Example]
+
+    /// One more German sentence with its Indonesian meaning.
+    public struct Example: Hashable, Codable, Sendable {
+        public let de: String
+        public let id: String
+
+        public init(de: String, id: String) {
+            self.de = de
+            self.id = id
+        }
+    }
 
     public init(
         id: String,
@@ -27,7 +40,8 @@ public struct StudyCard: Identifiable, Hashable, Codable, Sendable {
         sentenceID: String,
         plural: String? = nil,
         tags: [String] = [],
-        verified: Bool = false
+        verified: Bool = false,
+        examples: [Example] = []
     ) {
         self.id = id
         self.article = article
@@ -38,6 +52,7 @@ public struct StudyCard: Identifiable, Hashable, Codable, Sendable {
         self.plural = plural
         self.tags = tags
         self.verified = verified
+        self.examples = examples
     }
 
     public init(from decoder: any Decoder) throws {
@@ -51,7 +66,8 @@ public struct StudyCard: Identifiable, Hashable, Codable, Sendable {
             sentenceID: try c.decode(String.self, forKey: .sentenceID),
             plural: try c.decodeIfPresent(String.self, forKey: .plural),
             tags: try c.decodeIfPresent([String].self, forKey: .tags) ?? [],
-            verified: try c.decodeIfPresent(Bool.self, forKey: .verified) ?? false)
+            verified: try c.decodeIfPresent(Bool.self, forKey: .verified) ?? false,
+            examples: try c.decodeIfPresent([Example].self, forKey: .examples) ?? [])
     }
 
     /// What is spoken aloud for the card's headword, e.g. "der Zug".
@@ -86,4 +102,19 @@ extension StudyCard {
     }
 
     public var isPairSlot: Bool { tags.contains("pair") }
+}
+
+extension StudyCard {
+    /// The same card with its sentence swapped for one of its examples (0053): turn 0 is the
+    /// main sentence, then each extra in order, round and round. Pass something that grows with
+    /// practice, like the review count, so each pass meets another sentence.
+    public func usingSentence(_ turn: Int) -> StudyCard {
+        guard !examples.isEmpty else { return self }
+        let index = ((turn % (examples.count + 1)) + examples.count + 1) % (examples.count + 1)
+        guard index > 0 else { return self }
+        let example = examples[index - 1]
+        return StudyCard(
+            id: id, article: article, word: word, gloss: gloss, sentenceDE: example.de, sentenceID: example.id,
+            plural: plural, tags: tags, verified: verified, examples: examples)
+    }
 }

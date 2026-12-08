@@ -268,7 +268,9 @@ struct RootView: View {
             case .fluency: store.fluencySprint()
             }
         guard !cards.isEmpty else { return go(.home) }
-        sprint = Sprint(cards: cards)
+        // Each review moves a word on to its next example sentence, so dictation, gaps and
+        // Kalimat do not repeat one sentence (0053). New words start on the main sentence.
+        sprint = Sprint(cards: cards.map { $0.usingSentence(store.states[$0.id]?.reps ?? 0) })
         sprintStartedAt = .now
         go(.run)
         SprintLiveActivity.shared.start(title: next.title, total: cards.count)
