@@ -238,3 +238,43 @@ extension LaunchUITests {
         XCTAssertTrue(voice.label.hasPrefix("Suara: "), voice.label)
     }
 }
+
+extension LaunchUITests {
+    /// Answers a whole recognition sprint and waits for the beat (0054).
+    fileprivate func reachCardBeat() -> XCUIApplication {
+        let app = launch(["-forceMode", "recognize"])
+        let bisa = app.buttons["answer.bisa"]
+        let stop = app.buttons["beat.stop"]
+        let pair = app.buttons["pair.0"]
+        // Sound-pair cards come up in the queue too; either answer moves on.
+        for _ in 0..<40 where !stop.exists {
+            if bisa.exists {
+                bisa.tap()
+            } else if pair.exists {
+                pair.tap()
+            }
+            _ = stop.waitForExistence(timeout: 1.5)
+        }
+        XCTAssertTrue(stop.waitForExistence(timeout: 5), app.debugDescription)
+        return app
+    }
+
+    /// Untouched, the card-queue beat starts the next sprint by itself (0003).
+    @MainActor
+    func testCardBeatMovesOnByItself() {
+        let app = reachCardBeat()
+        XCTAssertTrue(app.buttons["answer.bisa"].waitForExistence(timeout: 6), "the next sprint starts")
+    }
+
+    /// One touch anywhere on the beat stops the countdown; Berhenti then goes Home (0054).
+    @MainActor
+    func testTouchStopsCardBeatCountdown() {
+        let app = reachCardBeat()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+        Thread.sleep(forTimeInterval: 6)
+        XCTAssertTrue(app.buttons["beat.stop"].exists, "the beat is still showing")
+        XCTAssertFalse(app.buttons["answer.bisa"].exists, "no new sprint started")
+        app.buttons["beat.stop"].tap()
+        XCTAssertTrue(app.buttons["home.los"].waitForExistence(timeout: 3))
+    }
+}

@@ -22,4 +22,4 @@ After every sprint, the reward beat started the next sprint by itself after 3.6 
 | No countdown anywhere | Loses the endless-run flow of the card queue |
 
 ## Lessons
-A first fix that only stopped the countdown on touch still lost the race in the simulator; see [lessons](../lessons.md). Touch-to-stop on the card-queue beat is not yet verified on a device.
+A first fix that only stopped the countdown on touch still lost the race in the simulator; see [lessons](../lessons.md). Touch-to-stop on the card-queue beat is covered by UI tests since 2026-12-09: `testCardBeatMovesOnByItself` (untouched, the next sprint starts) and `testTouchStopsCardBeatCountdown` (one touch, the beat stays past 6 s and Berhenti goes Home).

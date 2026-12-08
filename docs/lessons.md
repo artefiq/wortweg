@@ -18,7 +18,7 @@ Every bug, wrong first fix and tooling trap goes here, with the fix in the same 
 ### Berhenti after Kilat or Kalimat started another round (2026-12-09)
 - **What:** the beat moved on by itself after 3.6 s, so a late tap on Berhenti landed on a fresh practice run.
 - **Wrong first fix:** stopping the countdown on the first touch. In the simulator test the run still restarted.
-- **Fix:** 8a6be17, practice runs have no countdown and wait for Lanjut or Berhenti; only the card queue keeps it ([0054](decisions/0054-beat-waits-after-practice.md)). Touch-to-stop on the card-queue beat is still not verified.
+- **Fix:** 8a6be17, practice runs have no countdown and wait for Lanjut or Berhenti; only the card queue keeps it ([0054](decisions/0054-beat-waits-after-practice.md)). Touch-to-stop on the card-queue beat is now covered by two UI tests (`testCardBeatMovesOnByItself`, `testTouchStopsCardBeatCountdown`), both passing in the simulator.
 - **Rule:** a timer that acts for the user must lose every race with a tap; prefer no timer where the step is a choice.
 
 ### The old answer stayed in the field on the next card (2026-12-08)
@@ -49,4 +49,5 @@ Every bug, wrong first fix and tooling trap goes here, with the fix in the same 
 | `simctl launch` right after `install` can leave the app in the background | Launch again |
 | The pre-push `full` test run shuts the simulator down | Boot it again (`attach`) before driving it |
 | A swipe right after a sheet opens may not scroll, so a tap by coordinate lands on the wrong control | Screenshot after each scroll before tapping |
+| A UI test that taps `answer.bisa` 12 times fails mid-sprint: `-forceMode recognize` does not cover sound-pair cards, which show `pair.0` / `pair.1` | Answer whatever card is up until `beat.stop` appears |
 | `swift-format` is not on PATH | Use `xcrun swift-format`; the hooks already do |
