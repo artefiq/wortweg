@@ -65,16 +65,22 @@ private struct RightGlow: ViewModifier {
 private struct RightPop: ViewModifier {
     let trigger: Int
     let delay: Double
+    @State private var scale = 1.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// Plain state animation, not keyframeAnimator: a keyframeAnimator around a focused
+    /// TextField rebuilt the field on each pulse and left it invisible for the next question.
     func body(content: Content) -> some View {
-        let still = reduceMotion
-        return content.keyframeAnimator(initialValue: 1.0, trigger: trigger) { view, scale in
-            view.scaleEffect(still ? 1 : scale)
-        } keyframes: { _ in
-            LinearKeyframe(1.0, duration: delay)
-            SpringKeyframe(1.12, duration: 0.12, spring: .snappy)
-            SpringKeyframe(1.0, duration: 0.35, spring: .bouncy)
-        }
+        content
+            .scaleEffect(scale)
+            .onChange(of: trigger) {
+                guard !reduceMotion else { return }
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(delay))
+                    withAnimation(.snappy(duration: 0.12)) { scale = 1.12 }
+                    try? await Task.sleep(for: .seconds(0.12))
+                    withAnimation(.bouncy(duration: 0.35)) { scale = 1 }
+                }
+            }
     }
 }
