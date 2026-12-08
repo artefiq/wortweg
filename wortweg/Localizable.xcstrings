@@ -741,6 +741,16 @@
         }
       }
     },
+    "Ketik jawaban": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type your answer"
+          }
+        }
+      }
+    },
     "Ketuk untuk arti · geser untuk jawab": {
       "localizations": {
         "en": {
@@ -1447,16 +1457,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "plural: %@"
-          }
-        }
-      }
-    },
-    "jawaban": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "answer"
           }
         }
       }

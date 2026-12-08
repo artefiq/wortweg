@@ -90,20 +90,44 @@ struct DrillView: View {
         return VStack(alignment: .leading, spacing: Spacing.s) {
             Text("\(parts.first ?? "")____\(parts.last ?? "")").font(.display(28)).kerning(-1)
                 .modifier(Shake(travel: shake))
-            TextField("jawaban", text: $typed)
-                .font(.display(28))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .focused($focused)
-                .submitLabel(.done)
-                .onSubmit { verdict == nil ? submit(drill) : next() }
-                // Stays enabled while the answer shows, so the keyboard never drops between drills.
-                .onChange(of: typed) { old, _ in if verdict != nil { typed = old } }
-                .padding(.vertical, Spacing.xs)
-                .overlay(alignment: .bottom) { Rectangle().frame(height: 2) }
-                .rightPop(rightPulse)
-                .accessibilityIdentifier("drill.field")
-                .onAppear { focused = true }
+            // The same filled field and ä ö ü ß keys as the card answers (AnswerBar), so the
+            // field reads as a field in both themes; a bare underline looked like nothing.
+            TextField(
+                "", text: $typed,
+                prompt: Text("Ketik jawaban").foregroundStyle(Palette.ink.opacity(0.4))
+            )
+            .font(.displayBold(22))
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .focused($focused)
+            .submitLabel(.done)
+            .onSubmit { verdict == nil ? submit(drill) : next() }
+            // Stays enabled while the answer shows, so the keyboard never drops between drills.
+            .onChange(of: typed) { old, _ in if verdict != nil { typed = old } }
+            .padding(.horizontal, Spacing.s)
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .background(
+                Palette.ground.mix(with: Palette.ink, by: 0.08),
+                in: RoundedRectangle(cornerRadius: 24, style: .continuous)
+            )
+            .rightPop(rightPulse)
+            .accessibilityIdentifier("drill.field")
+            .onAppear { focused = true }
+            if verdict == nil { extraKeys }
+        }
+    }
+
+    private var extraKeys: some View {
+        HStack(spacing: Spacing.xs) {
+            ForEach(["ä", "ö", "ü", "ß"], id: \.self) { key in
+                Button {
+                    typed += key
+                } label: {
+                    Text(key).font(.displayBold(20)).frame(maxWidth: .infinity, minHeight: 40)
+                }
+                .buttonStyle(
+                    KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink, radius: 12, depth: Spacing.xxs))
+            }
         }
     }
 
