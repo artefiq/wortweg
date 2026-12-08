@@ -27,6 +27,7 @@ stateDiagram-v2
     Review --> Review: Good / Easy (interval grows)
     Review --> Relearning: Again
     Relearning --> Review: recalled
+    note right of Relearning: 4+ lapses: met again like a new word (0048)
 ```
 
 ## How each item is answered
@@ -34,7 +35,7 @@ stateDiagram-v2
 | Item | Interaction | Grades it as |
 |---|---|---|
 | New card (encode) | See + hear, type it; the word fades as you type | Checker: right → Good, wrong → Again |
-| 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi. | Bisa Good · Lagi Again |
+| 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi. A word forgotten 4+ times is encoded again instead ([0048](decisions/0048-hard-words-are-met-again.md)) | Bisa Good · Lagi Again |
 | Day review (produce) | Read the Indonesian, type the German with its article | Checker: correct Good · typo or lowercase noun Hard · wrong Again |
 | Dictation (last item of a sprint, once a card has graduated) | Listen at the ladder speed, type the sentence, see each word marked | % of words right; ≥ 90% counts as known, 100% locks in. Not an FSRS rating ([0026](decisions/0026-dictation.md)) |
 | Minimal pair (middle of every sprint) | Hear one word, tap one of two; see which was played | correct / wrong; never requeued; not FSRS ([0028](decisions/0028-minimal-pairs.md)) |

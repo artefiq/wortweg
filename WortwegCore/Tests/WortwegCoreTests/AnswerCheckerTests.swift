@@ -110,4 +110,17 @@ struct AnswerModeTests {
         #expect(AnswerMode.for(state(.relearning)) == .recognize)
         #expect(AnswerMode.for(state(.review)) == .produce)
     }
+
+    @Test("a word forgotten four times is met again like a new word while it is relearned")
+    func hardWord() {
+        func state(_ phase: ReviewPhase, lapses: Int) -> ReviewState {
+            ReviewState(
+                cardID: "x", phase: phase, memory: nil, due: .distantPast, lastReview: nil, firstSeen: nil, reps: 9,
+                lapses: lapses)
+        }
+        #expect(AnswerMode.hardWordLapses == 4)
+        #expect(AnswerMode.for(state(.relearning, lapses: 3)) == .recognize)
+        #expect(AnswerMode.for(state(.relearning, lapses: 4)) == .encode)
+        #expect(AnswerMode.for(state(.review, lapses: 6)) == .produce)
+    }
 }

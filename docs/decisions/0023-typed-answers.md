@@ -2,6 +2,7 @@
 
 - **Status:** Accepted · 2026-12-07
 - **Builds on:** [0005](0005-answer-modes.md) (produce German), [0015](0015-native-feel-rules.md) rule 3 (keyboard stays up), [0022](0022-fsrs-5-scheduler.md) (FSRS)
+- **Changed by:** [0048](0048-hard-words-are-met-again.md) (hard words in relearning are encoded again)
 
 ## Decision
 

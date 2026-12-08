@@ -147,9 +147,14 @@ public enum AnswerMode: Sendable, Equatable {
     /// Output: read the Indonesian sentence, write it in German (0029). Chosen by the output run.
     case translate
 
+    /// Forgotten this many times, a word is a hard word: while it is relearned it is met again
+    /// like a new one instead of only recognised (0048).
+    public static let hardWordLapses = 4
+
     public static func `for`(_ state: ReviewState?) -> AnswerMode {
         switch state?.phase ?? .new {
         case .new: .encode
+        case .relearning where (state?.lapses ?? 0) >= hardWordLapses: .encode
         case .learning, .relearning: .recognize
         case .review: .produce
         }
