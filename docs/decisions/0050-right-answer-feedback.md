@@ -20,6 +20,8 @@ The reward grows with the effort the answer took (`Cheer.right`):
 - **Latihan shows the combo** (×2 and up, in green) next to the progress count. Card runs and Kalimat already show it behind the card.
 - Combo milestones keep their flood and burst; the knock plays with them for typed and picked answers.
 - With Reduce Motion the pop is off; the glow stays.
+- **The pop is a plain state animation** (`scaleEffect` plus `withAnimation`), never a `keyframeAnimator`. A keyframeAnimator around a focused TextField made the field invisible from the next question on: the gap drill lost its answer box after the first right answer, and the card answer bar was at risk too. Found on the iPhone 2026-12-09; the field stays now.
+- **The gap drill uses the card answer field:** the same filled box and ä ö ü ß keys as `AnswerBar`. A bare underline with a faint placeholder read as no field at all.
 
 ## Why
 - Effort earns reward: a typed sentence deserves more than a flick, and a big effect on every Kilat card would slow it down.
