@@ -16,6 +16,8 @@ struct DrillView: View {
     @State private var newlyMastered = false
     @State private var shake: CGFloat = 0
     @FocusState private var focused: Bool
+    @Namespace private var tileSpace
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(point: GrammarPoint) {
         self.point = point
@@ -94,35 +96,78 @@ struct DrillView: View {
         }
     }
 
+    /// Tapped tiles fly up onto one underline per word; tapping a placed tile sends it back.
+    /// Each tile leaves a dashed outline behind so the bank never reflows.
     private func order(_ drill: Drill) -> some View {
         let tiles = drill.tiles
-        return VStack(alignment: .leading, spacing: Spacing.m) {
-            Text(placed.isEmpty ? " " : placed.map { tiles[$0] }.joined(separator: " ") + drill.closing)
-                .font(.display(28)).kerning(-1)
-                .frame(maxWidth: .infinity, minHeight: 80, alignment: .topLeading)
-                .modifier(Shake(travel: shake))
-                .accessibilityIdentifier("drill.built")
+        return VStack(alignment: .leading, spacing: Spacing.l) {
             FlowLayout(spacing: Spacing.xs) {
-                ForEach(Array(tiles.enumerated()), id: \.offset) { index, tile in
-                    Button(tile) {
-                        if let at = placed.firstIndex(of: index) { placed.remove(at: at) } else { placed.append(index) }
+                ForEach(tiles.indices, id: \.self) { slot in
+                    if slot < placed.count {
+                        tile(tiles[placed[slot]], index: placed[slot])
+                    } else {
+                        emptySlot
                     }
-                    .font(.displayBold(17))
-                    .padding(.horizontal, Spacing.s)
-                    .frame(minHeight: 48)
-                    .buttonStyle(
-                        KeyButtonStyle.secondary(
-                            ground: Palette.ground, ink: Palette.ink, radius: 16, depth: Spacing.xxs)
-                    )
-                    .opacity(placed.contains(index) ? 0.3 : 1)
-                    .disabled(verdict != nil)
-                    .accessibilityIdentifier("drill.tile.\(index)")
+                }
+                if !drill.closing.isEmpty && placed.count == tiles.count {
+                    Text(drill.closing).font(.display(28)).frame(minHeight: 56).padding(.bottom, Spacing.xs)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .modifier(Shake(travel: shake))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("drill.built")
+            FlowLayout(spacing: Spacing.xs) {
+                ForEach(tiles.indices, id: \.self) { index in
+                    if placed.contains(index) {
+                        ghost(tiles[index])
+                    } else {
+                        tile(tiles[index], index: index)
+                    }
                 }
             }
             if !placed.isEmpty && verdict == nil {
-                Button("Hapus", systemImage: "delete.left") { placed.removeAll() }.font(.label(15))
+                Button("Hapus", systemImage: "delete.left") { move { placed.removeAll() } }.font(.label(15))
             }
         }
+    }
+
+    private func tile(_ word: String, index: Int) -> some View {
+        Button {
+            move {
+                if let at = placed.firstIndex(of: index) { placed.remove(at: at) } else { placed.append(index) }
+            }
+        } label: {
+            Text(word).font(.displayBold(20)).padding(.horizontal, Spacing.s).frame(minHeight: 56)
+        }
+        .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink, radius: 16))
+        .disabled(verdict != nil)
+        .matchedGeometryEffect(id: index, in: tileSpace)
+        .accessibilityIdentifier("drill.tile.\(index)")
+    }
+
+    /// Where a placed tile was: same size, so the rest of the bank stays put.
+    private func ghost(_ word: String) -> some View {
+        Text(word).font(.displayBold(20)).padding(.horizontal, Spacing.s).frame(minHeight: 56)
+            .hidden()
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Palette.ink.opacity(0.2), style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+            }
+            .padding(.bottom, Spacing.xs)
+            .accessibilityHidden(true)
+    }
+
+    /// One underline per word still to place, at a tile's height so the row does not jump.
+    private var emptySlot: some View {
+        Rectangle().fill(Palette.ink.opacity(0.35)).frame(width: 56, height: 3)
+            .frame(height: 56, alignment: .bottom)
+            .padding(.bottom, Spacing.xs)
+            .accessibilityHidden(true)
+    }
+
+    private func move(_ change: () -> Void) {
+        withAnimation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.3), change)
     }
 
     private func feedback(_ drill: Drill, right: Bool) -> some View {
