@@ -155,7 +155,12 @@ struct RootView: View {
         case .beat:
             BeatView(
                 xp: sprint.xp, bestCombo: sprint.bestCombo, correct: sprint.correctCount,
-                total: sprint.cards.count, note: beatNote, isRecord: beatRecord, onContinue: { start(kind) },
+                total: sprint.cards.count, note: beatNote, isRecord: beatRecord, autoContinues: kind == .cards,
+                onContinue: {
+                    // A late auto-continue must not pull the learner back in after Berhenti.
+                    guard screen == .beat else { return }
+                    start(kind)
+                },
                 onStop: goHome)
         }
     }

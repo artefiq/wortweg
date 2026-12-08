@@ -11,7 +11,7 @@ Pressing **LOS!** starts one continuous run made of **sprints** (~12 items or ~3
 2. then new cards (rate from [0007](0007-adaptive-new-cards.md)),
 3. plus 1–2 dictation sentences and a minimal pair (heavier in weeks 1–2).
 
-Each sprint ends with a **2-second reward beat** (XP counting up, best combo, "+N words known", ring filling). The next sprint then starts by itself after a 3-second skip/stop window. You can stop after any sprint.
+Each sprint ends with a **2-second reward beat** (XP counting up, best combo, "+N words known", ring filling). The next sprint then starts by itself after a 3-second skip/stop window. You can stop after any sprint. *Changed by [0054](0054-beat-waits-after-practice.md): a touch stops the countdown, and Kilat and Kalimat do not continue by themselves.*
 
 See the flow diagram in [session-flow.md](../session-flow.md).
 

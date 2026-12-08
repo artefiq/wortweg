@@ -12,11 +12,16 @@ struct BeatView: View {
     var note: String? = nil
     /// A new fluency record: Üli is proud.
     var isRecord = false
+    /// Moves on to the next sprint by itself. Only the card queue does: a practice the learner
+    /// chose (Kilat, Kalimat) ends here until they pick Lanjut or Berhenti.
+    var autoContinues = true
     let onContinue: () -> Void
     let onStop: () -> Void
 
     @State private var shownXP = 0
     @State private var autoProgress: CGFloat = 0
+    /// Cleared by the first touch: whoever is reading or reaching for Berhenti is never moved on.
+    @State private var autoArmed = false
     @Environment(\.flood) private var flood
 
     private var ink: Color { flood?.ink ?? Palette.ink }
@@ -56,6 +61,7 @@ struct BeatView: View {
                     }
             }
             .frame(height: 8)
+            .opacity(autoArmed ? 1 : 0)
             .padding(.bottom, Spacing.xs)
             HStack(spacing: Spacing.s) {
                 Button(action: onStop) {
@@ -76,6 +82,9 @@ struct BeatView: View {
         }
         .padding(.horizontal, Spacing.s)
         .padding(.vertical, Spacing.xs)
+        .contentShape(.rect)
+        // Touch-down stops the countdown before any button's tap-up fires.
+        .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { _ in holdAuto() })
         .task {
             let steps = 20
             for step in 1...steps {
@@ -85,11 +94,18 @@ struct BeatView: View {
             }
         }
         .task {
+            guard autoContinues else { return }
+            autoArmed = true
             withAnimation(.linear(duration: 3.6)) { autoProgress = 1 }
             try? await Task.sleep(for: Self.autoContinue)
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, autoArmed else { return }
             onContinue()
         }
+    }
+
+    private func holdAuto() {
+        guard autoArmed else { return }
+        withAnimation(.easeOut(duration: 0.2)) { autoArmed = false }
     }
 }
 
