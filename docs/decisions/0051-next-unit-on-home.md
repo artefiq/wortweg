@@ -1,18 +1,19 @@
 # 0051 · The next unit on Home
 
-- **Status:** Proposed · 2026-12-09 (layout to be chosen from screenshots)
+- **Status:** Accepted · 2026-12-09
 - **Changes:** [0004](0004-home-screen.md), [0035](0035-weekly-recap-and-map.md)
 
 ## Context
 Grammar drills, shadowing and free writing live inside the theme units, and units were reachable only through the small map icon. The learner did not find them and read them as hidden.
 
 ## Decision
-Home shows the **next unit**: the first A1 unit whose grammar is not mastered (the last one once all are). Two layouts are built to compare:
+Home shows the **next unit** as one key: "Unit 1 · Grundlagen / sein & haben →". The next unit is the first A1 unit whose grammar is not mastered (the last one once all are). The key opens the unit, which holds Latihan, Shadowing and Tulis bebas.
 
-- **b · one key** (default): "Unit 1 · Grundlagen / sein & haben →" opens the unit.
-- **c · three keys** (`-homeVariant keys`, debug only): Latihan, Shadowing and Tulis bebas for that unit, side by side.
+The key sits **at the top, under the strand bars and above the card count**. The bottom of the screen stays for today's practice: Tonton, Kalimat, Kilat and LOS.
 
-The losing layout and the debug flag are removed once the learner picks.
-
-## Trade-off seen in the screenshots
-Three keys take a taller row, so the headline "Karten warten." no longer fits and shrinks to "Karten…". One key keeps the headline whole.
+## Alternatives dropped
+| Option | Why dropped |
+|---|---|
+| Three keys (Latihan, Shadowing, Tulis bebas) | The taller row squeezed the headline to "Karten…"; the learner picked one key |
+| The unit key among the practice keys at the bottom | The learner wanted it on top, apart from the daily keys |
+| Units only on the map | The learner did not find them |

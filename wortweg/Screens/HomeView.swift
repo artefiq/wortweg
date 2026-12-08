@@ -59,6 +59,10 @@ struct HomeView: View {
                 .accessibilityLabel("Pengaturan")
                 .accessibilityIdentifier("home.settings")
             }
+            if let nextUnit {
+                unitKey(nextUnit)
+                    .padding(.top, Spacing.xs)
+            }
             Spacer(minLength: Spacing.m)
             Text("\(queue.waitingCount)")
                 .font(.display(200))
@@ -105,10 +109,6 @@ struct HomeView: View {
                 .accessibilityIdentifier("home.input")
                 .padding(.bottom, Spacing.s)
             }
-            if let nextUnit {
-                unitSection(nextUnit)
-                    .padding(.bottom, Spacing.s)
-            }
             if !practice.isEmpty {
                 HStack(spacing: Spacing.s) {
                     ForEach(practice) { key in practiceKey(key) }
@@ -139,59 +139,30 @@ struct HomeView: View {
         .padding(.bottom, Spacing.xs)
     }
 
-    /// The next theme unit on Home, in one of two layouts being compared (0051).
+    /// The next theme unit, as one key under the strand bars (0051).
     struct NextUnit {
-        enum Layout { case key, keys }
         let number: Int
         let theme: String
         let grammar: String
-        var layout: Layout = .key
         let onOpen: () -> Void
-        let onDrill: () -> Void
-        let onShadow: () -> Void
-        let onWrite: () -> Void
     }
 
-    @ViewBuilder private func unitSection(_ unit: NextUnit) -> some View {
-        switch unit.layout {
-        case .key:
-            Button(action: unit.onOpen) {
-                HStack(spacing: Spacing.s) {
-                    Image(systemName: "book.closed.fill").font(.system(size: 17, weight: .black))
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("Unit \(unit.number) · \(unit.theme)").font(.label(13)).opacity(0.7)
-                        Text(unit.grammar).font(.displayBold(17)).lineLimit(1).minimumScaleFactor(0.7)
-                    }
-                    Spacer()
-                    Image(systemName: "arrow.right").font(.system(size: 17, weight: .black))
+    private func unitKey(_ unit: NextUnit) -> some View {
+        Button(action: unit.onOpen) {
+            HStack(spacing: Spacing.s) {
+                Image(systemName: "book.closed.fill").font(.system(size: 17, weight: .black))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Unit \(unit.number) · \(unit.theme)").font(.label(13)).opacity(0.7)
+                    Text(unit.grammar).font(.displayBold(17)).lineLimit(1).minimumScaleFactor(0.7)
                 }
-                .padding(.horizontal, Spacing.m)
-                .frame(minHeight: 64)
+                Spacer()
+                Image(systemName: "arrow.right").font(.system(size: 17, weight: .black))
             }
-            .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
-            .accessibilityIdentifier("home.unit")
-        case .keys:
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("Unit \(unit.number) · \(unit.theme) · \(unit.grammar)").font(.label(13)).opacity(0.7)
-                    .lineLimit(1).minimumScaleFactor(0.7)
-                HStack(spacing: Spacing.xs) {
-                    unitKey(String(localized: "Latihan"), icon: "checklist", action: unit.onDrill)
-                    unitKey(String(localized: "Shadowing"), icon: "waveform", action: unit.onShadow)
-                    unitKey(String(localized: "Tulis bebas"), icon: "pencil.line", action: unit.onWrite)
-                }
-            }
-        }
-    }
-
-    private func unitKey(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(spacing: Spacing.xxs) {
-                Image(systemName: icon).font(.system(size: 17, weight: .black))
-                Text(title).font(.displayBold(13)).lineLimit(1).minimumScaleFactor(0.7)
-            }
-            .frame(maxWidth: .infinity, minHeight: 64)
+            .padding(.horizontal, Spacing.m)
+            .frame(minHeight: 64)
         }
         .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
+        .accessibilityIdentifier("home.unit")
     }
 
     private func practiceKey(_ key: PracticeKey) -> some View {
@@ -199,7 +170,7 @@ struct HomeView: View {
             HStack(spacing: Spacing.xs) {
                 Image(systemName: key.icon).font(.system(size: 17, weight: .black))
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(key.title).font(.displayBold(17))
+                    Text(key.title).font(.displayBold(17)).lineLimit(1).minimumScaleFactor(0.7)
                     Text(key.detail).font(.label(13)).opacity(0.7).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)

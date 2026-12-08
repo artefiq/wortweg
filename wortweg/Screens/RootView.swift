@@ -79,9 +79,6 @@ struct RootView: View {
                             }
                         }
                     }
-                case .drill(let unit): DrillView(point: unit.grammar)
-                case .shadow(let unit): ShadowView(lines: unit.dialogue + unit.grammar.examples)
-                case .write(let unit): WriteView(unit: unit)
                 }
             }
             .readableColumn()
@@ -208,14 +205,11 @@ struct RootView: View {
 
     /// Where Home's unit section leads (0051).
     enum UnitRoute: Identifiable {
-        case unit(ThemeUnit), drill(ThemeUnit), shadow(ThemeUnit), write(ThemeUnit)
+        case unit(ThemeUnit)
 
         var id: String {
             switch self {
             case .unit(let unit): "unit-\(unit.id)"
-            case .drill(let unit): "drill-\(unit.id)"
-            case .shadow(let unit): "shadow-\(unit.id)"
-            case .write(let unit): "write-\(unit.id)"
             }
         }
     }
@@ -227,20 +221,8 @@ struct RootView: View {
         let unit = Units.a1[index]
         return HomeView.NextUnit(
             number: index + 1, theme: unit.theme, grammar: unit.grammar.title,
-            layout: Self.homeVariant == "keys" ? .keys : .key,
-            onOpen: { unitRoute = .unit(unit) }, onDrill: { unitRoute = .drill(unit) },
-            onShadow: { unitRoute = .shadow(unit) }, onWrite: { unitRoute = .write(unit) })
+            onOpen: { unitRoute = .unit(unit) })
     }
-
-    /// Debug builds only: `-homeVariant keys` shows the unit as three keys instead of one,
-    /// to compare the two layouts (0051).
-    private static let homeVariant: String? = {
-        #if DEBUG
-            UserDefaults.standard.string(forKey: "homeVariant")
-        #else
-            nil
-        #endif
-    }()
 
     /// Home's output and fluency keys: whether each has material, and today's minutes.
     private var practiceKeys: [HomeView.PracticeKey] {
