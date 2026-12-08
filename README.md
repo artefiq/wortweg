@@ -13,7 +13,7 @@ flowchart LR
 
 ## Docs
 - [Learning plan](docs/learning-plan.md): the roadmap the app serves
-- [Architecture](docs/architecture.md) · [Session flow](docs/session-flow.md) · [Design principles](docs/design-principles.md) · [Design system](docs/design-system.md)
+- [Architecture](docs/architecture.md) · [Session flow](docs/session-flow.md) · [Design principles](docs/design-principles.md) · [Design system](docs/design-system.md) · [Mistakes and lessons](docs/lessons.md)
 - [Decisions](docs/README.md#decision-index): why each choice was made and what was dropped
 
 ## Develop

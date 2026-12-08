@@ -1,0 +1,52 @@
+# Mistakes and lessons
+
+Every bug, wrong first fix and tooling trap goes here, with the fix in the same pass. Each entry says what happened, why, what fixed it, and the rule to keep. Decisions that changed because of a mistake also get a note in their ADR.
+
+## App
+
+### The answer field vanished after a right answer (2026-12-09)
+- **What:** in the grammar gap drill, the answer box was there on question 1 and gone from question 2 on, on the iPhone and in the simulator. The keyboard still came up.
+- **Why:** the right-answer pop (`RightPop`) wrapped its content in a `keyframeAnimator`. Around a focused `TextField` that left the field invisible after the pulse. The card answer bar (`AnswerBar` in `RunView`) used the same pop.
+- **Fix:** 41a4581, the pop is now a plain `scaleEffect` + `withAnimation`. Noted in [0050](decisions/0050-right-answer-feedback.md).
+- **Rule:** never put `keyframeAnimator` around a text field. When checking a typed screen, answer one question right and look at the **next** one.
+
+### The gap drill field read as no field (2026-12-09)
+- **What:** the learner said typed tasks had "no text box". The field was a bare 2 pt underline with a faint placeholder.
+- **Fix:** 2ab7618, the same filled box and ä ö ü ß keys as `AnswerBar`. Noted in [0050](decisions/0050-right-answer-feedback.md).
+- **Mistake on top:** that fix was checked on question 1 only and reported as done. The real bug (above) showed on question 2. Check the screen the user describes in the state they were in.
+
+### Berhenti after Kilat or Kalimat started another round (2026-12-09)
+- **What:** the beat moved on by itself after 3.6 s, so a late tap on Berhenti landed on a fresh practice run.
+- **Wrong first fix:** stopping the countdown on the first touch. In the simulator test the run still restarted.
+- **Fix:** 8a6be17, practice runs have no countdown and wait for Lanjut or Berhenti; only the card queue keeps it ([0054](decisions/0054-beat-waits-after-practice.md)). Touch-to-stop on the card-queue beat is still not verified.
+- **Rule:** a timer that acts for the user must lose every race with a tap; prefer no timer where the step is a choice.
+
+### The old answer stayed in the field on the next card (2026-12-08)
+- **What:** after Lanjut, the next card showed the previous typed answer.
+- **Why:** `AnswerBar` locked the answer with `onChange(of: text)`, which also undid the parent's clear when the next card came.
+- **Fix:** b1af152, the lock sits on the field's own binding (`typing`), so only typing is ignored while the result shows.
+- **Rule:** lock user edits at the binding, not with `onChange` that reverts every change. `DrillView` still uses an `onChange` lock; it works only because `next()` clears `verdict` before `typed`. Keep that order.
+
+### Shadowing crashed on Allow and asked for permission mid-hold
+- **What:** accepting the microphone/speech prompt crashed the app; the prompt and the speech model download also started while the key was held.
+- **Why:** iOS calls the permission answer and the audio tap on background queues; a main-actor closure there traps.
+- **Fix:** a765a4d, permission and model download happen when the screen opens; the callbacks are nonisolated and the tap is built outside the main actor.
+- **Rule:** closures handed to AVFoundation or Speech are not on the main actor. Ask for permissions before the gesture that needs them.
+
+## Content
+
+### Clumsy example sentences (2026-12-09)
+- **What:** some generated extra sentences were unnatural (04 neu/öffnen, 06 Montag/Zahl, 08 grün, 09 Bauch, 10 Wetter).
+- **Fix:** rewritten by hand before f33a9b1. They stay `verified: false` until a tutor checks them ([0053](decisions/0053-more-example-sentences.md)).
+- **Rule:** read every generated sentence before committing content.
+
+## Tooling
+
+| Trap | What to do |
+|---|---|
+| The project is `wortweg.xcodeproj`, not `project.xcodeproj` | Use the real name in `xcodebuild -project` |
+| Device `xcodebuild … build -quiet` prints `error: … exit code 0` | Not a failure; check that `Debug-iphoneos/wortweg.app` exists and install it |
+| `simctl launch` right after `install` can leave the app in the background | Launch again |
+| The pre-push `full` test run shuts the simulator down | Boot it again (`attach`) before driving it |
+| A swipe right after a sheet opens may not scroll, so a tap by coordinate lands on the wrong control | Screenshot after each scroll before tapping |
+| `swift-format` is not on PATH | Use `xcrun swift-format`; the hooks already do |

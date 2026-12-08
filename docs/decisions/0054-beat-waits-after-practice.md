@@ -20,3 +20,6 @@ After every sprint, the reward beat started the next sprint by itself after 3.6 
 |---|---|
 | A longer countdown | Moves the race, does not end it |
 | No countdown anywhere | Loses the endless-run flow of the card queue |
+
+## Lessons
+A first fix that only stopped the countdown on touch still lost the race in the simulator; see [lessons](../lessons.md). Touch-to-stop on the card-queue beat is not yet verified on a device.

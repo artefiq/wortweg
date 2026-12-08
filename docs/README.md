@@ -7,6 +7,7 @@
 | [Session flow](session-flow.md) | How a run, a sprint and a card work, with state diagrams |
 | [Design principles](design-principles.md) | UX, visual and motion rules; the round 2 directions |
 | [Design system](design-system.md) | Spacing scale, colours, type, haptics and sound catalogue |
+| [Mistakes and lessons](lessons.md) | Every bug, wrong first fix and tooling trap, with the rule it taught |
 | [Decisions](decisions/) | One record per decision: context, decision, why, what was dropped |
 
 ## Decision index
