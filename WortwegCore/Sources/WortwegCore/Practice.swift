@@ -7,16 +7,17 @@ public enum OutputPractice {
     /// Longest one sentence can count toward the output bar.
     public static let sentenceCap: TimeInterval = 120
 
-    /// Sentences whose word has been met at least once, never-practised first, then the one
-    /// practised longest ago; deck order breaks ties. Captured sentences have no Indonesian, so
-    /// they are left out.
+    /// Sentences whose word has been met at least once and is not being relearned (a forgotten
+    /// word goes back to the cards first, 0047), never-practised first, then the one practised
+    /// longest ago; deck order breaks ties. Captured sentences have no Indonesian, so they are
+    /// left out.
     public static func pick(
         deck: [StudyCard], states: [String: ReviewState], lastPracticed: [String: Date], count: Int = sprintSize
     ) -> [StudyCard] {
         let met = deck.enumerated().filter { entry in
             let card = entry.element
             guard let phase = states[card.id]?.phase else { return false }
-            return phase != .new && !card.isCaptured && !card.sentenceID.isEmpty
+            return phase != .new && phase != .relearning && !card.isCaptured && !card.sentenceID.isEmpty
         }
         return
             met
@@ -54,6 +55,13 @@ public enum FluencyPractice {
             .sorted { $0.1 == $1.1 ? $0.2 < $1.2 : $0.1 > $1.1 }
             .prefix(count)
             .map(\.0)
+    }
+
+    /// What a fluency answer does to the card's schedule (0047). Bisa changes nothing, so known
+    /// words are not pushed further out; Lagi on a word in day reviews means it was forgotten,
+    /// so it goes back to relearning. A word already being relearned is left alone.
+    public static func rating(knewIt: Bool, phase: ReviewPhase?) -> Rating? {
+        !knewIt && phase == .review ? .again : nil
     }
 
     /// Cards per minute, one decimal. Zero when no time passed.

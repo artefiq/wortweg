@@ -34,7 +34,7 @@ stateDiagram-v2
 | Item | Interaction | Grades it as |
 |---|---|---|
 | New card (encode) | See + hear, type it; the word fades as you type | Checker: right → Good, wrong → Again |
-| 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi | Bisa Good · Lagi Again |
+| 10-minute check (recognise) | Tap to reveal; swipe right / left or press Bisa / Lagi. | Bisa Good · Lagi Again |
 | Day review (produce) | Read the Indonesian, type the German with its article | Checker: correct Good · typo or lowercase noun Hard · wrong Again |
 | Dictation (last item of a sprint, once a card has graduated) | Listen at the ladder speed, type the sentence, see each word marked | % of words right; ≥ 90% counts as known, 100% locks in. Not an FSRS rating ([0026](decisions/0026-dictation.md)) |
 | Minimal pair (middle of every sprint) | Hear one word, tap one of two; see which was played | correct / wrong; never requeued; not FSRS ([0028](decisions/0028-minimal-pairs.md)) |
@@ -60,12 +60,12 @@ Why: [0008](decisions/0008-input-strand-tracked-outside.md), built as [0027](dec
 
 ## Output and fluency
 
-Two keys under LOS start their own runs. Neither changes the FSRS schedule.
+Two keys under LOS start their own runs. Neither moves a word forward in FSRS; a Kilat Lagi on a known word sends it back to relearning, and Tulis skips words being relearned ([0047](decisions/0047-fluency-lapses-and-output-words.md)).
 
 | Key | Run | Item | Fills |
 |---|---|---|---|
-| Tulis | 8 sentences from words already met | Read Indonesian, type the German sentence; ≥ 90% passes, "Jawabanku juga benar" accepts a variant | Output bar ([0029](decisions/0029-output-sentences.md)) |
-| Kilat | Up to 20 known words, easiest first; needs 5 | Bisa / Lagi, Bisa moves on without reveal; pace shown afterwards | Fluency bar ([0030](decisions/0030-fluency-flash.md)) |
+| Tulis | 8 sentences from words already met and not being relearned | Read Indonesian, type the German sentence; ≥ 90% passes, "Jawabanku juga benar" accepts a variant | Output bar ([0029](decisions/0029-output-sentences.md)) |
+| Kilat | Up to 20 known words, easiest first; needs 5 | Bisa / Lagi, Bisa moves on without reveal; Lagi = Again in FSRS; pace shown afterwards | Fluency bar ([0030](decisions/0030-fluency-flash.md)) |
 
 ## Units (from the map)
 

@@ -11,7 +11,7 @@ The fluency bar (20 min a day) had nothing to fill it. Fluency work in the plan 
 - **Sprint:** up to 20 cards in the *review* phase, highest FSRS stability first (`FluencyPractice.pick`).
 - **Item:** recognise (Indonesian ↔ German), Bisa / Lagi or swipe. **Bisa moves on after 250 ms without revealing.** A tap during that pause moves on at once. Lagi shows the answer.
 - **No countdown** on screen ([0006](0006-no-countdown-timers.md)). The beat afterwards shows the pace: **"17,2 kartu/menit"**, plus **"Rekor baru"** when it beats the best.
-- **Not in FSRS:** these are not reviews; they would push intervals out for words that were not due. Stored as an `Attempt` (kind `fluency`, score = pace).
+- **Not in FSRS:** these are not reviews; they would push intervals out for words that were not due. Stored as an `Attempt` (kind `fluency`, score = pace). *Changed by [0047](0047-fluency-lapses-and-output-words.md): Lagi on a known word is logged as Again.*
 - **Time** counts to the fluency strand, at most 20 s per card.
 
 ## Why

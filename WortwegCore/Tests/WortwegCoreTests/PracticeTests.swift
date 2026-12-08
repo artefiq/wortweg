@@ -120,6 +120,24 @@ struct PracticePickTests {
         #expect(picked.map(\.id) == [deck[2].id, deck[1].id, deck[0].id])
     }
 
+    @Test("output leaves out words being relearned until they are remembered again")
+    func outputSkipsForgotten() {
+        let states = [
+            deck[0].id: state(deck[0].id, .relearning),
+            deck[1].id: state(deck[1].id, .review),
+        ]
+        let picked = OutputPractice.pick(deck: deck, states: states, lastPracticed: [:])
+        #expect(picked.map(\.id) == [deck[1].id])
+    }
+
+    @Test("a fluency Lagi on a known word counts as forgotten; Bisa and other phases change nothing")
+    func fluencyRating() {
+        #expect(FluencyPractice.rating(knewIt: false, phase: .review) == .again)
+        #expect(FluencyPractice.rating(knewIt: true, phase: .review) == nil)
+        #expect(FluencyPractice.rating(knewIt: false, phase: .relearning) == nil)
+        #expect(FluencyPractice.rating(knewIt: false, phase: nil) == nil)
+    }
+
     @Test("output skips unseen cards and is empty for a fresh learner")
     func outputEmpty() {
         #expect(OutputPractice.pick(deck: deck, states: [:], lastPracticed: [:]).isEmpty)

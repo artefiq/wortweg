@@ -2,6 +2,7 @@
 
 - **Status:** Accepted · 2026-12-08
 - **Builds:** [0025](0025-strand-time.md), [0026](0026-dictation.md)
+- **Changed by:** [0047](0047-fluency-lapses-and-output-words.md) (words being relearned are left out)
 
 ## Context
 The output bar (20 min a day) had nothing to fill it. Output in the plan means producing German: writing and speaking.

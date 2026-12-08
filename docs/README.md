@@ -58,3 +58,4 @@
 | [0044](decisions/0044-voice-quality-note.md) | Settings says which German voice speaks |
 | [0045](decisions/0045-app-icon.md) | The app icon: a W that turns into an arrow |
 | [0046](decisions/0046-order-drill-tiles.md) | Order drills: full-size keys that fly onto one line per word |
+| [0047](decisions/0047-fluency-lapses-and-output-words.md) | A fluency Lagi counts as forgotten; output skips forgotten words |

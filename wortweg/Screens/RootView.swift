@@ -91,8 +91,18 @@ struct RootView: View {
                 sprint: $sprint,
                 mode: mode(for:),
                 onAnswer: { card, rating in
-                    // Output and fluency practise known material; only card runs move the schedule.
-                    if kind == .cards { store.record(card, rating: rating) }
+                    // Output practises known material and leaves the schedule alone. A fluency
+                    // Lagi means a known word was forgotten, so it goes back to relearning (0047).
+                    switch kind {
+                    case .cards: store.record(card, rating: rating)
+                    case .fluency:
+                        if let again = FluencyPractice.rating(
+                            knewIt: rating != .again, phase: store.states[card.id]?.phase)
+                        {
+                            store.record(card, rating: again)
+                        }
+                    case .output: break
+                    }
                 },
                 onStudied: { seconds in store.addStudy(seconds, to: kind.strand) },
                 dictationSpeed: store.dictationSpeed,
