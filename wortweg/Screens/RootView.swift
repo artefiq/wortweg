@@ -16,6 +16,8 @@ struct RootView: View {
     @State private var beatRecord = false
     @State private var showsSettings = false
     @State private var showsJourney = false
+    /// The next unit, or one of its practices, opened from Home (0051).
+    @State private var unitRoute: UnitRoute?
     @State private var recap: WeeklyRecap?
     @Environment(ProgressStore.self) private var store
     @State private var flood: Palette.Flood?
@@ -66,6 +68,25 @@ struct RootView: View {
             if next != .run { SprintLiveActivity.shared.end() }
         }
         .fullScreenCover(isPresented: $showsJourney) { JourneyView().readableColumn().background(Palette.ground) }
+        .fullScreenCover(item: $unitRoute) { route in
+            Group {
+                switch route {
+                case .unit(let unit):
+                    NavigationStack {
+                        UnitView(unit: unit).toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button("Tutup", systemImage: "xmark") { unitRoute = nil }
+                            }
+                        }
+                    }
+                case .drill(let unit): DrillView(point: unit.grammar)
+                case .shadow(let unit): ShadowView(lines: unit.dialogue + unit.grammar.examples)
+                case .write(let unit): WriteView(unit: unit)
+                }
+            }
+            .readableColumn()
+            .background(Palette.ground)
+        }
         .sheet(item: $recap) { recap in RecapView(recap: recap) }
         .sheet(isPresented: $showsSettings) {
             SettingsView().presentationDetents([.medium, .large])
@@ -85,6 +106,7 @@ struct RootView: View {
                 practice: practiceKeys,
                 onSettings: { showsSettings = true },
                 onJourney: { showsJourney = true },
+                nextUnit: nextUnit,
                 onStart: { start(.cards) })
         case .run:
             RunView(
@@ -177,6 +199,42 @@ struct RootView: View {
                 ?? (card.id == store.dictationCardID ? .dictate : AnswerMode.for(store.states[card.id]))
         }
     }
+
+    /// Where Home's unit section leads (0051).
+    enum UnitRoute: Identifiable {
+        case unit(ThemeUnit), drill(ThemeUnit), shadow(ThemeUnit), write(ThemeUnit)
+
+        var id: String {
+            switch self {
+            case .unit(let unit): "unit-\(unit.id)"
+            case .drill(let unit): "drill-\(unit.id)"
+            case .shadow(let unit): "shadow-\(unit.id)"
+            case .write(let unit): "write-\(unit.id)"
+            }
+        }
+    }
+
+    /// The first A1 unit whose grammar is not mastered, or the last one when all are.
+    private var nextUnit: HomeView.NextUnit? {
+        guard let index = Units.a1.firstIndex(where: { !store.isMastered($0.grammar) }) ?? Units.a1.indices.last
+        else { return nil }
+        let unit = Units.a1[index]
+        return HomeView.NextUnit(
+            number: index + 1, theme: unit.theme, grammar: unit.grammar.title,
+            layout: Self.homeVariant == "keys" ? .keys : .key,
+            onOpen: { unitRoute = .unit(unit) }, onDrill: { unitRoute = .drill(unit) },
+            onShadow: { unitRoute = .shadow(unit) }, onWrite: { unitRoute = .write(unit) })
+    }
+
+    /// Debug builds only: `-homeVariant keys` shows the unit as three keys instead of one,
+    /// to compare the two layouts (0051).
+    private static let homeVariant: String? = {
+        #if DEBUG
+            UserDefaults.standard.string(forKey: "homeVariant")
+        #else
+            nil
+        #endif
+    }()
 
     /// Home's output and fluency keys: whether each has material, and today's minutes.
     private var practiceKeys: [HomeView.PracticeKey] {

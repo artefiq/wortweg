@@ -32,6 +32,8 @@ struct HomeView: View {
     var onSettings: () -> Void = {}
     /// Opens the A1→C1 map with the theme units (0033, 0035).
     var onJourney: () -> Void = {}
+    /// The first unit whose grammar is not mastered yet, shown on Home (0051). Nil hides it.
+    var nextUnit: NextUnit? = nil
     let onStart: () -> Void
 
     private var canStart: Bool { !queue.next(1).isEmpty }
@@ -103,6 +105,10 @@ struct HomeView: View {
                 .accessibilityIdentifier("home.input")
                 .padding(.bottom, Spacing.s)
             }
+            if let nextUnit {
+                unitSection(nextUnit)
+                    .padding(.bottom, Spacing.s)
+            }
             if !practice.isEmpty {
                 HStack(spacing: Spacing.s) {
                     ForEach(practice) { key in practiceKey(key) }
@@ -131,6 +137,61 @@ struct HomeView: View {
         .padding(.horizontal, Spacing.s)
         .padding(.top, Spacing.xs)
         .padding(.bottom, Spacing.xs)
+    }
+
+    /// The next theme unit on Home, in one of two layouts being compared (0051).
+    struct NextUnit {
+        enum Layout { case key, keys }
+        let number: Int
+        let theme: String
+        let grammar: String
+        var layout: Layout = .key
+        let onOpen: () -> Void
+        let onDrill: () -> Void
+        let onShadow: () -> Void
+        let onWrite: () -> Void
+    }
+
+    @ViewBuilder private func unitSection(_ unit: NextUnit) -> some View {
+        switch unit.layout {
+        case .key:
+            Button(action: unit.onOpen) {
+                HStack(spacing: Spacing.s) {
+                    Image(systemName: "book.closed.fill").font(.system(size: 17, weight: .black))
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Unit \(unit.number) · \(unit.theme)").font(.label(13)).opacity(0.7)
+                        Text(unit.grammar).font(.displayBold(17)).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    Spacer()
+                    Image(systemName: "arrow.right").font(.system(size: 17, weight: .black))
+                }
+                .padding(.horizontal, Spacing.m)
+                .frame(minHeight: 64)
+            }
+            .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
+            .accessibilityIdentifier("home.unit")
+        case .keys:
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text("Unit \(unit.number) · \(unit.theme) · \(unit.grammar)").font(.label(13)).opacity(0.7)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                HStack(spacing: Spacing.xs) {
+                    unitKey(String(localized: "Latihan"), icon: "checklist", action: unit.onDrill)
+                    unitKey(String(localized: "Shadowing"), icon: "waveform", action: unit.onShadow)
+                    unitKey(String(localized: "Tulis bebas"), icon: "pencil.line", action: unit.onWrite)
+                }
+            }
+        }
+    }
+
+    private func unitKey(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: Spacing.xxs) {
+                Image(systemName: icon).font(.system(size: 17, weight: .black))
+                Text(title).font(.displayBold(13)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity, minHeight: 64)
+        }
+        .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
     }
 
     private func practiceKey(_ key: PracticeKey) -> some View {
