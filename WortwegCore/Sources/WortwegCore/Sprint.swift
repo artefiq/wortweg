@@ -1,4 +1,4 @@
-/// One sprint of a run: a short list of cards answered in order. A card answered "Lagi"
+/// One sprint of a run: a short list of cards answered in order. A card answered wrong
 /// comes back once at the end, so a word met for the first time is tried again right away.
 ///
 /// Pure value type so the run's rules are testable without any UI.

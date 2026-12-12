@@ -151,7 +151,7 @@ public enum AnswerChecker {
 public enum AnswerMode: Sendable, Equatable {
     /// First meeting: see and hear it, then type it once from the audio.
     case encode
-    /// The 10-minute check: see the German, reveal, answer Bisa / Lagi.
+    /// The 10-minute check: see the German, pick its meaning out of four (0057).
     case recognize
     /// Day-interval reviews: see the Indonesian, type the German.
     case produce

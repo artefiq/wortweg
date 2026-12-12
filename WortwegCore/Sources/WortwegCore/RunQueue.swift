@@ -1,40 +1,47 @@
 import Foundation
 
 /// Decides what the next sprint contains (docs/decisions/0003-session-shape-endless-run.md):
-/// due reviews first, most overdue first, then new cards in deck order up to today's limit.
-/// Cards still in their 10-minute step are pulled ahead only when nothing else is left.
+/// due reviews first, most overdue first, then new cards in deck order.
+///
+/// New cards are limited by how many words are still being learned, not by the day (0059): at
+/// most `learningLimit` words may sit in their 10-minute step at once (new and just met, or
+/// forgotten and relearned). A new word comes in only when one of those has gone on to day
+/// reviews, so a learner who keeps missing meets no new words until the current ones stick, and
+/// one who keeps getting them right can go on all day. Words waiting in their step are not
+/// pulled ahead: the wait is what makes them stick.
 public struct RunQueue: Sendable {
+    public static let learningLimit = 8
+
     public let due: [StudyCard]
     public let fresh: [StudyCard]
-    public let learningAhead: [StudyCard]
-    public let newLeftToday: Int
+    /// Words in their learning or relearning step, due or not.
+    public let learningCount: Int
+    /// When the next word still waiting in its step comes due, if any.
+    public let nextLearningDue: Date?
 
     public init(
-        deck: [StudyCard], states: [String: ReviewState], now: Date, newPerDay: Int,
-        calendar: Calendar = .current
+        deck: [StudyCard], states: [String: ReviewState], now: Date, learningLimit: Int = Self.learningLimit
     ) {
-        let startOfDay = calendar.startOfDay(for: now)
-        let seenToday = states.values.filter { ($0.firstSeen ?? .distantPast) >= startOfDay }.count
-        newLeftToday = max(newPerDay - seenToday, 0)
-
         let started = deck.compactMap { card in states[card.id].map { (card, $0) } }
             .filter { $0.1.phase != .new }
             .sorted { $0.1.due < $1.1.due }
         due = started.filter { $0.1.due <= now }.map(\.0)
-        learningAhead =
-            started
-            .filter { $0.1.due > now && ($0.1.phase == .learning || $0.1.phase == .relearning) }
-            .map(\.0)
+        let learning = started.filter { $0.1.phase == .learning || $0.1.phase == .relearning }
+        learningCount = learning.count
+        nextLearningDue = learning.map(\.1.due).filter { $0 > now }.min()
         fresh = Array(
-            deck.filter { states[$0.id] == nil || states[$0.id]?.phase == .new }.prefix(newLeftToday))
+            deck.filter { states[$0.id] == nil || states[$0.id]?.phase == .new }
+                .prefix(max(learningLimit - learning.count, 0)))
     }
 
     /// Cards waiting right now, shown as the big number on Home.
     public var waitingCount: Int { due.count + fresh.count }
 
+    /// Nothing to do now, but words are settling in their step and come back at `nextLearningDue`.
+    public var isSettling: Bool { waitingCount == 0 && nextLearningDue != nil }
+
     /// Up to `size` cards for the next sprint.
     public func next(_ size: Int) -> [StudyCard] {
-        let now = Array((due + fresh).prefix(size))
-        return now.isEmpty ? Array(learningAhead.prefix(size)) : now
+        Array((due + fresh).prefix(size))
     }
 }

@@ -19,11 +19,8 @@ struct HomeView: View {
     let queue: RunQueue
     /// Today's minutes per strand.
     var time = StrandTime()
-    /// New cards were cut to 5 because reviews are piling up or slipping (0007).
-    var slowedDown = false
-    /// Today is done and going well: offer more new cards.
-    var offerMore = false
-    var onAddMore: () -> Void = {}
+    /// The moment `queue` was built for, to count down to words settling in their step (0059).
+    var now = Date.now
     /// Today's input assignment while the input bar is not full yet (0027).
     var input: String? = nil
     var onInput: () -> Void = {}
@@ -70,7 +67,7 @@ struct HomeView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             HStack(alignment: .bottom, spacing: Spacing.s) {
-                Text(queue.waitingCount > 0 ? "Karten\nwarten." : "Alles\nerledigt.")
+                Text(headline)
                     .font(.display(56))
                     .kerning(-2)
                 Spacer(minLength: 0)
@@ -80,18 +77,8 @@ struct HomeView: View {
             Text(caption)
                 .font(.label(17))
                 .padding(.top, Spacing.s)
+                .accessibilityIdentifier("home.caption")
             Spacer(minLength: Spacing.m)
-            if offerMore {
-                Button(action: onAddMore) {
-                    Text("+\(ProgressStore.bonusStep) kata baru")
-                        .font(.displayBold(24))
-                        .frame(maxWidth: .infinity, minHeight: 64)
-                }
-                .buttonStyle(KeyButtonStyle.secondary(ground: Palette.ground, ink: Palette.ink))
-                .accessibilityIdentifier("home.more")
-                .padding(.bottom, Spacing.s)
-                .transition(.opacity)
-            }
             if let input {
                 Button(action: onInput) {
                     HStack(spacing: Spacing.s) {
@@ -184,15 +171,19 @@ struct HomeView: View {
         .accessibilityIdentifier("home.\(key.kind == .output ? "output" : "fluency")")
     }
 
+    /// German on purpose, like LOS (0039): cards waiting, words settling (0059), or done.
+    private var headline: LocalizedStringKey {
+        if queue.waitingCount > 0 { return "Karten\nwarten." }
+        return queue.isSettling ? "Kurze\nPause." : "Alles\nerledigt."
+    }
+
     private var caption: String {
-        if canStart && queue.waitingCount == 0 { return String(localized: "Beberapa kartu bisa diulang lebih awal") }
-        if !canStart {
-            return offerMore
-                ? String(localized: "Selesai · kamu sedang lancar")
-                : String(localized: "Selesai untuk hari ini · kembali besok")
+        if let back = queue.nextLearningDue, queue.isSettling {
+            let minutes = max(Int((back.timeIntervalSince(now) / 60).rounded(.up)), 1)
+            return String(localized: "Kata lagi diendapkan · balik \(minutes) menit lagi")
         }
-        let counts = String(localized: "\(queue.due.count) ulangan · \(queue.fresh.count) kata baru")
-        return slowedDown ? counts + String(localized: "\nKata baru dikurangi dulu sampai ulangan beres") : counts
+        if !canStart { return String(localized: "Selesai untuk hari ini · kembali besok") }
+        return String(localized: "\(queue.due.count) ulangan · \(queue.fresh.count) kata baru")
     }
 }
 
@@ -276,5 +267,5 @@ extension Strand {
 }
 
 #Preview {
-    HomeView(queue: RunQueue(deck: SampleDeck.a1, states: [:], now: .now, newPerDay: 15), onStart: {})
+    HomeView(queue: RunQueue(deck: SampleDeck.a1, states: [:], now: .now), onStart: {})
 }

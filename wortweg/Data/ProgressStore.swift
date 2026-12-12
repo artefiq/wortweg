@@ -15,14 +15,8 @@ final class ProgressStore {
     /// Cards from AI-corrected mistakes, newest first, so they are introduced soon.
     private(set) var mistakeCards: [StudyCard] = []
     var deck: [StudyCard] { mistakeCards + baseDeck }
-    /// Cards one "+5" adds to today's new-card limit (0007).
-    static let bonusStep = 5
 
     private(set) var states: [String: ReviewState] = [:]
-    /// Day-review answers from the log, which steer the new-card rate (0007).
-    private var reviewAnswers: [NewCardRate.Answer] = []
-    /// New cards added on top of today's rate, and the day they were added.
-    private var bonus: (day: Date, extra: Int)?
     /// Dictation history, oldest first, for the speed ladder and for picking sentences (0026).
     private var dictations: [DictationSpeed.Attempt] = []
     private var lastDictated: [String: Date] = [:]
@@ -88,12 +82,6 @@ final class ProgressStore {
             records[record.cardID] = record
             states[record.cardID] = record.state
         }
-        let review = ReviewPhase.review.rawValue
-        let logs =
-            (try? context.fetch(FetchDescriptor<ReviewLog>(predicate: #Predicate { $0.phaseBefore == review }))) ?? []
-        reviewAnswers = logs.map {
-            NewCardRate.Answer(at: $0.reviewedAt, phaseBefore: .review, rating: Rating(rawValue: $0.rating) ?? .again)
-        }
         let attempts = (try? context.fetch(FetchDescriptor<Attempt>(sortBy: [SortDescriptor(\.at)]))) ?? []
         for attempt in attempts {
             switch attempt.kind {
@@ -115,35 +103,8 @@ final class ProgressStore {
         }
     }
 
-    /// Today's new-card rate from last week's day reviews and what is due now.
-    func rate(at now: Date = .now) -> NewCardRate {
-        let dueReviews = states.values.filter { $0.phase != .new && $0.due <= now }.count
-        return NewCardRate(answers: reviewAnswers, dueReviews: dueReviews, now: now)
-    }
-
-    /// The rate plus any "+5" asked for today.
-    func newPerDay(at now: Date = .now) -> Int {
-        return rate(at: now).perDay + bonusToday(at: now)
-    }
-
-    /// True when today's cards are done, the learner is ahead and unseen cards remain.
-    func canAddMore(at now: Date = .now) -> Bool {
-        let queue = queue(at: now)
-        return queue.due.isEmpty && queue.fresh.isEmpty && rate(at: now).canAddMore
-            && deck.contains { states[$0.id] == nil || states[$0.id]?.phase == .new }
-    }
-
-    /// Adds `bonusStep` new cards to today's limit. Resets tomorrow.
-    func addMoreNew(at now: Date = .now) {
-        bonus = (now, bonusToday(at: now) + Self.bonusStep)
-    }
-
-    private func bonusToday(at now: Date) -> Int {
-        bonus.map { Calendar.current.isDate($0.day, inSameDayAs: now) ? $0.extra : 0 } ?? 0
-    }
-
     func queue(at now: Date = .now) -> RunQueue {
-        RunQueue(deck: deck, states: states, now: now, newPerDay: newPerDay(at: now))
+        RunQueue(deck: deck, states: states, now: now)
     }
 
     /// The next sprint's cards. A minimal pair takes one of the twelve places, in the middle
@@ -191,9 +152,6 @@ final class ProgressStore {
         record.apply(after)
         states[card.id] = after
         let elapsed = before.lastReview.map { now.timeIntervalSince($0) / 86_400 } ?? 0
-        if before.phase == .review {
-            reviewAnswers.append(NewCardRate.Answer(at: now, phaseBefore: .review, rating: rating))
-        }
         context.insert(
             ReviewLog(cardID: card.id, rating: rating, reviewedAt: now, elapsedDays: elapsed, phaseBefore: before.phase)
         )

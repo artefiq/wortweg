@@ -93,25 +93,17 @@ struct RootView: View {
     @ViewBuilder private var content: some View {
         switch screen {
         case .home:
-            HomeView(
-                queue: store.queue(), time: store.strandTime(),
-                slowedDown: Self.homeState == "behind" || store.rate().isBehind,
-                offerMore: Self.homeState == "ahead" || store.canAddMore(),
-                onAddMore: addMore,
-                input: store.strandTime().fraction(.input) < 1 ? store.assignment.title : nil,
-                onInput: { go(.input) },
-                practice: practiceKeys,
-                onSettings: { showsSettings = true },
-                onJourney: { showsJourney = true },
-                nextUnit: nextUnit,
-                onStart: { start(.cards) })
+            // Redrawn every few seconds, so words settling in their step unlock LOS when due (0059).
+            TimelineView(.periodic(from: .now, by: 5)) { context in
+                home(queue: store.queue(at: context.date), now: context.date)
+            }
         case .run:
             RunView(
                 sprint: $sprint,
                 mode: mode(for:),
                 onAnswer: { card, rating in
                     // Output practises known material and leaves the schedule alone. A fluency
-                    // Lagi means a known word was forgotten, so it goes back to relearning (0047).
+                    // wrong pick means a known word was forgotten, so it goes back to relearning (0047).
                     switch kind {
                     case .cards: store.record(card, rating: rating)
                     case .fluency:
@@ -181,16 +173,6 @@ struct RootView: View {
         #endif
     }()
 
-    /// Debug builds only: `-homeState ahead|behind` shows Home's "+5" offer or its slow-down note
-    /// without a week of reviews behind it (0007).
-    private static let homeState: String? = {
-        #if DEBUG
-            UserDefaults.standard.string(forKey: "homeState")
-        #else
-            nil
-        #endif
-    }()
-
     /// The answer mode for a card in this run. A pair slot is always a pair; output and fluency
     /// runs have one mode each; card runs follow the review phase (0023).
     private func mode(for card: StudyCard) -> AnswerMode {
@@ -202,6 +184,18 @@ struct RootView: View {
             return Self.forcedMode
                 ?? (card.id == store.dictationCardID ? .dictate : AnswerMode.for(store.states[card.id], card: card))
         }
+    }
+
+    private func home(queue: RunQueue, now: Date) -> some View {
+        HomeView(
+            queue: queue, time: store.strandTime(), now: now,
+            input: store.strandTime().fraction(.input) < 1 ? store.assignment.title : nil,
+            onInput: { go(.input) },
+            practice: practiceKeys,
+            onSettings: { showsSettings = true },
+            onJourney: { showsJourney = true },
+            nextUnit: nextUnit,
+            onStart: { start(.cards) })
     }
 
     /// Where Home's unit section leads (0051).
@@ -273,12 +267,6 @@ struct RootView: View {
         let shown = pace.formatted(.number.precision(.fractionLength(1)).locale(.app))
         beatNote =
             isBest ? String(localized: "\(shown) kartu/menit\nRekor baru") : String(localized: "\(shown) kartu/menit")
-    }
-
-    /// "+5 kata baru": raise today's limit and go straight into the new cards.
-    private func addMore() {
-        store.addMoreNew()
-        start(.cards)
     }
 
     private func goHome() {

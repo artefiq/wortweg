@@ -40,25 +40,17 @@ struct ProgressStoreTests {
         #expect(store.nextSprint(at: now.addingTimeInterval(601)).first?.id == "zug")
     }
 
-    @Test("day reviews in the log steer today's new-card rate")
-    func rateFromLog() {
-        for i in 0..<30 {
-            container.mainContext.insert(
-                ReviewLog(
-                    cardID: "c\(i)", rating: .good, reviewedAt: now.addingTimeInterval(-86_400), elapsedDays: 3,
-                    phaseBefore: .review))
+    @Test("new words wait while eight are being learned, and come in as they graduate (0059)")
+    func learningLimit() {
+        let deck = (0..<12).map {
+            StudyCard(id: "w\($0)", article: nil, word: "w\($0)", gloss: "g\($0)", sentenceDE: "", sentenceID: "")
         }
-        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
-        #expect(store.newPerDay(at: now) == 25)
-    }
-
-    @Test("+5 raises today's limit and is gone tomorrow")
-    func bonus() {
-        let store = ProgressStore(context: container.mainContext, deck: SampleDeck.a1)
-        #expect(store.newPerDay(at: now) == 15)
-        store.addMoreNew(at: now)
-        #expect(store.newPerDay(at: now) == 20)
-        #expect(store.newPerDay(at: now.addingTimeInterval(86_400 * 2)) == 15)
+        let store = ProgressStore(context: container.mainContext, deck: deck)
+        for card in deck.prefix(8) { store.record(card, rating: .good, at: now) }
+        #expect(store.queue(at: now).fresh.isEmpty)
+        #expect(store.queue(at: now).isSettling)
+        store.record(deck[0], rating: .good, at: now.addingTimeInterval(601))
+        #expect(store.queue(at: now.addingTimeInterval(601)).fresh.map(\.id) == ["w8"])
     }
 
     @Test("study time is saved per strand and per day")

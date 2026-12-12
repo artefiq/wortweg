@@ -50,7 +50,7 @@ public struct DueSnapshot: Codable, Sendable, Equatable {
     public let dueNow: Int
     /// New cards still allowed today when saved.
     public let freshToday: Int
-    /// New cards allowed per day, for counting after midnight.
+    /// New cards a later day can bring, for counting after midnight: the learning limit (0059).
     public let newPerDay: Int
     /// Due times of started cards that were not due yet when saved, sorted.
     public let upcoming: [Date]

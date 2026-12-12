@@ -96,7 +96,7 @@ extension ProgressStore {
         let horizon = now.addingTimeInterval(2 * 86_400)
         let upcoming = states.values.filter { $0.phase != .new && $0.due > now && $0.due <= horizon }.map(\.due)
         return DueSnapshot(
-            savedAt: now, dueNow: queue.due.count, freshToday: queue.fresh.count, newPerDay: rate(at: now).perDay,
+            savedAt: now, dueNow: queue.due.count, freshToday: queue.fresh.count, newPerDay: RunQueue.learningLimit,
             upcoming: upcoming, formMinutes: strandTime(at: now).minutes(.form),
             formTarget: Strand.form.targetMinutes)
     }

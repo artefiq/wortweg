@@ -57,8 +57,8 @@ public enum FluencyPractice {
             .map(\.0)
     }
 
-    /// What a fluency answer does to the card's schedule (0047). Bisa changes nothing, so known
-    /// words are not pushed further out; Lagi on a word in day reviews means it was forgotten,
+    /// What a fluency answer does to the card's schedule (0047). A right pick changes nothing, so known
+    /// words are not pushed further out; a wrong pick on a word in day reviews means it was forgotten,
     /// so it goes back to relearning. A word already being relearned is left alone.
     public static func rating(knewIt: Bool, phase: ReviewPhase?) -> Rating? {
         !knewIt && phase == .review ? .again : nil

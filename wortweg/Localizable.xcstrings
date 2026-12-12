@@ -1,16 +1,6 @@
 {
   "sourceLanguage": "id",
   "strings": {
-    "\nKata baru dikurangi dulu sampai ulangan beres": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\nFewer new words until reviews catch up"
-          }
-        }
-      }
-    },
     "%@\n%lld mnt": {
       "localizations": {
         "en": {
@@ -181,16 +171,6 @@
         }
       }
     },
-    "+%lld kata baru": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+%lld new words"
-          }
-        }
-      }
-    },
     "/ %lld menit": {
       "localizations": {
         "en": {
@@ -257,16 +237,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
-          }
-        }
-      }
-    },
-    "Beberapa kartu bisa diulang lebih awal": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Some cards can be reviewed early"
           }
         }
       }
@@ -721,6 +691,16 @@
         }
       }
     },
+    "Kata lagi diendapkan · balik %lld menit lagi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Words are settling · back in %lld min"
+          }
+        }
+      }
+    },
     "Kata yang hilang": {
       "localizations": {
         "en": {
@@ -1167,16 +1147,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done for today · come back tomorrow"
-          }
-        }
-      }
-    },
-    "Selesai · kamu sedang lancar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done · you're on a roll"
           }
         }
       }

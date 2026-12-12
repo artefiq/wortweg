@@ -18,7 +18,7 @@ final class LaunchUITests: XCTestCase {
         let field = app.textFields["answer.field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.typeText("Hallo\n")
-        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["2 / 9"].waitForExistence(timeout: 3))
         XCTAssertFalse((field.value as? String ?? "").contains("Hallo"), "the next card starts with an empty field")
     }
 
@@ -32,9 +32,9 @@ final class LaunchUITests: XCTestCase {
         let feedback = app.descendants(matching: .any)["answer.feedback"]
         XCTAssertTrue(feedback.waitForExistence(timeout: 3))
         XCTAssertTrue(feedback.label.contains("Jawabannya Hallo"), feedback.label)
-        XCTAssertTrue(app.staticTexts["1 / 12"].exists, "waits on the card until Return")
+        XCTAssertTrue(app.staticTexts["1 / 9"].exists, "waits on the card until Return")
         app.buttons["answer.submit"].tap()
-        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 3))
     }
 
     /// Recognition cards ask for the meaning out of four; the right one moves on by itself (0057).
@@ -45,7 +45,7 @@ final class LaunchUITests: XCTestCase {
         XCTAssertTrue(right.waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.'")).count, 4)
         right.tap()
-        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["2 / 9"].waitForExistence(timeout: 3))
     }
 }
 
@@ -57,8 +57,8 @@ extension LaunchUITests {
         let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.wrong.'")).firstMatch
         XCTAssertTrue(wrong.waitForExistence(timeout: 5))
         wrong.tap()
-        XCTAssertTrue(app.staticTexts["1 / 12"].exists, "stays on the card so the answer can be read")
-        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 4), "the card comes back at the end")
+        XCTAssertTrue(app.staticTexts["1 / 9"].exists, "stays on the card so the answer can be read")
+        XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 4), "the card comes back at the end")
     }
 }
 
@@ -87,7 +87,7 @@ extension LaunchUITests {
         let field = app.textFields["answer.field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.typeText("Hallo, ich bin neu hier\n")
-        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.staticTexts["2 / 9"].waitForExistence(timeout: 4))
     }
 
     /// A dictation under 90% shows the marked sentence, waits for Return and comes back at the end.
@@ -100,9 +100,9 @@ extension LaunchUITests {
         XCTAssertTrue(app.descendants(matching: .any)["dictation.marks"].waitForExistence(timeout: 3))
         let feedback = app.descendants(matching: .any)["answer.feedback"]
         XCTAssertTrue(feedback.label.contains("80% kata benar"), feedback.label)
-        XCTAssertTrue(app.staticTexts["1 / 12"].exists)
+        XCTAssertTrue(app.staticTexts["1 / 9"].exists)
         app.buttons["answer.submit"].tap()
-        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 3))
     }
 }
 
@@ -140,7 +140,7 @@ extension LaunchUITests {
         XCTAssertTrue(app.buttons["pair.1"].exists)
         first.tap()
         XCTAssertTrue(app.descendants(matching: .any)["pair.result"].waitForExistence(timeout: 2))
-        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 4), "a pair never comes back")
+        XCTAssertTrue(app.staticTexts["2 / 9"].waitForExistence(timeout: 4), "a pair never comes back")
     }
 
     /// Output: write the sentence from Indonesian; a different but right answer can be accepted (0029).
@@ -261,11 +261,14 @@ extension LaunchUITests {
         return app
     }
 
-    /// Untouched, the card-queue beat starts the next sprint by itself (0003).
+    /// Untouched, the card-queue beat moves on by itself (0003). On a fresh deck the first sprint
+    /// fills all eight learning places, so it lands on Home, which says when the words come back (0059).
     @MainActor
     func testCardBeatMovesOnByItself() {
         let app = reachCardBeat()
-        XCTAssertTrue(app.buttons["choice.right"].waitForExistence(timeout: 6), "the next sprint starts")
+        let caption = app.staticTexts["home.caption"]
+        XCTAssertTrue(caption.waitForExistence(timeout: 6), "the beat moved on")
+        XCTAssertTrue(caption.label.contains("diendapkan"), caption.label)
     }
 
     /// One touch anywhere on the beat stops the countdown; Berhenti then goes Home (0054).
@@ -297,7 +300,7 @@ extension LaunchUITests {
         XCTAssertTrue(feedback.waitForExistence(timeout: 3))
         XCTAssertTrue(feedback.label.contains("petunjuk"), feedback.label)
         Thread.sleep(forTimeInterval: 1.2)
-        XCTAssertTrue(app.staticTexts["1 / 12"].exists, "a hinted answer waits for Return")
+        XCTAssertTrue(app.staticTexts["1 / 9"].exists, "a hinted answer waits for Return")
     }
 
     /// The last hint step gives the answer and counts as forgotten: the card comes back.
@@ -312,6 +315,6 @@ extension LaunchUITests {
         XCTAssertTrue(feedback.waitForExistence(timeout: 3))
         XCTAssertTrue(feedback.label.contains("Jawabannya Hallo"), feedback.label)
         app.buttons["answer.submit"].tap()
-        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 3))
     }
 }

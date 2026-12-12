@@ -7,11 +7,6 @@ import Testing
 struct RunQueueTests {
     let deck = SampleDeck.a1
     let now = Date(timeIntervalSince1970: 1_800_000_000)  // 08:00 UTC
-    let utc: Calendar = {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = .gmt
-        return calendar
-    }()
 
     func state(_ id: String, _ phase: ReviewPhase, dueIn seconds: TimeInterval, firstSeen: Date? = nil) -> ReviewState {
         ReviewState(
@@ -27,40 +22,52 @@ struct RunQueueTests {
             "zug": state("zug", .review, dueIn: -3_600),
             "tuer": state("tuer", .review, dueIn: 86_400),
         ]
-        let queue = RunQueue(deck: deck, states: states, now: now, newPerDay: 15, calendar: utc)
+        let queue = RunQueue(deck: deck, states: states, now: now)
         let ids = queue.next(12).map(\.id)
         #expect(Array(ids.prefix(2)) == ["zug", "brot"])
         #expect(!ids.contains("tuer"))
         #expect(ids.dropFirst(2).first == "wohnung")
     }
 
-    @Test("new cards respect what is left of today's limit")
-    func newLimit() {
-        let today = now.addingTimeInterval(-3_600)
+    @Test("new cards fill only the free places among words being learned (0059)")
+    func learningLimit() {
         let states = [
-            "zug": state("zug", .review, dueIn: 86_400, firstSeen: today),
-            "wohnung": state("wohnung", .review, dueIn: 86_400, firstSeen: today),
+            "zug": state("zug", .learning, dueIn: 300),
+            "wohnung": state("wohnung", .relearning, dueIn: -60),
+            "brot": state("brot", .review, dueIn: 86_400),
         ]
-        let queue = RunQueue(deck: deck, states: states, now: now, newPerDay: 3, calendar: utc)
-        #expect(queue.newLeftToday == 1)
-        #expect(queue.next(12).map(\.id) == ["brot"])
+        let queue = RunQueue(deck: deck, states: states, now: now, learningLimit: 4)
+        #expect(queue.learningCount == 2)
+        #expect(queue.next(12).map(\.id) == ["wohnung", "bahnhof", "strasse"])
     }
 
-    @Test("learning cards are pulled ahead only when nothing else is left")
-    func learnAhead() {
+    @Test("with the limit full, no new words come in, however many days pass")
+    func limitFull() {
+        var states: [String: ReviewState] = [:]
+        for card in deck.prefix(3) { states[card.id] = state(card.id, .learning, dueIn: -60) }
+        let queue = RunQueue(deck: deck, states: states, now: now.addingTimeInterval(86_400 * 3), learningLimit: 3)
+        #expect(queue.fresh.isEmpty)
+        #expect(queue.due.count == 3)
+    }
+
+    @Test("words waiting in their step are not pulled ahead; the queue says when they come back")
+    func settling() {
         var states: [String: ReviewState] = [:]
         for card in deck { states[card.id] = state(card.id, .review, dueIn: 86_400) }
         states["zug"] = state("zug", .learning, dueIn: 300)
-        let queue = RunQueue(deck: deck, states: states, now: now, newPerDay: 15, calendar: utc)
-        #expect(queue.next(12).map(\.id) == ["zug"])
-        #expect(queue.waitingCount == 0)
+        states["brot"] = state("brot", .relearning, dueIn: 120)
+        let queue = RunQueue(deck: deck, states: states, now: now)
+        #expect(queue.next(12).isEmpty)
+        #expect(queue.isSettling)
+        #expect(queue.nextLearningDue == now.addingTimeInterval(120))
     }
 
-    @Test("waiting count is due reviews plus new cards left today")
+    @Test("waiting count is due reviews plus the new words that fit")
     func waiting() {
         let states = ["zug": state("zug", .review, dueIn: -60)]
-        let queue = RunQueue(deck: deck, states: states, now: now, newPerDay: 5, calendar: utc)
+        let queue = RunQueue(deck: deck, states: states, now: now, learningLimit: 5)
         #expect(queue.waitingCount == 1 + 5)
+        #expect(!queue.isSettling)
     }
 }
 
