@@ -65,6 +65,9 @@ struct RunView: View {
     @State private var shake: CGFloat = 0
     /// Counts right typed answers; each change glows the screen and pops the answer (0050).
     @State private var rightPulse = 0
+    /// The meaning question as it was when answered. Answering saves the review, which changes
+    /// what `choices` would build, so the shown options must not be rebuilt after the tap.
+    @State private var answeredQuestion: MeaningChoice.Question?
     /// Where each choice key sits, so the flood starts from the one tapped.
     @State private var choiceFrames: [Int: CGRect] = [:]
     @State private var fieldFrame: CGRect = .zero
@@ -135,7 +138,7 @@ struct RunView: View {
                     fieldFrame = $0
                 }
             } else if let card {
-                let question = choices(card)
+                let question = answeredQuestion ?? choices(card)
                 VStack(spacing: Spacing.xs) {
                     ForEach(question.options.indices, id: \.self) { index in
                         choiceButton(card, question, index)
@@ -182,7 +185,8 @@ struct RunView: View {
             return AnswerBar.Feedback(
                 message: String(localized: "Diterima · jawabanmu juga benar"), isRight: true, strikesAnswer: false)
         }
-        if let check, hintsUsed > 0, check.verdict.isRight {
+        // A flagged answer keeps its own note (article, typo); only a clean one says a hint was used.
+        if let check, hintsUsed > 0, check.verdict.rating == .good {
             return AnswerBar.Feedback(message: String(localized: "Benar · pakai petunjuk"), isRight: true)
         }
         return dictation.map(AnswerBar.feedback(for:)) ?? check.map(AnswerBar.feedback(for:))
@@ -260,6 +264,7 @@ struct RunView: View {
             if pending != nil { return advance() }
             guard chosen == nil else { return }
             let correct = isAnswer
+            answeredQuestion = question
             withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { chosen = index }
             if !(correct && kind == .fluency) { reveal(card) }
             let frame = choiceFrames[index] ?? .zero
@@ -391,6 +396,7 @@ struct RunView: View {
         check = nil
         dictation = nil
         chosen = nil
+        answeredQuestion = nil
         accepted = false
         typed = ""
         hidesWord = false

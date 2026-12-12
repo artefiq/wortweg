@@ -4,6 +4,17 @@ Every bug, wrong first fix and tooling trap goes here, with the fix in the same 
 
 ## App
 
+### The meaning options reshuffled under the finger (2026-12-13)
+- **What:** tapping a wrong meaning struck through a different word: the four options changed the moment one was tapped.
+- **Why:** the question is seeded by the card's review count and built from the words already met. Answering saves the review, which changes both, and SwiftUI redrew the keys from a fresh question.
+- **Fix:** `RunView` keeps the question as it was when tapped (`answeredQuestion`) until the next card. The UI test now checks the labels before and after the tap.
+- **Rule:** anything a view derives from the store must be frozen before the action that writes to the store. Check what a tap leaves on screen, not only where it leads.
+
+### "Benar · pakai petunjuk" hid the article note (2026-12-13)
+- **What:** after a hint, a wrong article showed the hint message instead of "artikelnya der Mann".
+- **Fix:** the hint message only replaces a clean answer's note; flagged answers keep their own.
+- **Rule:** when two notes can apply, the one that says what to fix wins.
+
 ### The answer field vanished after a right answer (2026-12-09)
 - **What:** in the grammar gap drill, the answer box was there on question 1 and gone from question 2 on, on the iPhone and in the simulator. The keyboard still came up.
 - **Why:** the right-answer pop (`RightPop`) wrapped its content in a `keyframeAnimator`. Around a focused `TextField` that left the field invisible after the pulse. The card answer bar (`AnswerBar` in `RunView`) used the same pop.

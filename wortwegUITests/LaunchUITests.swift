@@ -56,7 +56,13 @@ extension LaunchUITests {
         let app = launch(["-forceMode", "recognize"])
         let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.wrong.'")).firstMatch
         XCTAssertTrue(wrong.waitForExistence(timeout: 5))
+        let tapped = wrong.label
+        let options = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.'"))
+        let before = (0..<options.count).map { options.element(boundBy: $0).label }
         wrong.tap()
+        // Saving the answer must not reshuffle the options under the finger.
+        XCTAssertEqual((0..<options.count).map { options.element(boundBy: $0).label }, before)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@", tapped)).firstMatch.exists)
         XCTAssertTrue(app.staticTexts["1 / 9"].exists, "stays on the card so the answer can be read")
         XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 4), "the card comes back at the end")
     }
