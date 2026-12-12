@@ -251,16 +251,6 @@
         }
       }
     },
-    "Artikel salah · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wrong article · %@"
-          }
-        }
-      }
-    },
     "Bahasa aplikasi": {
       "localizations": {
         "en": {
@@ -517,6 +507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accepted · your answer is right too"
+          }
+        }
+      }
+    },
+    "Hampir · artikelnya %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost · the article is %@"
           }
         }
       }

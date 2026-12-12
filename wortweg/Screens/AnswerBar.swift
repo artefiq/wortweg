@@ -123,7 +123,7 @@ struct AnswerBar: View {
         case .almost(.umlautSpelling): "Benar · ditulis \(check.expected)"
         case .almost(.typo): String(localized: "Hampir · cek ejaannya")
         case .almost(.nounCase): String(localized: "Hampir · kata benda pakai huruf besar")
-        case .wrong(.article): String(localized: "Artikel salah · \(check.expected)")
+        case .almost(.article): String(localized: "Hampir · artikelnya \(check.expected)")
         case .wrong(.ending): String(localized: "Akhiran salah · \(check.expected)")
         case .wrong(.other): "Jawabannya \(check.expected)"
         }

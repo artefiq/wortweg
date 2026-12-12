@@ -60,11 +60,13 @@ struct AnswerCheckerTests {
         #expect(verdict("die Tur", card("Tür", .die)) == .wrong(.other))
     }
 
-    @Test("a wrong or missing article is wrong even when the noun is right")
+    @Test("a wrong or missing article on a right noun is nearly right, not forgotten (0056)")
     func article() {
-        #expect(verdict("die Zug", card("Zug", .der)) == .wrong(.article))
-        #expect(verdict("Zug", card("Zug", .der)) == .wrong(.article))
-        #expect(verdict("das Bahnhof", card("Bahnhof", .der)) == .wrong(.article))
+        #expect(verdict("die Zug", card("Zug", .der)) == .almost(.article))
+        #expect(verdict("Zug", card("Zug", .der)) == .almost(.article))
+        #expect(verdict("das Bahnhof", card("Bahnhof", .der)) == .almost(.article))
+        #expect(verdict("die Bhanhof", card("Bahnhof", .der)) == .almost(.article))
+        #expect(verdict("die Kaffee", card("Zug", .der)) == .wrong(.other))
     }
 
     @Test("a lowercase noun is accepted but flagged")
@@ -85,7 +87,8 @@ struct AnswerCheckerTests {
         #expect(AnswerCheck.Verdict.almost(.umlautSpelling).rating == .good)
         #expect(AnswerCheck.Verdict.almost(.typo).rating == .hard)
         #expect(AnswerCheck.Verdict.almost(.nounCase).rating == .hard)
-        #expect(AnswerCheck.Verdict.wrong(.article).rating == .again)
+        #expect(AnswerCheck.Verdict.almost(.article).rating == .hard)
+        #expect(AnswerCheck.Verdict.wrong(.other).rating == .again)
     }
 
     @Test("the expected answer includes the article")

@@ -9,11 +9,12 @@ public struct AnswerCheck: Sendable, Equatable {
         case typo
         /// A noun written in lowercase. German capitalises every noun, so rated Hard.
         case nounCase
+        /// The noun is right but its article is wrong or missing. Rated Hard, so the word comes
+        /// back sooner without counting as forgotten (0056).
+        case article
     }
 
     public enum Reason: Sendable, Equatable {
-        /// The noun is right but its article is wrong or missing.
-        case article
         /// The difference is in the last two letters, where German endings live. On nouns (shown in
         /// their base form) only added letters count, e.g. "Tische" for "Tisch"; a slip is a typo.
         case ending
@@ -44,8 +45,9 @@ public struct AnswerCheck: Sendable, Equatable {
     public let expected: String
 }
 
-/// Grades typed German: lenient on keyboard noise, strict on articles and endings
-/// (docs/decisions/0005-answer-modes.md, 0023-typed-answers.md).
+/// Grades typed German: lenient on keyboard noise, strict on endings, and a wrong article on a
+/// right noun is flagged but not counted as forgotten
+/// (docs/decisions/0005-answer-modes.md, 0023-typed-answers.md, 0056).
 public enum AnswerChecker {
     static let articles: Set<String> = ["der", "die", "das"]
 
@@ -64,7 +66,7 @@ public enum AnswerChecker {
         let noun = compare(tokens.joined(separator: " "), card.word, isNoun: true)
         guard noun.isRight else { return AnswerCheck(verdict: noun, expected: expected) }
         guard givenArticle == article.rawValue else {
-            return AnswerCheck(verdict: .wrong(.article), expected: expected)
+            return AnswerCheck(verdict: .almost(.article), expected: expected)
         }
         return AnswerCheck(verdict: noun, expected: expected)
     }
