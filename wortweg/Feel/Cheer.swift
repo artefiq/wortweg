@@ -1,16 +1,16 @@
 import SwiftUI
 
 /// What a right answer feels like, by how it was given (docs/decisions/0050-right-answer-feedback.md).
-/// The more effort the answer took, the bigger the reward; quick Bisa taps stay light so fast
+/// The more effort the answer took, the bigger the reward; quick Kilat taps stay light so fast
 /// runs stay fast.
 @MainActor
 enum Cheer {
     enum Effort {
         /// Typed or built: cards, Kalimat, dictation, gap and order drills. Full reward.
         case typed
-        /// One tap out of a choice: minimal pairs. Medium.
+        /// One tap out of a choice: minimal pairs and meaning choices (0057). Medium.
         case picked
-        /// Bisa / Lagi: 10-minute checks and Kilat. Light.
+        /// Kilat, where speed is the point. Light.
         case flicked
     }
 

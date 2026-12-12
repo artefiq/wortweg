@@ -12,7 +12,6 @@ struct CardFace: View {
     let hidesWord: Bool
     let combo: Int
     let ghostBump: Bool
-    let onReveal: () -> Void
     let onReplay: () -> Void
     /// Dictation mode: the marked sentence after checking, and the ladder speed (0026).
     var dictation: Dictation.Result? = nil
@@ -60,8 +59,6 @@ struct CardFace: View {
             }
         }
         .clipped()
-        .contentShape(Rectangle())
-        .onTapGesture { if mode == .recognize { onReveal() } }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("run.card")
     }
@@ -207,7 +204,7 @@ struct CardFace: View {
     private var instruction: String {
         switch mode {
         case .encode: String(localized: "Dengarkan, lalu ketik katanya")
-        case .recognize: String(localized: "Apa artinya? Ketuk untuk lihat")
+        case .recognize: String(localized: "Pilih artinya")
         case .produce:
             card.article == nil
                 ? String(localized: "Tulis bahasa Jermannya")

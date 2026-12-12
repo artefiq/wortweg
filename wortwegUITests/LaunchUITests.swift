@@ -37,26 +37,28 @@ final class LaunchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
     }
 
-    /// Recognition cards still use Bisa / Lagi.
+    /// Recognition cards ask for the meaning out of four; the right one moves on by itself (0057).
     @MainActor
-    func testRecognizeCardUsesButtons() {
+    func testRecognizeCardAsksForTheMeaning() {
         let app = launch(["-forceMode", "recognize"])
-        let bisa = app.buttons["answer.bisa"]
-        XCTAssertTrue(bisa.waitForExistence(timeout: 5))
-        bisa.tap()
+        let right = app.buttons["choice.right"]
+        XCTAssertTrue(right.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.'")).count, 4)
+        right.tap()
         XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
     }
 }
 
 extension LaunchUITests {
-    /// Throwing a recognition card right answers Bisa.
+    /// A wrong meaning shows the right one, and the card comes back at the end of the sprint.
     @MainActor
-    func testSwipeRightAnswersBisa() {
+    func testWrongMeaningShowsAnswerAndRequeues() {
         let app = launch(["-forceMode", "recognize"])
-        let card = app.descendants(matching: .any)["run.card"]
-        XCTAssertTrue(card.waitForExistence(timeout: 5))
-        card.swipeRight(velocity: .fast)
-        XCTAssertTrue(app.staticTexts["2 / 12"].waitForExistence(timeout: 3))
+        let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.wrong.'")).firstMatch
+        XCTAssertTrue(wrong.waitForExistence(timeout: 5))
+        wrong.tap()
+        XCTAssertTrue(app.staticTexts["1 / 12"].exists, "stays on the card so the answer can be read")
+        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 4), "the card comes back at the end")
     }
 }
 
@@ -168,10 +170,10 @@ extension LaunchUITests {
         let fluency = app.buttons["home.fluency"]
         XCTAssertTrue(fluency.waitForExistence(timeout: 5))
         fluency.tap()
-        let bisa = app.buttons["answer.bisa"]
+        let right = app.buttons["choice.right"]
         for _ in 0..<5 {
-            XCTAssertTrue(bisa.waitForExistence(timeout: 3))
-            bisa.tap()
+            XCTAssertTrue(right.waitForExistence(timeout: 3))
+            right.tap()
         }
         let note = app.staticTexts["beat.note"]
         XCTAssertTrue(note.waitForExistence(timeout: 5))
@@ -243,13 +245,13 @@ extension LaunchUITests {
     /// Answers a whole recognition sprint and waits for the beat (0054).
     fileprivate func reachCardBeat() -> XCUIApplication {
         let app = launch(["-forceMode", "recognize"])
-        let bisa = app.buttons["answer.bisa"]
+        let right = app.buttons["choice.right"]
         let stop = app.buttons["beat.stop"]
         let pair = app.buttons["pair.0"]
         // Sound-pair cards come up in the queue too; either answer moves on.
         for _ in 0..<40 where !stop.exists {
-            if bisa.exists {
-                bisa.tap()
+            if right.exists {
+                right.tap()
             } else if pair.exists {
                 pair.tap()
             }
@@ -263,7 +265,7 @@ extension LaunchUITests {
     @MainActor
     func testCardBeatMovesOnByItself() {
         let app = reachCardBeat()
-        XCTAssertTrue(app.buttons["answer.bisa"].waitForExistence(timeout: 6), "the next sprint starts")
+        XCTAssertTrue(app.buttons["choice.right"].waitForExistence(timeout: 6), "the next sprint starts")
     }
 
     /// One touch anywhere on the beat stops the countdown; Berhenti then goes Home (0054).
@@ -273,7 +275,7 @@ extension LaunchUITests {
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
         Thread.sleep(forTimeInterval: 6)
         XCTAssertTrue(app.buttons["beat.stop"].exists, "the beat is still showing")
-        XCTAssertFalse(app.buttons["answer.bisa"].exists, "no new sprint started")
+        XCTAssertFalse(app.buttons["choice.right"].exists, "no new sprint started")
         app.buttons["beat.stop"].tap()
         XCTAssertTrue(app.buttons["home.los"].waitForExistence(timeout: 3))
     }

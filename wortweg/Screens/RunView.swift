@@ -29,7 +29,7 @@ enum RunKind: Equatable {
 }
 
 /// One sprint. Each card is answered in the mode its review phase calls for (0023):
-/// new cards are seen, heard and typed; 10-minute checks are revealed and answered Bisa / Lagi;
+/// new cards are seen, heard and typed; 10-minute checks ask for the meaning out of four (0057);
 /// day reviews show the Indonesian and you type the German.
 /// Colour stays calm while thinking; only milestones flood (docs/decisions/0020-direction-puls-fokus.md).
 struct RunView: View {
@@ -50,6 +50,9 @@ struct RunView: View {
     var onPaired: (PairQuestion, Bool) -> Void = { _, _ in }
     /// An output sentence marked below the pass line that the learner says is also right.
     var onAccepted: (StudyCard) -> Void = { _ in }
+    /// The four meanings offered on a recognition card (0057). Must give the same question for
+    /// the same card while it is up.
+    var choices: (StudyCard) -> MeaningChoice.Question = { MeaningChoice.Question(options: [$0.gloss], answer: 0) }
     /// Combo milestone reached; flood from this global point.
     let onMilestone: (CGPoint) -> Void
     /// Sprint over; celebrate from this global point.
@@ -62,16 +65,14 @@ struct RunView: View {
     @State private var shake: CGFloat = 0
     /// Counts right typed answers; each change glows the screen and pops the answer (0050).
     @State private var rightPulse = 0
-    @State private var bisaFrame: CGRect = .zero
-    @State private var lagiFrame: CGRect = .zero
+    /// Where each choice key sits, so the flood starts from the one tapped.
+    @State private var choiceFrames: [Int: CGRect] = [:]
     @State private var fieldFrame: CGRect = .zero
-    /// Recognise cards follow the finger; past the threshold a release answers (0024).
-    @State private var dragX: CGFloat = 0
 
     @State private var typed = ""
     @State private var check: AnswerCheck?
     @State private var dictation: Dictation.Result?
-    /// The word tapped on a minimal-pair item.
+    /// The option tapped on a minimal-pair or meaning-choice item.
     @State private var chosen: Int?
     /// The learner accepted their own output sentence.
     @State private var accepted = false
@@ -102,16 +103,11 @@ struct RunView: View {
             if let card, let cardMode {
                 CardFace(
                     card: card, mode: cardMode, revealed: revealed, check: check, hidesWord: hidesWord,
-                    combo: shownCombo, ghostBump: ghostBump, onReveal: { reveal(card) },
+                    combo: shownCombo, ghostBump: ghostBump,
                     onReplay: { speak(card, cardMode) }, dictation: dictation, speed: dictationSpeed,
                     pair: pair, chosen: chosen, accepted: accepted, onAccept: { acceptAnyway(card) }
                 )
                 .id("\(card.id)-\(sprint.index)")
-                .modifier(
-                    SwipeCard(
-                        dragX: $dragX, enabled: cardMode == .recognize && pending == nil,
-                        onSwipe: { direction, origin in swiped(card, direction, at: origin) })
-                )
                 .transition(.opacity)
             } else {
                 Spacer()
@@ -133,11 +129,14 @@ struct RunView: View {
                 } action: {
                     fieldFrame = $0
                 }
-            } else {
-                HStack(spacing: Spacing.s) {
-                    answerButton("Lagi", knewIt: false)
-                    answerButton("Bisa", knewIt: true)
+            } else if let card {
+                let question = choices(card)
+                VStack(spacing: Spacing.xs) {
+                    ForEach(question.options.indices, id: \.self) { index in
+                        choiceButton(card, question, index)
+                    }
                 }
+                .id("choices-\(sprint.index)")
             }
         }
         .padding(.horizontal, Spacing.s)
@@ -200,32 +199,46 @@ struct RunView: View {
         }
     }
 
-    private func answerButton(_ title: String, knewIt: Bool) -> some View {
-        Button {
-            // Kilat: a tap during the pause skips it, so the pace is the learner's, not the app's (0030).
-            if pending != nil, kind == .fluency { return advance() }
-            guard let card = sprint.current, pending == nil else { return }
-            let frame = knewIt ? bisaFrame : lagiFrame
-            if !revealed && !(kind == .fluency && knewIt) { reveal(card) }
-            grade(card, rating: knewIt ? .good : .again, from: CGPoint(x: frame.midX, y: frame.midY))
-            scheduleAdvance(after: knewIt ? (kind == .fluency ? .milliseconds(250) : nil) : .milliseconds(1100))
+    /// One meaning out of four (0057). Right moves on quickly; a miss shows the right one and the
+    /// whole card, and waits a little longer, or for a tap, so it can be read. Kilat skips the
+    /// reveal on a right answer to keep its pace (0030).
+    private func choiceButton(_ card: StudyCard, _ question: MeaningChoice.Question, _ index: Int) -> some View {
+        let answered = chosen != nil
+        let isAnswer = question.isCorrect(index)
+        let isChosen = chosen == index
+        return Button {
+            if pending != nil { return advance() }
+            guard chosen == nil else { return }
+            let correct = isAnswer
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { chosen = index }
+            if !(correct && kind == .fluency) { reveal(card) }
+            let frame = choiceFrames[index] ?? .zero
+            grade(card, rating: correct ? .good : .again, from: CGPoint(x: frame.midX, y: frame.midY))
+            scheduleAdvance(
+                after: correct ? (kind == .fluency ? .milliseconds(250) : .milliseconds(700)) : .milliseconds(2200))
         } label: {
-            Text(title)
-                .font(.displayBold(24))
-                .frame(maxWidth: .infinity, minHeight: 88)
+            Text(question.options[index])
+                .font(.displayBold(20))
+                .strikethrough(answered && isChosen && !isAnswer, color: ink)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+                .multilineTextAlignment(.leading)
+                .padding(.horizontal, Spacing.s)
+                .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
         }
         .buttonStyle(
-            knewIt
+            answered && isAnswer
                 ? KeyButtonStyle(face: ink, ink: ground, releaseClick: false)
                 : .secondary(ground: ground, ink: ink, releaseClick: false)
         )
-        .disabled(pending != nil && kind != .fluency)
+        .opacity(answered && !isAnswer && !isChosen ? 0.4 : 1)
         .onGeometryChange(for: CGRect.self) {
             $0.frame(in: .global)
         } action: { frame in
-            if knewIt { bisaFrame = frame } else { lagiFrame = frame }
+            choiceFrames[index] = frame
         }
-        .accessibilityIdentifier(knewIt ? "answer.bisa" : "answer.lagi")
+        // The identifier is not spoken by VoiceOver; UI tests use it to find the right answer.
+        .accessibilityIdentifier(isAnswer ? "choice.right" : "choice.wrong.\(index)")
     }
 
     /// Return or the Cek key: check the answer; on a second press, move on.
@@ -284,7 +297,7 @@ struct RunView: View {
         case .correct(let combo, _, let floods):
             let effort: Cheer.Effort =
                 switch mode {
-                case .recognize: .flicked
+                case .recognize: kind == .fluency ? .flicked : .picked
                 case .discriminate: .picked
                 case .encode, .produce, .dictate, .translate, .cloze: .typed
                 }
@@ -320,9 +333,6 @@ struct RunView: View {
     private func advance() {
         autoAdvance?.cancel()
         guard let next = pending else { return }
-        var still = Transaction()
-        still.disablesAnimations = true
-        withTransaction(still) { dragX = 0 }
         pending = nil
         frozenMode = nil
         revealed = false
@@ -353,7 +363,7 @@ struct RunView: View {
             let correct = question.isCorrect(index)
             withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chosen = index }
             onPaired(question, correct)
-            let frame = index == 0 ? lagiFrame : bisaFrame
+            let frame = choiceFrames[index] ?? .zero
             grade(card, rating: correct ? .good : .again, from: CGPoint(x: frame.midX, y: frame.midY), logs: false)
             if !correct { Speaker.shared.say(question.played) }
             scheduleAdvance(after: correct ? .milliseconds(1200) : .milliseconds(1600))
@@ -375,7 +385,7 @@ struct RunView: View {
         .onGeometryChange(for: CGRect.self) {
             $0.frame(in: .global)
         } action: { frame in
-            if index == 0 { lagiFrame = frame } else { bisaFrame = frame }
+            choiceFrames[index] = frame
         }
         .accessibilityIdentifier("pair.\(index)")
     }
@@ -393,22 +403,6 @@ struct RunView: View {
         Cheer.right(.typed, combo: next.combo)
         rightPulse += 1
         scheduleAdvance(after: nil)
-    }
-
-    /// A recognition card was thrown. Bisa flies off; Lagi on an unrevealed card springs back
-    /// open first, because the point of a miss is to see the answer.
-    private func swiped(_ card: StudyCard, _ direction: Swipe.Direction, at origin: CGPoint) {
-        guard pending == nil else { return }
-        if direction == .left && !revealed {
-            withAnimation(.spring(duration: 0.35, bounce: 0.3)) { dragX = 0 }
-            reveal(card)
-            grade(card, rating: .again, from: origin)
-            scheduleAdvance(after: .milliseconds(1100))
-            return
-        }
-        withAnimation(.easeIn(duration: 0.2)) { dragX = direction == .right ? 640 : -640 }
-        grade(card, rating: direction.rating, from: origin)
-        scheduleAdvance(after: .milliseconds(220))
     }
 
     /// Shows the meaning and example, and reads the German sentence aloud.

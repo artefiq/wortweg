@@ -221,16 +221,6 @@
         }
       }
     },
-    "Apa artinya? Ketuk untuk lihat": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What does it mean? Tap to see"
-          }
-        }
-      }
-    },
     "Arti kata tetap bahasa Indonesia.": {
       "localizations": {
         "en": {
@@ -377,16 +367,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speaking…"
-          }
-        }
-      }
-    },
-    "Bisa": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Got it"
           }
         }
       }
@@ -1087,6 +1067,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Map"
+          }
+        }
+      }
+    },
+    "Pilih artinya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick the meaning"
           }
         }
       }
