@@ -17,7 +17,7 @@ The rules every Wortweg screen is judged against. Written after the first style 
 |---|---|
 | **One idea per screen** | Each screen does one job; the home screen's job is to start learning |
 | **Fitts's law** | The thing you do most (start, answer, next) is the biggest target and sits within thumb reach in the bottom third |
-| **Hick's law** | At most two choices during a run (Bisa / Lagi). No menus mid-session |
+| **Hick's law** | At most four choices during a run (the meanings, [0057](decisions/0057-meaning-choice.md)). No menus mid-session |
 | **Doherty threshold** | Every touch gets a visible response within 100 ms; nothing waits more than 400 ms |
 | **Feedback, then forward** | Show right/wrong and the correct answer at once, then move on by itself |
 | **Peak-end rule** | The reward beat at the end of each sprint is the most polished moment, because it is what you remember |

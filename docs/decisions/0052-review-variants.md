@@ -2,6 +2,7 @@
 
 - **Status:** Accepted · 2026-12-09 (small first; tune after use)
 - **Changes:** [0023](0023-typed-answers.md)
+- **Changed by:** [0057](0057-meaning-choice.md) (the German side picks the meaning out of four), [0058](0058-hint-key.md) (gaps take hints)
 
 ## Context
 Every day review showed the same Indonesian gloss and asked for the German. A learner can get good at that one link, "kereta → der Zug", and still miss *Zug* in another sentence, or remember a sentence as a string of sounds without knowing what each word does.

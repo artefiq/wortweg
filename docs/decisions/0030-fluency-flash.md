@@ -2,6 +2,7 @@
 
 - **Status:** Accepted · 2026-12-08
 - **Builds:** [0006](0006-no-countdown-timers.md), [0024](0024-swipe-to-answer.md), [0025](0025-strand-time.md)
+- **Changed by:** [0057](0057-meaning-choice.md) (pick the meaning out of four instead of Bisa / Lagi)
 
 ## Context
 The fluency bar (20 min a day) had nothing to fill it. Fluency work in the plan is easy material, done fast: it trains speed of access, not new knowledge.

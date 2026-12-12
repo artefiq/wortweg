@@ -33,6 +33,14 @@ Every bug, wrong first fix and tooling trap goes here, with the fix in the same 
 - **Fix:** a765a4d, permission and model download happen when the screen opens; the callbacks are nonisolated and the tap is built outside the main actor.
 - **Rule:** closures handed to AVFoundation or Speech are not on the main actor. Ask for permissions before the gesture that needs them.
 
+## Product
+
+### Learning felt like failing every session (2026-12-13)
+- **What:** the learner was fed up: words did not stick, typed answers were wrong all the time, some cards did not say what to do, and the goal of Bisa / Lagi was unclear.
+- **Why:** each choice made sense alone, but together they made the first days steep. A word was seen once, checked by self-grading, and the next day had to be typed cold with its article, where a wrong article counted as forgetting the whole word. Up to 25 new words a day kept piling on top.
+- **Fix:** one instruction line per card ([0055](decisions/0055-instruction-on-every-card.md)), wrong article = Hard ([0056](decisions/0056-wrong-article-rates-hard.md)), pick the meaning instead of Bisa / Lagi ([0057](decisions/0057-meaning-choice.md)), a Petunjuk key ([0058](decisions/0058-hint-key.md)), and at most 8 words being learned instead of a daily rate ([0059](decisions/0059-learning-limit.md)).
+- **Rule:** judge a learning rule by the whole path of one word over its first three days, not by the step alone. Prefer checks the app makes over grades the learner gives.
+
 ## Content
 
 ### Clumsy example sentences (2026-12-09)

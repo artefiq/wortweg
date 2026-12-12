@@ -19,7 +19,7 @@
 | [0004](decisions/0004-home-screen.md) | Home: one LOS! button and four rings |
 | [0005](decisions/0005-answer-modes.md) | Produce German; no tiles or multiple choice |
 | [0006](decisions/0006-no-countdown-timers.md) | No countdown on learning cards |
-| [0007](decisions/0007-adaptive-new-cards.md) | Adaptive new cards per day (5–25) |
+| [0007](decisions/0007-adaptive-new-cards.md) | Adaptive new cards per day (5–25) · superseded by 0059 |
 | [0008](decisions/0008-input-strand-tracked-outside.md) | Input strand outside the app, tracked inside |
 | [0009](decisions/0009-bundled-a1-starter-deck.md) | Bundled A1 starter deck |
 | [0010](decisions/0010-ui-language-indonesian-first.md) | UI in Indonesian first |
@@ -36,7 +36,7 @@
 | [0021](decisions/0021-tactile-key-buttons.md) | Buttons are physical keys |
 | [0022](decisions/0022-fsrs-5-scheduler.md) | FSRS-5 scheduling with one 10-minute step |
 | [0023](decisions/0023-typed-answers.md) | Typed answers: modes, grading, feel |
-| [0024](decisions/0024-swipe-to-answer.md) | Swipe to answer recognition cards |
+| [0024](decisions/0024-swipe-to-answer.md) | Swipe to answer recognition cards · superseded by 0057 |
 | [0025](decisions/0025-strand-time.md) | Strand time: how the four bars on Home fill |
 | [0026](decisions/0026-dictation.md) | Dictation: one sentence at the end of each sprint |
 | [0027](decisions/0027-input-timer.md) | Input timer: watch outside, come back, keep a few sentences |
@@ -67,3 +67,8 @@
 | [0052](decisions/0052-review-variants.md) | Some day reviews are a gap or the German side |
 | [0053](decisions/0053-more-example-sentences.md) | Two more example sentences per word |
 | [0054](decisions/0054-beat-waits-after-practice.md) | The beat waits after a practice run |
+| [0055](decisions/0055-instruction-on-every-card.md) | One instruction line on every card |
+| [0056](decisions/0056-wrong-article-rates-hard.md) | A wrong article on a right noun rates Hard |
+| [0057](decisions/0057-meaning-choice.md) | Recognition cards ask for the meaning out of four |
+| [0058](decisions/0058-hint-key.md) | Petunjuk: a hint key on typed reviews |
+| [0059](decisions/0059-learning-limit.md) | New words wait for the words being learned |

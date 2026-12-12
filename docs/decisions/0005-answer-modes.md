@@ -1,6 +1,7 @@
 # 0005 · Answer modes: produce German, never pick it from tiles
 
 - **Status:** Accepted · 2026-12-07
+- **Changed by:** [0056](0056-wrong-article-rates-hard.md) (a wrong article on a right noun is Hard), [0057](0057-meaning-choice.md) (recognition picks the meaning out of four, no swipe)
 
 ## Context
 Duolingo's word tiles and multiple choice let you rebuild a sentence without really knowing it. Producing the language (typing, speaking) builds stronger memory than recognising it.

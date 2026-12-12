@@ -1,6 +1,6 @@
 # 0007 · Adaptive number of new cards per day
 
-- **Status:** Accepted · 2026-12-07
+- **Status:** Superseded by [0059](0059-learning-limit.md) · 2026-12-13 (accepted 2026-12-07)
 
 ## Context
 Every new card costs roughly ten reviews over the following month. Too many new cards leads to a review pile-up, the most common reason people quit Anki. Too few slows progress.

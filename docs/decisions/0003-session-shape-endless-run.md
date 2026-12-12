@@ -1,6 +1,7 @@
 # 0003 · A session is one endless run of short sprints
 
 - **Status:** Accepted · 2026-12-07
+- **Changed by:** [0054](0054-beat-waits-after-practice.md), [0059](0059-learning-limit.md) (new words wait for the words being learned; no pulling ahead)
 
 ## Context
 "Fast" for this app means **fast progress**: the most real learning per minute, every day. It does not mean short sessions. Duolingo's lesson path adds padding and lets the app, not the review schedule, decide what you study.

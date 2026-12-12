@@ -1,6 +1,6 @@
 # 0024 · Swipe to answer recognition cards
 
-- **Status:** Accepted · 2026-12-07
+- **Status:** Superseded by [0057](0057-meaning-choice.md) · 2026-12-13 (accepted 2026-12-07)
 - **Builds on:** [0005](0005-answer-modes.md) (recognition reviews are swiped), [0015](0015-native-feel-rules.md) rule 1 (everything follows the finger), [0023](0023-typed-answers.md) (which cards are recognition cards)
 
 ## Decision
