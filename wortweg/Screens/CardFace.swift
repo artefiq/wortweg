@@ -22,6 +22,8 @@ struct CardFace: View {
     /// Output mode: the learner accepted their own sentence, and how to say so (0029).
     var accepted = false
     var onAccept: () -> Void = {}
+    /// Produce and gap: the start of the answer, once Petunjuk has shown it (0058).
+    var hint: String? = nil
 
     @Environment(\.flood) private var flood
 
@@ -98,6 +100,19 @@ struct CardFace: View {
             Text(card.sentenceID)
                 .font(.label(20))
                 .opacity(0.7)
+            hintLine
+        }
+    }
+
+    @ViewBuilder private var hintLine: some View {
+        if let hint {
+            Label(hint, systemImage: "lightbulb.fill")
+                .font(.displayBold(28))
+                .foregroundStyle(wordColor)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(String(localized: "Petunjuk: \(hint)"))
+                .accessibilityIdentifier("card.hint")
+                .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .leading)))
         }
     }
 
@@ -127,6 +142,7 @@ struct CardFace: View {
             Text(card.sentenceID)
                 .font(.label(20))
                 .opacity(0.7)
+            hintLine
         }
     }
 

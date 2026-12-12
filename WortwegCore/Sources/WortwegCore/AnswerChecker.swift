@@ -43,6 +43,11 @@ public struct AnswerCheck: Sendable, Equatable {
     public let verdict: Verdict
     /// What should have been typed, e.g. "der Zug".
     public let expected: String
+
+    public init(verdict: Verdict, expected: String) {
+        self.verdict = verdict
+        self.expected = expected
+    }
 }
 
 /// Grades typed German: lenient on keyboard noise, strict on endings, and a wrong article on a

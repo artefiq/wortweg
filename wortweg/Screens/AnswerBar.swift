@@ -19,6 +19,10 @@ struct AnswerBar: View {
     let check: Feedback?
     let placeholder: String
     let onSubmit: () -> Void
+    /// The article colour a hint has shown, which tints the answer box (0058).
+    var hintColor: Article? = nil
+    /// Petunjuk: shows a little more of the answer each tap. Nil hides the key.
+    var onHint: (() -> Void)? = nil
 
     @Environment(\.flood) private var flood
 
@@ -66,6 +70,16 @@ struct AnswerBar: View {
                 .buttonStyle(KeyButtonStyle.secondary(ground: ground, ink: ink, radius: 12, depth: Spacing.xxs))
                 .accessibilityIdentifier("key.\(key)")
             }
+            if let onHint {
+                Button(action: onHint) {
+                    Label("Petunjuk", systemImage: "lightbulb.fill")
+                        .labelStyle(.iconOnly)
+                        .font(.system(size: 17, weight: .black))
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                }
+                .buttonStyle(KeyButtonStyle.secondary(ground: ground, ink: ink, radius: 12, depth: Spacing.xxs))
+                .accessibilityIdentifier("key.hint")
+            }
         }
     }
 
@@ -100,7 +114,13 @@ struct AnswerBar: View {
         }
         .padding(.horizontal, Spacing.s)
         .frame(maxWidth: .infinity, minHeight: 64)
-        .background(ground.mix(with: ink, by: 0.08), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .background(boxColor, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .animation(.easeOut(duration: 0.25), value: hintColor)
+    }
+
+    private var boxColor: Color {
+        guard let hintColor, flood == nil else { return ground.mix(with: ink, by: 0.08) }
+        return ground.mix(with: Palette.article(hintColor), by: 0.22)
     }
 
     static func feedback(for check: AnswerCheck) -> Feedback {

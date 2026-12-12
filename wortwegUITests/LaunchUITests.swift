@@ -280,3 +280,38 @@ extension LaunchUITests {
         XCTAssertTrue(app.buttons["home.los"].waitForExistence(timeout: 3))
     }
 }
+
+extension LaunchUITests {
+    /// Petunjuk shows the start of the word; right after a hint counts as Hard and waits (0058).
+    @MainActor
+    func testHintShowsStartAndRatesHard() {
+        let app = launch(["-forceMode", "produce"])
+        let hint = app.buttons["key.hint"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 5))
+        hint.tap()
+        let line = app.descendants(matching: .any)["card.hint"]
+        XCTAssertTrue(line.waitForExistence(timeout: 2))
+        XCTAssertTrue(line.label.contains("H…"), line.label)
+        app.textFields["answer.field"].typeText("Hallo\n")
+        let feedback = app.descendants(matching: .any)["answer.feedback"]
+        XCTAssertTrue(feedback.waitForExistence(timeout: 3))
+        XCTAssertTrue(feedback.label.contains("petunjuk"), feedback.label)
+        Thread.sleep(forTimeInterval: 1.2)
+        XCTAssertTrue(app.staticTexts["1 / 12"].exists, "a hinted answer waits for Return")
+    }
+
+    /// The last hint step gives the answer and counts as forgotten: the card comes back.
+    @MainActor
+    func testLastHintGivesTheAnswer() {
+        let app = launch(["-forceMode", "produce"])
+        let hint = app.buttons["key.hint"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 5))
+        hint.tap()
+        hint.tap()
+        let feedback = app.descendants(matching: .any)["answer.feedback"]
+        XCTAssertTrue(feedback.waitForExistence(timeout: 3))
+        XCTAssertTrue(feedback.label.contains("Jawabannya Hallo"), feedback.label)
+        app.buttons["answer.submit"].tap()
+        XCTAssertTrue(app.staticTexts["2 / 13"].waitForExistence(timeout: 3))
+    }
+}

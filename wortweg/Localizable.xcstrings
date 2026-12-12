@@ -321,6 +321,16 @@
         }
       }
     },
+    "Benar · pakai petunjuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right · with a hint"
+          }
+        }
+      }
+    },
     "Bentuk": {
       "localizations": {
         "en": {
@@ -1067,6 +1077,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Map"
+          }
+        }
+      }
+    },
+    "Petunjuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        }
+      }
+    },
+    "Petunjuk: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint: %@"
           }
         }
       }

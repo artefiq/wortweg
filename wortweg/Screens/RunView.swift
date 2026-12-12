@@ -77,6 +77,8 @@ struct RunView: View {
     /// The learner accepted their own output sentence.
     @State private var accepted = false
     @State private var hidesWord = false
+    /// Petunjuk taps on this card (0058).
+    @State private var hintsUsed = 0
     @FocusState private var fieldFocused: Bool
 
     /// The graded sprint, waiting to be shown. Non-nil between an answer and the next card.
@@ -105,7 +107,8 @@ struct RunView: View {
                     card: card, mode: cardMode, revealed: revealed, check: check, hidesWord: hidesWord,
                     combo: shownCombo, ghostBump: ghostBump,
                     onReplay: { speak(card, cardMode) }, dictation: dictation, speed: dictationSpeed,
-                    pair: pair, chosen: chosen, accepted: accepted, onAccept: { acceptAnyway(card) }
+                    pair: pair, chosen: chosen, accepted: accepted, onAccept: { acceptAnyway(card) },
+                    hint: check == nil ? hintText(card, cardMode) : nil
                 )
                 .id("\(card.id)-\(sprint.index)")
                 .transition(.opacity)
@@ -120,7 +123,9 @@ struct RunView: View {
             } else if let card, let cardMode, cardMode != .recognize {
                 AnswerBar(
                     text: $typed, focused: $fieldFocused, check: feedback,
-                    placeholder: placeholder(card, cardMode), onSubmit: submit
+                    placeholder: placeholder(card, cardMode), onSubmit: submit,
+                    hintColor: check == nil ? hintColor(card, cardMode) : nil,
+                    onHint: takesHints(cardMode) && check == nil ? { takeHint(card, cardMode) } : nil
                 )
                 .modifier(Shake(travel: shake))
                 .rightPop(rightPulse)
@@ -177,7 +182,52 @@ struct RunView: View {
             return AnswerBar.Feedback(
                 message: String(localized: "Diterima · jawabanmu juga benar"), isRight: true, strikesAnswer: false)
         }
+        if let check, hintsUsed > 0, check.verdict.isRight {
+            return AnswerBar.Feedback(message: String(localized: "Benar · pakai petunjuk"), isRight: true)
+        }
         return dictation.map(AnswerBar.feedback(for:)) ?? check.map(AnswerBar.feedback(for:))
+    }
+
+    // MARK: Hints (0058)
+
+    private func takesHints(_ mode: AnswerMode) -> Bool { mode == .produce || mode == .cloze }
+
+    private func hintSteps(_ card: StudyCard, _ mode: AnswerMode) -> [Hint.Step] {
+        Hint.steps(for: card, gap: mode == .cloze)
+    }
+
+    /// The colour step stays on once taken, under the later steps too.
+    private func hintColor(_ card: StudyCard, _ mode: AnswerMode) -> Article? {
+        guard takesHints(mode) else { return nil }
+        for step in hintSteps(card, mode).prefix(hintsUsed) {
+            if case .articleColor(let article) = step { return article }
+        }
+        return nil
+    }
+
+    private func hintText(_ card: StudyCard, _ mode: AnswerMode) -> String? {
+        guard takesHints(mode), hintsUsed > 0 else { return nil }
+        for step in hintSteps(card, mode).prefix(hintsUsed).reversed() {
+            if case .firstLetter(let start) = step { return start }
+        }
+        return nil
+    }
+
+    /// One more step. The last one gives the answer: the card is graded Again and waits for Return.
+    private func takeHint(_ card: StudyCard, _ mode: AnswerMode) {
+        guard pending == nil, check == nil else { return }
+        let steps = hintSteps(card, mode)
+        guard hintsUsed < steps.count else { return }
+        fieldFocused = true
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { hintsUsed += 1 }
+        Haptics.shared.correct()
+        guard hintsUsed == steps.count else { return }
+        let expected = mode == .cloze ? card.word : card.spokenHeadword
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+            check = AnswerCheck(verdict: .wrong(.other), expected: expected)
+        }
+        Speaker.shared.say(mode == .cloze ? card.sentenceDE : card.spokenHeadword)
+        grade(card, rating: .again, from: CGPoint(x: fieldFrame.midX, y: fieldFrame.midY))
     }
 
     /// The word, or for a dictation the whole sentence at the ladder's speed, or the pair's word.
@@ -254,9 +304,11 @@ struct RunView: View {
             hidesWord = false
         }
         Speaker.shared.say(isGap ? card.sentenceDE : card.spokenHeadword)
-        grade(card, rating: result.verdict.rating, from: CGPoint(x: fieldFrame.midX, y: fieldFrame.midY))
+        let rating = Hint.rating(
+            result.verdict.rating, used: hintsUsed, steps: hintSteps(card, currentMode(card)).count)
+        grade(card, rating: rating, from: CGPoint(x: fieldFrame.midX, y: fieldFrame.midY))
         // Clean answers move on by themselves; anything flagged waits for Return so it can be read.
-        if result.verdict.rating == .good { scheduleAdvance(after: nil) }
+        if rating == .good { scheduleAdvance(after: nil) }
     }
 
     /// Marks a dictation or an output sentence word by word. 90% or better counts as known;
@@ -342,6 +394,7 @@ struct RunView: View {
         accepted = false
         typed = ""
         hidesWord = false
+        hintsUsed = 0
         if next.isFinished {
             fieldFocused = false
             Haptics.shared.celebrate()
