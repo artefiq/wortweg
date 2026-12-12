@@ -221,6 +221,16 @@
         }
       }
     },
+    "Apa artinya? Ketuk untuk lihat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What does it mean? Tap to see"
+          }
+        }
+      }
+    },
     "Arti kata tetap bahasa Indonesia.": {
       "localizations": {
         "en": {
@@ -441,12 +451,22 @@
         }
       }
     },
-    "Dengarkan, lalu tulis kalimatnya.": {
+    "Dengarkan, lalu ketik katanya": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listen, then write the sentence."
+            "value": "Listen, then type the word"
+          }
+        }
+      }
+    },
+    "Dengarkan, lalu tulis kalimatnya · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen, then write the sentence · %@"
           }
         }
       }
@@ -477,16 +497,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dictation average"
-          }
-        }
-      }
-    },
-    "Diktat · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dictation · %@"
           }
         }
       }
@@ -581,12 +591,12 @@
         }
       }
     },
-    "Isi yang kosong": {
+    "Isi kata yang hilang": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fill the gap"
+            "value": "Fill in the missing word"
           }
         }
       }
@@ -657,6 +667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Which one did you hear?"
+          }
+        }
+      }
+    },
+    "Kamu dengar yang mana? · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which one did you hear? · %@"
           }
         }
       }
@@ -747,16 +767,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type your answer"
-          }
-        }
-      }
-    },
-    "Ketuk untuk arti · geser untuk jawab": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap for the meaning · swipe to answer"
           }
         }
       }
@@ -1027,16 +1037,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Output"
-          }
-        }
-      }
-    },
-    "Pasangan bunyi · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sound pair · %@"
           }
         }
       }
@@ -1341,6 +1341,26 @@
         }
       }
     },
+    "Tulis bahasa Jermannya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write it in German"
+          }
+        }
+      }
+    },
+    "Tulis bahasa Jermannya, pakai der/die/das": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write it in German, with der/die/das"
+          }
+        }
+      }
+    },
     "Tulis bebas": {
       "localizations": {
         "en": {
@@ -1351,12 +1371,12 @@
         }
       }
     },
-    "Tulis dalam bahasa Jerman": {
+    "Tulis kalimat ini dalam bahasa Jerman": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Write in German"
+            "value": "Write this sentence in German"
           }
         }
       }

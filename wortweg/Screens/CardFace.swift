@@ -42,6 +42,10 @@ struct CardFace: View {
                 .accessibilityHidden(true)
             GeometryReader { geo in
                 VStack(alignment: .leading, spacing: Spacing.s) {
+                    Text(instruction)
+                        .font(.label(15))
+                        .opacity(0.7)
+                        .accessibilityIdentifier("card.instruction")
                     switch mode {
                     case .recognize: recognize(width: geo.size.width)
                     case .encode: encode(width: geo.size.width)
@@ -70,10 +74,6 @@ struct CardFace: View {
             .foregroundStyle(wordColor)
         meaning(gloss: 28).opacity(revealed ? 1 : 0).offset(y: revealed ? 0 : Spacing.s)
             .accessibilityHidden(!revealed)
-        Text("Ketuk untuk arti · geser untuk jawab")
-            .font(.label(15))
-            .opacity(revealed ? 0 : 0.7)
-            .accessibilityAddTraits(.isButton)
     }
 
     @ViewBuilder private func encode(width: CGFloat) -> some View {
@@ -94,9 +94,6 @@ struct CardFace: View {
                 .foregroundStyle(wordColor)
             meaning(gloss: 22)
         } else {
-            Text("Tulis dalam bahasa Jerman")
-                .font(.label(15))
-                .opacity(0.7)
             Text(card.gloss)
                 .font(.display(44))
                 .lineLimit(3)
@@ -110,9 +107,6 @@ struct CardFace: View {
     /// A day review as a gap in the card's own sentence (0052). After checking, the whole
     /// sentence shows with the word in its article colour, and the meaning below.
     @ViewBuilder private func cloze() -> some View {
-        Text("Isi yang kosong")
-            .font(.label(15))
-            .opacity(0.7)
         if check != nil {
             Text(card.sentenceDE)
                 .font(.display(36))
@@ -140,9 +134,6 @@ struct CardFace: View {
     }
 
     @ViewBuilder private func dictate() -> some View {
-        Text("Diktat · \(speed.label)")
-            .font(.label(15))
-            .opacity(0.7)
         if let dictation {
             DictationMarks(result: dictation)
             if !card.sentenceID.isEmpty {
@@ -152,18 +143,12 @@ struct CardFace: View {
         } else {
             Spacer()
             replayKey(size: 88)
-            Text("Dengarkan, lalu tulis kalimatnya.")
-                .font(.label(17))
-                .opacity(0.7)
             Spacer()
         }
     }
 
     @ViewBuilder private func discriminate() -> some View {
         if let pair {
-            Text("Pasangan bunyi · \(pair.pair.contrast)")
-                .font(.label(15))
-                .opacity(0.7)
             Spacer()
             if let chosen {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -182,18 +167,12 @@ struct CardFace: View {
                 replayKey(size: 44)
             } else {
                 replayKey(size: 88)
-                Text("Kamu dengar yang mana?")
-                    .font(.label(17))
-                    .opacity(0.7)
             }
             Spacer()
         }
     }
 
     @ViewBuilder private func translate() -> some View {
-        Text("Tulis dalam bahasa Jerman")
-            .font(.label(15))
-            .opacity(0.7)
         Text(card.sentenceID)
             .font(.display(dictation == nil ? 40 : 24))
             .kerning(-1)
@@ -222,6 +201,25 @@ struct CardFace: View {
     }
 
     // MARK: Parts
+
+    /// What to do on this card, always in the same words for the same kind of card, at the top,
+    /// so a glance says what is asked (0055).
+    private var instruction: String {
+        switch mode {
+        case .encode: String(localized: "Dengarkan, lalu ketik katanya")
+        case .recognize: String(localized: "Apa artinya? Ketuk untuk lihat")
+        case .produce:
+            card.article == nil
+                ? String(localized: "Tulis bahasa Jermannya")
+                : String(localized: "Tulis bahasa Jermannya, pakai der/die/das")
+        case .cloze: String(localized: "Isi kata yang hilang")
+        case .dictate: String(localized: "Dengarkan, lalu tulis kalimatnya · \(speed.label)")
+        case .discriminate:
+            pair.map { String(localized: "Kamu dengar yang mana? · \($0.pair.contrast)") }
+                ?? String(localized: "Kamu dengar yang mana?")
+        case .translate: String(localized: "Tulis kalimat ini dalam bahasa Jerman")
+        }
+    }
 
     private func replayKey(size: CGFloat) -> some View {
         Button(action: onReplay) {
