@@ -373,7 +373,7 @@ struct RunView: View {
                 }
             if floods {
                 Haptics.shared.combo(combo)
-                if effort != .flicked { Sounds.shared.play(.right(step: combo - 1)) }
+                Sounds.shared.play(effort == .flicked ? .tick : .right(step: combo - 1))
                 onMilestone(origin)
             } else {
                 Cheer.right(effort, combo: combo)
@@ -381,6 +381,7 @@ struct RunView: View {
             }
         case .again:
             Haptics.shared.wrong()
+            Sounds.shared.play(.miss)
             withAnimation(reduceMotion ? nil : .linear(duration: 0.4)) { shake += 1 }
         }
         shownCombo = next.combo

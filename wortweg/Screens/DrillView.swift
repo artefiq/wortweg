@@ -240,6 +240,7 @@ struct DrillView: View {
         } else {
             combo = 0
             Haptics.shared.wrong()
+            Sounds.shared.play(.miss)
             withAnimation(.linear(duration: 0.4)) { shake += 1 }
         }
     }

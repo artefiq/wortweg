@@ -35,3 +35,11 @@ The reward grows with the effort the answer took (`Cheer.right`):
 | Three sound sets to choose from | The learner asked for one that fits the design |
 | Mascot reaction | More to draw; the glow and pop say it already |
 | A sound for wrong answers | Mistakes stay quiet: a soft thud is enough |
+
+## Changed 2026-12-13: Kilat knocks, misses get a soft sound
+The learner found Kilat silent: a right pick only vibrated, and a wrong one made no sound. "Flicked" was meant for Bisa / Lagi swipes, and those are gone ([0057](0057-meaning-choice.md)).
+- **A right Kilat pick** now plays the same short knock as any other picked answer, without the glow.
+- **A wrong answer** (cards, Kilat, drills) plays `miss`: two low, soft knocks stepping down (330 → 247 Hz), quieter than a right one.
+- Both are switched off by **Suara efek**.
+
+This replaces "A sound for wrong answers" in the table of dropped alternatives.

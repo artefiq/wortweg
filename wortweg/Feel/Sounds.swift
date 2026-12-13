@@ -17,6 +17,8 @@ final class Sounds {
         case right(step: Int)
         /// A tapped choice was right: one short wooden knock.
         case tick
+        /// A wrong answer: a soft, low knock stepping down. Quieter than a right one.
+        case miss
     }
 
     private let engine = AVAudioEngine()
@@ -75,6 +77,8 @@ final class Sounds {
                 [(0, 784 * pow(2, Double(step) / 12), 0.22), (0.075, 1_175 * pow(2, Double(step) / 12), 0.3)]
             case .tick:
                 [(0, 1_046, 0.12)]
+            case .miss:
+                [(0, 330, 0.16), (0.09, 247, 0.22)]
             }
         let duration = notes.map { $0.start + $0.length }.max() ?? 0
         let frames = AVAudioFrameCount(duration * format.sampleRate)
@@ -84,7 +88,9 @@ final class Sounds {
         buffer.frameLength = frames
         for index in 0..<Int(frames) { samples[index] = 0 }
         for note in notes {
-            Self.strike(into: samples, frames: Int(frames), rate: format.sampleRate, note: note)
+            Self.strike(
+                into: samples, frames: Int(frames), rate: format.sampleRate, note: note,
+                level: cue == .miss ? 0.16 : 0.22)
         }
         buffers[cue] = buffer
         return buffer
@@ -95,7 +101,7 @@ final class Sounds {
     /// clicking; the exponential decay is what makes it sound struck rather than beeped.
     private static func strike(
         into samples: UnsafeMutablePointer<Float>, frames: Int, rate: Double,
-        note: (start: Double, frequency: Double, length: Double)
+        note: (start: Double, frequency: Double, length: Double), level: Double
     ) {
         let partials: [(ratio: Double, level: Double, decay: Double)] = [
             (1, 1, 0.075), (3.93, 0.35, 0.025), (9.2, 0.12, 0.01),
@@ -111,7 +117,7 @@ final class Sounds {
                 value +=
                     partial.level * exp(-time / partial.decay) * sin(2 * .pi * note.frequency * partial.ratio * time)
             }
-            samples[first + offset] += Float(0.22 * attack * value)
+            samples[first + offset] += Float(level * attack * value)
         }
     }
 }

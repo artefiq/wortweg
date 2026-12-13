@@ -10,7 +10,7 @@ enum Cheer {
         case typed
         /// One tap out of a choice: minimal pairs and meaning choices (0057). Medium.
         case picked
-        /// Kilat, where speed is the point. Light.
+        /// Kilat, where speed is the point. Light: a tap and the short knock, no glow.
         case flicked
     }
 
@@ -20,11 +20,9 @@ enum Cheer {
         case .typed:
             Haptics.shared.right()
             Sounds.shared.play(.right(step: combo - 1))
-        case .picked:
+        case .picked, .flicked:
             Haptics.shared.correct()
             Sounds.shared.play(.tick)
-        case .flicked:
-            Haptics.shared.correct()
         }
     }
 
