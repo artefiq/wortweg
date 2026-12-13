@@ -39,4 +39,4 @@ Moving on by itself (700 ms after a right pick, 2.2 s after a wrong one) cut the
 - The card shows the meaning and the example sentence.
 - A Lanjut key moves on.
 
-Kilat keeps moving on by itself, because pace is its point (0030).
+Kilat keeps moving on by itself, because pace is its point (0030). It also keeps all four options where they were, the others dimmed, because at that speed options that vanish or move feel like a jump.

@@ -141,8 +141,9 @@ struct RunView: View {
                 let question = answeredQuestion ?? choices(card)
                 VStack(spacing: Spacing.xs) {
                     // Once answered, only the right one and a wrong pick stay, then Lanjut (0057).
+                    // Kilat keeps all four in place: it moves on by itself, so nothing should jump.
                     ForEach(question.options.indices, id: \.self) { index in
-                        if chosen == nil || question.isCorrect(index) || chosen == index {
+                        if chosen == nil || kind == .fluency || question.isCorrect(index) || chosen == index {
                             choiceButton(card, question, index)
                                 .transition(.opacity)
                         }
@@ -299,6 +300,7 @@ struct RunView: View {
                 ? KeyButtonStyle(face: ink, ink: ground, releaseClick: false)
                 : .secondary(ground: ground, ink: ink, releaseClick: false)
         )
+        .opacity(answered && kind == .fluency && !isAnswer && !isChosen ? 0.4 : 1)
         .disabled(answered && kind != .fluency)
         .onGeometryChange(for: CGRect.self) {
             $0.frame(in: .global)
