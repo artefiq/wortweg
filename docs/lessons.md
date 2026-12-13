@@ -10,6 +10,12 @@ Every bug, wrong first fix and tooling trap goes here, with the fix in the same 
 - **Fix:** `RunView` keeps the question as it was when tapped (`answeredQuestion`) until the next card. The UI test now checks the labels before and after the tap.
 - **Rule:** anything a view derives from the store must be frozen before the action that writes to the store. Check what a tap leaves on screen, not only where it leads.
 
+### Meaning options came back in the same order (2026-12-13)
+- **What:** a word that came round again showed its four options in exactly the same places, so the position of the right answer could be remembered instead of its meaning.
+- **Why:** the shuffle was seeded by card id and review count only. That was stable on purpose, so redraws would not reshuffle, but it was also stable across turns and launches.
+- **Fix:** the seed also takes a per-launch salt and the card's place in the sprint.
+- **Rule:** a seed for "stable while shown" must change every time the thing is shown again. Seed by the showing, not only by the item.
+
 ### The meaning choice moved on before the voice finished (2026-12-13)
 - **What:** after a pick, the next card came up while the word was still being spoken, and there was no time to read the example.
 - **Why:** the auto-advance timers (700 ms / 2.2 s) were set by feel, not by how long speech and reading take.

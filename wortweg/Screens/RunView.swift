@@ -52,7 +52,9 @@ struct RunView: View {
     var onAccepted: (StudyCard) -> Void = { _ in }
     /// The four meanings offered on a recognition card (0057). Must give the same question for
     /// the same card while it is up.
-    var choices: (StudyCard) -> MeaningChoice.Question = { MeaningChoice.Question(options: [$0.gloss], answer: 0) }
+    var choices: (StudyCard, Int) -> MeaningChoice.Question = { card, _ in
+        MeaningChoice.Question(options: [card.gloss], answer: 0)
+    }
     /// Combo milestone reached; flood from this global point.
     let onMilestone: (CGPoint) -> Void
     /// Sprint over; celebrate from this global point.
@@ -138,7 +140,7 @@ struct RunView: View {
                     fieldFrame = $0
                 }
             } else if let card {
-                let question = answeredQuestion ?? choices(card)
+                let question = answeredQuestion ?? choices(card, sprint.index)
                 VStack(spacing: Spacing.xs) {
                     // Once answered, only the right one and a wrong pick stay, then Lanjut (0057).
                     // Kilat keeps all four in place: it moves on by itself, so nothing should jump.

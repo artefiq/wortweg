@@ -137,7 +137,7 @@ struct RootView: View {
                 pair: store.pairQuestion,
                 onPaired: { question, correct in store.recordPair(question, correct: correct) },
                 onAccepted: { card in store.recordOutput(card, score: 1) },
-                choices: store.meaningQuestion(for:),
+                choices: store.meaningQuestion(for:turn:),
                 onMilestone: { origin in floodNow(at: origin, hold: .milliseconds(700)) },
                 onFinished: { origin in
                     floodNow(at: origin, hold: nil)

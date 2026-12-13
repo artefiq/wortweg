@@ -43,3 +43,6 @@ Kilat keeps moving on by itself, because pace is its point (0030). It also keeps
 
 ## Changed 2026-12-13: green and red
 After a pick, the right option turns green (the flood green, `Palette.right`). A wrong pick turns red (`Palette.wrong`) and stays struck through, so it reads without colour too. This applies everywhere one option is picked: meaning choices on cards and in Kilat, and minimal pairs.
+
+## Changed 2026-12-13: a fresh order every time
+The order was seeded by the card and its review count only, so a card came back laid out exactly the same: after a miss, and after relaunching the app. The learner noticed and could have learned positions. The seed now also mixes in a per-launch salt and the card's place in the sprint. The order stays put while a card is up (the view freezes it on the tap), and is new each time the card comes round.
