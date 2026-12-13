@@ -10,6 +10,12 @@ Every bug, wrong first fix and tooling trap goes here, with the fix in the same 
 - **Fix:** `RunView` keeps the question as it was when tapped (`answeredQuestion`) until the next card. The UI test now checks the labels before and after the tap.
 - **Rule:** anything a view derives from the store must be frozen before the action that writes to the store. Check what a tap leaves on screen, not only where it leads.
 
+### The meaning choice moved on before the voice finished (2026-12-13)
+- **What:** after a pick, the next card came up while the word was still being spoken, and there was no time to read the example.
+- **Why:** the auto-advance timers (700 ms / 2.2 s) were set by feel, not by how long speech and reading take.
+- **Fix:** after a pick only the right option (and a wrong pick) stays, and a Lanjut key moves on. Only Kilat still moves on by itself.
+- **Rule:** never auto-advance off a screen that is still speaking or that shows something new to read. Let the learner say when.
+
 ### A tap on LOS was lost in a full UI-test run (2026-12-13)
 - **What:** `testCardBeatMovesOnByItself` failed once in a full run: after 60 s the app was still on Home with 0 minutes studied. Alone, it passed six times in a row.
 - **Why (most likely):** Home was wrapped in a `TimelineView` that rebuilt all of it every 5 s, so the countdown stayed fresh. A tap landing during a rebuild was dropped.

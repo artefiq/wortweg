@@ -37,14 +37,23 @@ final class LaunchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 3))
     }
 
-    /// Recognition cards ask for the meaning out of four; the right one moves on by itself (0057).
+    /// Recognition cards ask for the meaning out of four. A right pick leaves only that one, and
+    /// waits for Lanjut, so the voice can finish (0057).
     @MainActor
     func testRecognizeCardAsksForTheMeaning() {
         let app = launch(["-forceMode", "recognize"])
         let right = app.buttons["choice.right"]
         XCTAssertTrue(right.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.'")).count, 4)
+        let options = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH 'choice.wrong.' OR identifier == 'choice.right'"))
+        XCTAssertEqual(options.count, 4)
         right.tap()
+        let next = app.buttons["choice.next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 3))
+        XCTAssertEqual(options.count, 1, "only the right one stays")
+        sleep(2)
+        XCTAssertTrue(app.staticTexts["1 / 9"].exists, "waits for Lanjut")
+        next.tap()
         XCTAssertTrue(app.staticTexts["2 / 9"].waitForExistence(timeout: 3))
     }
 }
@@ -57,14 +66,20 @@ extension LaunchUITests {
         let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.wrong.'")).firstMatch
         XCTAssertTrue(wrong.waitForExistence(timeout: 5))
         let tapped = wrong.label
-        let options = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'choice.'"))
-        let before = (0..<options.count).map { options.element(boundBy: $0).label }
+        let rightLabel = app.buttons["choice.right"].label
         wrong.tap()
-        // Saving the answer must not reshuffle the options under the finger.
-        XCTAssertEqual((0..<options.count).map { options.element(boundBy: $0).label }, before)
+        let next = app.buttons["choice.next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 3))
+        // The wrong pick and the right one stay, unshuffled, so both can be read.
+        let options = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH 'choice.wrong.' OR identifier == 'choice.right'"))
+        XCTAssertEqual(options.count, 2)
+        XCTAssertEqual(app.buttons["choice.right"].label, rightLabel)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@", tapped)).firstMatch.exists)
-        XCTAssertTrue(app.staticTexts["1 / 9"].exists, "stays on the card so the answer can be read")
-        XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 4), "the card comes back at the end")
+        sleep(3)
+        XCTAssertTrue(app.staticTexts["1 / 9"].exists, "stays on the card until Lanjut")
+        next.tap()
+        XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 3), "the card comes back at the end")
     }
 }
 
@@ -254,9 +269,12 @@ extension LaunchUITests {
         let right = app.buttons["choice.right"]
         let stop = app.buttons["beat.stop"]
         let pair = app.buttons["pair.0"]
+        let next = app.buttons["choice.next"]
         // Sound-pair cards come up in the queue too; either answer moves on.
         for _ in 0..<40 where !stop.exists {
-            if right.exists {
+            if next.exists {
+                next.tap()
+            } else if right.exists {
                 right.tap()
             } else if pair.exists {
                 pair.tap()

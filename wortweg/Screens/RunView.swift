@@ -140,8 +140,21 @@ struct RunView: View {
             } else if let card {
                 let question = answeredQuestion ?? choices(card)
                 VStack(spacing: Spacing.xs) {
+                    // Once answered, only the right one and a wrong pick stay, then Lanjut (0057).
                     ForEach(question.options.indices, id: \.self) { index in
-                        choiceButton(card, question, index)
+                        if chosen == nil || question.isCorrect(index) || chosen == index {
+                            choiceButton(card, question, index)
+                                .transition(.opacity)
+                        }
+                    }
+                    if chosen != nil, kind != .fluency {
+                        Button(action: advance) {
+                            Text("Lanjut").font(.display(24)).frame(maxWidth: .infinity, minHeight: 64)
+                        }
+                        .buttonStyle(KeyButtonStyle(face: ink, ink: ground))
+                        .padding(.top, Spacing.xs)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .accessibilityIdentifier("choice.next")
                     }
                 }
                 .id("choices-\(sprint.index)")
@@ -253,24 +266,24 @@ struct RunView: View {
         }
     }
 
-    /// One meaning out of four (0057). Right moves on quickly; a miss shows the right one and the
-    /// whole card, and waits a little longer, or for a tap, so it can be read. Kilat skips the
-    /// reveal on a right answer to keep its pace (0030).
+    /// One meaning out of four (0057). After the tap the right one (and a wrong pick) stays with
+    /// the whole card, and the learner moves on with Lanjut, once they have heard and read it.
+    /// Kilat keeps its pace (0030): it skips the reveal on a right answer and moves on by itself.
     private func choiceButton(_ card: StudyCard, _ question: MeaningChoice.Question, _ index: Int) -> some View {
         let answered = chosen != nil
         let isAnswer = question.isCorrect(index)
         let isChosen = chosen == index
         return Button {
-            if pending != nil { return advance() }
+            // Kilat: a tap during the pause after a miss moves on at once.
+            if pending != nil, kind == .fluency { return advance() }
             guard chosen == nil else { return }
             let correct = isAnswer
             answeredQuestion = question
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { chosen = index }
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { chosen = index }
             if !(correct && kind == .fluency) { reveal(card) }
             let frame = choiceFrames[index] ?? .zero
             grade(card, rating: correct ? .good : .again, from: CGPoint(x: frame.midX, y: frame.midY))
-            scheduleAdvance(
-                after: correct ? (kind == .fluency ? .milliseconds(250) : .milliseconds(700)) : .milliseconds(2200))
+            if kind == .fluency { scheduleAdvance(after: correct ? .milliseconds(250) : .milliseconds(2200)) }
         } label: {
             Text(question.options[index])
                 .font(.displayBold(20))
@@ -286,7 +299,7 @@ struct RunView: View {
                 ? KeyButtonStyle(face: ink, ink: ground, releaseClick: false)
                 : .secondary(ground: ground, ink: ink, releaseClick: false)
         )
-        .opacity(answered && !isAnswer && !isChosen ? 0.4 : 1)
+        .disabled(answered && kind != .fluency)
         .onGeometryChange(for: CGRect.self) {
             $0.frame(in: .global)
         } action: { frame in

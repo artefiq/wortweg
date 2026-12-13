@@ -32,3 +32,11 @@ Picking from four is weaker practice than recall. That is acceptable here becaus
 | Type the German at the 10-minute check | Doubles the cost of each new word on day 1 ([0023](0023-typed-answers.md)) |
 | Random distractors | Easy to win by elimination |
 | Keep the swipe for right/wrong | Four options do not map onto two directions |
+
+## Changed 2026-12-13: wait for Lanjut
+Moving on by itself (700 ms after a right pick, 2.2 s after a wrong one) cut the voice off before it finished, and left too little time to read the example. Now, after the tap:
+- Only the right option stays, plus the wrong pick if there was one, struck through.
+- The card shows the meaning and the example sentence.
+- A Lanjut key moves on.
+
+Kilat keeps moving on by itself, because pace is its point (0030).
