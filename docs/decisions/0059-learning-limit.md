@@ -12,7 +12,7 @@
 - A new word comes in only when one of those goes on to day reviews.
 - Due reviews are never limited.
 - **No pulling ahead.** A word waiting in its 10-minute step is not shown early, even when nothing else is left.
-- When everything left is waiting, Home says **"Kurze Pause."** and "Kata lagi diendapkan · balik *N* menit lagi", LOS is off, and the other keys (unit, Kalimat, Kilat, Tonton) stay open. Home redraws every 5 s, so LOS comes back when the words are due.
+- When everything left is waiting, Home says **"Kurze Pause."** and "Kata lagi diendapkan · balik *N* menit lagi", LOS is off, and the other keys (unit, Kalimat, Kilat, Tonton) stay open. Home rebuilds once when the first word is due, so LOS comes back by itself; only the countdown line ticks (every 15 s), because redrawing all of Home on a timer once swallowed a tap on LOS.
 - Gone with 0007: `NewCardRate`, the "+5 kata baru" key, "Kata baru dikurangi dulu…", and the `-homeState` debug flag. The widget counts 8 new words for a later day.
 
 ## Why

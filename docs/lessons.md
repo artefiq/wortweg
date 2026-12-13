@@ -10,6 +10,12 @@ Every bug, wrong first fix and tooling trap goes here, with the fix in the same 
 - **Fix:** `RunView` keeps the question as it was when tapped (`answeredQuestion`) until the next card. The UI test now checks the labels before and after the tap.
 - **Rule:** anything a view derives from the store must be frozen before the action that writes to the store. Check what a tap leaves on screen, not only where it leads.
 
+### A tap on LOS was lost in a full UI-test run (2026-12-13)
+- **What:** `testCardBeatMovesOnByItself` failed once in a full run: after 60 s the app was still on Home with 0 minutes studied. Alone, it passed six times in a row.
+- **Why (most likely):** Home was wrapped in a `TimelineView` that rebuilt all of it every 5 s, so the countdown stayed fresh. A tap landing during a rebuild was dropped.
+- **Fix:** only the countdown line ticks; Home rebuilds once, when the first waiting word comes due (`homeTick` in `RootView`). Two full runs passed afterwards.
+- **Rule:** never redraw a whole screen on a timer to refresh one number. Put the timer around that number. Run the full UI suite at least twice before calling a timing change done.
+
 ### "Benar · pakai petunjuk" hid the article note (2026-12-13)
 - **What:** after a hint, a wrong article showed the hint message instead of "artikelnya der Mann".
 - **Fix:** the hint message only replaces a clean answer's note; flagged answers keep their own.

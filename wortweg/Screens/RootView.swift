@@ -15,6 +15,8 @@ struct RootView: View {
     @State private var beatNote: String?
     @State private var beatRecord = false
     @State private var showsSettings = false
+    /// Bumped when words settling in their step come due, so Home rebuilds its queue.
+    @State private var homeTick = 0
     @State private var showsJourney = false
     /// The next unit, or one of its practices, opened from Home (0051).
     @State private var unitRoute: UnitRoute?
@@ -93,10 +95,17 @@ struct RootView: View {
     @ViewBuilder private var content: some View {
         switch screen {
         case .home:
-            // Redrawn every few seconds, so words settling in their step unlock LOS when due (0059).
-            TimelineView(.periodic(from: .now, by: 5)) { context in
-                home(queue: store.queue(at: context.date), now: context.date)
-            }
+            let _ = homeTick
+            let queue = store.queue()
+            home(queue: queue)
+                // Words settling in their step unlock LOS when due (0059): redraw once, then.
+                // Not a periodic redraw of all of Home, which can swallow a tap on LOS.
+                .task(id: queue.nextLearningDue) {
+                    guard queue.isSettling, let due = queue.nextLearningDue else { return }
+                    try? await Task.sleep(for: .seconds(max(due.timeIntervalSinceNow, 0) + 0.5))
+                    guard !Task.isCancelled else { return }
+                    homeTick += 1
+                }
         case .run:
             RunView(
                 sprint: $sprint,
@@ -186,9 +195,9 @@ struct RootView: View {
         }
     }
 
-    private func home(queue: RunQueue, now: Date) -> some View {
+    private func home(queue: RunQueue) -> some View {
         HomeView(
-            queue: queue, time: store.strandTime(), now: now,
+            queue: queue, time: store.strandTime(),
             input: store.strandTime().fraction(.input) < 1 ? store.assignment.title : nil,
             onInput: { go(.input) },
             practice: practiceKeys,

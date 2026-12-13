@@ -19,8 +19,6 @@ struct HomeView: View {
     let queue: RunQueue
     /// Today's minutes per strand.
     var time = StrandTime()
-    /// The moment `queue` was built for, to count down to words settling in their step (0059).
-    var now = Date.now
     /// Today's input assignment while the input bar is not full yet (0027).
     var input: String? = nil
     var onInput: () -> Void = {}
@@ -74,10 +72,13 @@ struct HomeView: View {
                 Mascot(mood: canStart ? .idle : .sleepy, size: 56)
                     .padding(.bottom, Spacing.xs)
             }
-            Text(caption)
-                .font(.label(17))
-                .padding(.top, Spacing.s)
-                .accessibilityIdentifier("home.caption")
+            // Only the countdown ticks; the rest of Home stays still so taps are never lost.
+            TimelineView(.periodic(from: .now, by: 15)) { context in
+                Text(caption(at: context.date))
+                    .font(.label(17))
+                    .padding(.top, Spacing.s)
+                    .accessibilityIdentifier("home.caption")
+            }
             Spacer(minLength: Spacing.m)
             if let input {
                 Button(action: onInput) {
@@ -177,7 +178,7 @@ struct HomeView: View {
         return queue.isSettling ? "Kurze\nPause." : "Alles\nerledigt."
     }
 
-    private var caption: String {
+    private func caption(at now: Date) -> String {
         if let back = queue.nextLearningDue, queue.isSettling {
             let minutes = max(Int((back.timeIntervalSince(now) / 60).rounded(.up)), 1)
             return String(localized: "Kata lagi diendapkan · balik \(minutes) menit lagi")
