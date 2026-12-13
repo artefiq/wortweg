@@ -40,3 +40,6 @@ Moving on by itself (700 ms after a right pick, 2.2 s after a wrong one) cut the
 - A Lanjut key moves on.
 
 Kilat keeps moving on by itself, because pace is its point (0030). It also keeps all four options where they were, the others dimmed, because at that speed options that vanish or move feel like a jump.
+
+## Changed 2026-12-13: green and red
+After a pick, the right option turns green (the flood green, `Palette.right`). A wrong pick turns red (`Palette.wrong`) and stays struck through, so it reads without colour too. This applies everywhere one option is picked: meaning choices on cards and in Kilat, and minimal pairs.

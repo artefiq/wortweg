@@ -288,18 +288,14 @@ struct RunView: View {
         } label: {
             Text(question.options[index])
                 .font(.displayBold(20))
-                .strikethrough(answered && isChosen && !isAnswer, color: ink)
+                .strikethrough(answered && isChosen && !isAnswer, color: Palette.wrong.ink)
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
                 .multilineTextAlignment(.leading)
                 .padding(.horizontal, Spacing.s)
                 .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
         }
-        .buttonStyle(
-            answered && isAnswer
-                ? KeyButtonStyle(face: ink, ink: ground, releaseClick: false)
-                : .secondary(ground: ground, ink: ink, releaseClick: false)
-        )
+        .buttonStyle(choiceStyle(answered: answered, isAnswer: isAnswer, isChosen: isChosen))
         .opacity(answered && kind == .fluency && !isAnswer && !isChosen ? 0.4 : 1)
         .disabled(answered && kind != .fluency)
         .onGeometryChange(for: CGRect.self) {
@@ -445,17 +441,15 @@ struct RunView: View {
         } label: {
             Text(word)
                 .font(.displayBold(28))
+                // Struck as well as red, so a miss reads without colour.
+                .strikethrough(answered && chosen == index && !isTarget, color: Palette.wrong.ink)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .padding(.horizontal, Spacing.xs)
                 .frame(maxWidth: .infinity, minHeight: 88)
         }
-        .buttonStyle(
-            answered && isTarget
-                ? KeyButtonStyle(face: ink, ink: ground, releaseClick: false)
-                : .secondary(ground: ground, ink: ink, releaseClick: false)
-        )
-        .opacity(answered && !isTarget ? 0.4 : 1)
+        .buttonStyle(choiceStyle(answered: answered, isAnswer: isTarget, isChosen: chosen == index))
+        .opacity(answered && !isTarget && chosen != index ? 0.4 : 1)
         .disabled(pending != nil)
         .onGeometryChange(for: CGRect.self) {
             $0.frame(in: .global)
@@ -463,6 +457,15 @@ struct RunView: View {
             choiceFrames[index] = frame
         }
         .accessibilityIdentifier("pair.\(index)")
+    }
+
+    /// Once answered, the right option turns green and a wrong pick red (0057).
+    private func choiceStyle(answered: Bool, isAnswer: Bool, isChosen: Bool) -> KeyButtonStyle {
+        guard answered, isAnswer || isChosen else {
+            return .secondary(ground: ground, ink: ink, releaseClick: false)
+        }
+        let color = isAnswer ? Palette.right : Palette.wrong
+        return KeyButtonStyle(face: color.ground, ink: color.ink, releaseClick: false)
     }
 
     /// "Jawabanku juga benar": an output sentence can be right in more than one way, and the

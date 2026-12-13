@@ -19,6 +19,11 @@ enum Palette {
         }
     }
 
+    /// A picked option that is right: the flood green, with its dark ink.
+    static let right = Flood(ground: Color(hex: 0x19C27A), ink: Color(hex: 0x06140D))
+    /// A picked option that is wrong.
+    static let wrong = Flood(ground: Color(hex: 0xE5484D), ink: Color(hex: 0xFFFFFF))
+
     /// A full-screen celebration colour with its own readable ink.
     struct Flood: Equatable, Sendable {
         let ground: Color
