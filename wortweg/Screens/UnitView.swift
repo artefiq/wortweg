@@ -42,6 +42,7 @@ struct UnitView: View {
                         writing = true
                     }
                 }
+                wordList
             }
             .padding(.horizontal, Spacing.s)
             .padding(.bottom, Spacing.xl)
@@ -108,9 +109,16 @@ struct UnitView: View {
             ForEach(Array(unit.grammar.table.enumerated()), id: \.offset) { row, cells in
                 GridRow {
                     ForEach(Array(cells.enumerated()), id: \.offset) { column, cell in
-                        Text(cell)
-                            .font(row == 0 || column == 0 ? .label(13) : .displayBold(15))
-                            .opacity(row == 0 ? 0.6 : 1)
+                        // A second line is the cell's meaning, e.g. "ihr" over "kalian".
+                        let lines = cell.split(separator: "\n", maxSplits: 1).map(String.init)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(lines.first ?? "")
+                                .font(row == 0 ? .label(13) : .displayBold(15))
+                            if lines.count > 1 {
+                                Text(lines[1]).font(.label(12)).opacity(0.6)
+                            }
+                        }
+                        .opacity(row == 0 ? 0.6 : 1)
                     }
                 }
                 if row == 0 { Divider() }
@@ -119,6 +127,33 @@ struct UnitView: View {
         .padding(Spacing.s)
         .background(Palette.ground.mix(with: Palette.ink, by: 0.06), in: .rect(cornerRadius: 16))
         .accessibilityIdentifier("unit.table")
+    }
+
+    /// Every word of the unit with its meaning, so nothing in the dialogue, table or drills is
+    /// unknown (0061). Tap to hear it.
+    private var wordList: some View {
+        let ids = Set(Deck.a1Themes[unit.id] ?? [])
+        let words = Deck.a1.filter { ids.contains($0.id) && !$0.isPairSlot && !$0.gloss.isEmpty }
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text("Kata di unit ini").font(.display(24)).kerning(-1)
+            ForEach(words) { card in
+                Button {
+                    Speaker.shared.say(card.spokenHeadword)
+                } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+                        Text(card.spokenHeadword)
+                            .font(.displayBold(17))
+                            .foregroundStyle(Palette.article(card.article))
+                        Spacer(minLength: Spacing.xs)
+                        Text(card.gloss).font(.label(15)).opacity(0.7).multilineTextAlignment(.trailing)
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.top, Spacing.s)
+        .accessibilityIdentifier("unit.words")
     }
 
     private func lineButton(_ line: ThemeUnit.Line, speaker: String?) -> some View {

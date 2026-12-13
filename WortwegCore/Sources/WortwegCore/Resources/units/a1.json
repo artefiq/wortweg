@@ -37,32 +37,32 @@
           "haben"
         ],
         [
-          "ich",
+          "ich\nsaya",
           "bin",
           "habe"
         ],
         [
-          "du",
+          "du\nkamu",
           "bist",
           "hast"
         ],
         [
-          "er/sie/es",
+          "er/sie/es\ndia (lk / pr / benda)",
           "ist",
           "hat"
         ],
         [
-          "wir",
+          "wir\nkami, kita",
           "sind",
           "haben"
         ],
         [
-          "ihr",
+          "ihr\nkalian",
           "seid",
           "habt"
         ],
         [
-          "sie/Sie",
+          "sie/Sie\nmereka / Anda",
           "sind",
           "haben"
         ]
@@ -194,32 +194,32 @@
           "wohnen"
         ],
         [
-          "ich",
+          "ich\nsaya",
           "-e",
           "wohne"
         ],
         [
-          "du",
+          "du\nkamu",
           "-st",
           "wohnst"
         ],
         [
-          "er/sie/es",
+          "er/sie/es\ndia (lk / pr / benda)",
           "-t",
           "wohnt"
         ],
         [
-          "wir",
+          "wir\nkami, kita",
           "-en",
           "wohnen"
         ],
         [
-          "ihr",
+          "ihr\nkalian",
           "-t",
           "wohnt"
         ],
         [
-          "sie/Sie",
+          "sie/Sie\nmereka / Anda",
           "-en",
           "wohnen"
         ]
@@ -931,37 +931,37 @@
           "wollen"
         ],
         [
-          "ich",
+          "ich\nsaya",
           "kann",
           "muss",
           "will"
         ],
         [
-          "du",
+          "du\nkamu",
           "kannst",
           "musst",
           "willst"
         ],
         [
-          "er/sie/es",
+          "er/sie/es\ndia (lk / pr / benda)",
           "kann",
           "muss",
           "will"
         ],
         [
-          "wir",
+          "wir\nkami, kita",
           "können",
           "müssen",
           "wollen"
         ],
         [
-          "ihr",
+          "ihr\nkalian",
           "könnt",
           "müsst",
           "wollt"
         ],
         [
-          "sie/Sie",
+          "sie/Sie\nmereka / Anda",
           "können",
           "müssen",
           "wollen"

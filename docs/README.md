@@ -73,3 +73,4 @@
 | [0058](decisions/0058-hint-key.md) | Petunjuk: a hint key on typed reviews |
 | [0059](decisions/0059-learning-limit.md) | New words wait for the words being learned |
 | [0060](decisions/0060-demo-mode.md) | Demo mode: a separate deck to show a friend |
+| [0061](decisions/0061-unit-meanings.md) | Every unit says what its words mean |
