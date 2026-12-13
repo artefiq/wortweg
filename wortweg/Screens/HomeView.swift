@@ -19,6 +19,8 @@ struct HomeView: View {
     let queue: RunQueue
     /// Today's minutes per strand.
     var time = StrandTime()
+    /// Demo mode is on (0060): say so, so nobody mistakes it for the real progress.
+    var isDemo = false
     /// Today's input assignment while the input bar is not full yet (0027).
     var input: String? = nil
     var onInput: () -> Void = {}
@@ -54,6 +56,15 @@ struct HomeView: View {
                 .accessibilityLabel("Pengaturan")
                 .accessibilityIdentifier("home.settings")
             }
+            if isDemo {
+                Label("Mode demo · progress asli aman", systemImage: "theatermasks.fill")
+                    .font(.displayBold(15))
+                    .padding(.horizontal, Spacing.s)
+                    .padding(.vertical, Spacing.xs)
+                    .background(Palette.ink.opacity(0.1), in: Capsule())
+                    .padding(.top, Spacing.xs)
+                    .accessibilityIdentifier("home.demo")
+            }
             if let nextUnit {
                 unitKey(nextUnit)
                     .padding(.top, Spacing.xs)
@@ -68,6 +79,8 @@ struct HomeView: View {
                 Text(headline)
                     .font(.display(56))
                     .kerning(-2)
+                    // Always both lines; the big number above shrinks instead.
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Mascot(mood: canStart ? .idle : .sleepy, size: 56)
                     .padding(.bottom, Spacing.xs)

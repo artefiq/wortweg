@@ -66,8 +66,14 @@ final class ProgressStore {
     let context: ModelContext
     private let scheduler = Scheduler()
 
-    init(context: ModelContext, deck: [StudyCard] = Deck.a1, defaults: UserDefaults = .standard) {
+    /// Demo mode (0060): practice data only, so it must never write the widget or reminders.
+    let isDemo: Bool
+
+    init(
+        context: ModelContext, deck: [StudyCard] = Deck.a1, defaults: UserDefaults = .standard, isDemo: Bool = false
+    ) {
         self.context = context
+        self.isDemo = isDemo
         self.baseDeck = deck
         self.defaults = defaults
         nextEpisode = max(defaults.integer(forKey: Keys.nextEpisode), 1)
@@ -192,24 +198,25 @@ final class ProgressStore {
         #endif
     }()
 
-    #if DEBUG
-        /// Debug builds only (`-seedKnown N`): marks the first `count` cards as graduated to
-        /// day reviews, so output and fluency practice have material on a fresh install.
-        func seedKnown(_ count: Int, at now: Date = .now) {
-            for card in deck.prefix(count) {
-                let state = ReviewState(
-                    cardID: card.id, phase: .review, memory: MemoryState(stability: 10, difficulty: 5),
-                    due: now.addingTimeInterval(86_400 * 5), lastReview: now.addingTimeInterval(-86_400),
-                    firstSeen: now.addingTimeInterval(-86_400 * 3), reps: 3, lapses: 0)
-                let record = CardProgress(cardID: card.id)
-                record.apply(state)
-                context.insert(record)
-                records[card.id] = record
-                states[card.id] = state
-            }
-            try? context.save()
+    /// Marks the first `count` cards as graduated to day reviews, so output and fluency practice
+    /// have material on a fresh store: demo mode (0060) and the `-seedKnown N` debug flag. The
+    /// first `dueNow` are due at once, with review counts that give a gap, a German side and
+    /// typed reviews (0052).
+    func seedKnown(_ count: Int, dueNow: Int = 0, at now: Date = .now) {
+        for (index, card) in deck.prefix(count).enumerated() {
+            let due = index < dueNow ? now.addingTimeInterval(-3_600) : now.addingTimeInterval(86_400 * 5)
+            let state = ReviewState(
+                cardID: card.id, phase: .review, memory: MemoryState(stability: 10, difficulty: 5),
+                due: due, lastReview: now.addingTimeInterval(-86_400),
+                firstSeen: now.addingTimeInterval(-86_400 * 3), reps: dueNow > 0 ? [2, 3, 7][index % 3] : 3, lapses: 0)
+            let record = CardProgress(cardID: card.id)
+            record.apply(state)
+            context.insert(record)
+            records[card.id] = record
+            states[card.id] = state
         }
-    #endif
+        try? context.save()
+    }
 
     static func container(inMemory: Bool) -> ModelContainer {
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)

@@ -43,7 +43,8 @@ extension ProgressStore {
     /// learner knows what the reminder would be for.
     func offerRemindersOnce() async {
         // UI tests must never meet the system alert.
-        guard !settings.bool(forKey: NudgeKeys.asked), !ProcessInfo.processInfo.arguments.contains("-uiTesting")
+        guard !settings.bool(forKey: NudgeKeys.asked), !ProcessInfo.processInfo.arguments.contains("-uiTesting"),
+            !isDemo
         else { return }
         settings.set(true, forKey: NudgeKeys.asked)
         await turnRemindersOn()
@@ -63,6 +64,8 @@ extension ProgressStore {
     /// Rewrites the widget snapshot and replans the reminders. Called when the app goes to
     /// the background and after a sprint.
     func refreshNudges(at now: Date = .now) async {
+        // Demo data must not replace the real widget count or reminders (0060).
+        guard !isDemo else { return }
         saveWidgetSnapshot(at: now)
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()

@@ -197,7 +197,7 @@ struct RootView: View {
 
     private func home(queue: RunQueue) -> some View {
         HomeView(
-            queue: queue, time: store.strandTime(),
+            queue: queue, time: store.strandTime(), isDemo: store.isDemo,
             input: store.strandTime().fraction(.input) < 1 ? store.assignment.title : nil,
             onInput: { go(.input) },
             practice: practiceKeys,

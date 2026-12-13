@@ -324,3 +324,32 @@ extension LaunchUITests {
         XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout: 3))
     }
 }
+
+extension LaunchUITests {
+    /// Demo mode swaps to a separate deck with known words, says so on Home, and turning it off
+    /// brings back the real (here: fresh) progress (0060).
+    @MainActor
+    func testDemoModeTogglesASeparateDeck() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(id)", "-uiTesting"]
+        app.launch()
+        let settings = app.buttons["home.settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["home.demo"].exists)
+        XCTAssertFalse(app.buttons["home.fluency"].isEnabled, "a fresh deck has no known words")
+
+        settings.tap()
+        let toggle = app.switches["settings.demo"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+        toggle.switches.firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["home.demo"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["home.fluency"].isEnabled, "the demo deck has known words")
+
+        app.buttons["home.settings"].tap()
+        XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+        toggle.switches.firstMatch.tap()
+        XCTAssertTrue(app.buttons["home.los"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["home.demo"].exists)
+        XCTAssertFalse(app.buttons["home.fluency"].isEnabled)
+    }
+}

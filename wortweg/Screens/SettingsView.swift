@@ -11,8 +11,21 @@ struct SettingsView: View {
     @State private var denied = false
     @State private var language = AppLanguage.chosen
     @AppStorage(Sounds.settingKey) private var soundEffects = true
+    @AppStorage(DemoMode.key) private var demo = false
 
     var body: some View {
+        // Scrolls, so every setting is reachable at the medium detent too.
+        ScrollView {
+            content
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .foregroundStyle(Palette.ink)
+        .background(Palette.ground)
+        .sensoryFeedback(.selection, trigger: store.speechSpeed)
+        .sensoryFeedback(.selection, trigger: language)
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
                 Text("Pengaturan").font(.display(28)).kerning(-1)
@@ -97,13 +110,22 @@ struct SettingsView: View {
                 .opacity(0.7)
                 .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
+
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Toggle(isOn: $demo) {
+                    Text("Mode demo").font(.label(17))
+                }
+                .tint(Palette.ink)
+                .accessibilityIdentifier("settings.demo")
+                Text(
+                    "Untuk mencoba bersama teman: deck terpisah yang sudah berisi kata. Progress aslimu tidak berubah. Data demo hilang saat dimatikan."
+                )
+                .font(.label(15))
+                .opacity(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(Spacing.m)
-        .foregroundStyle(Palette.ink)
-        .background(Palette.ground)
-        .sensoryFeedback(.selection, trigger: store.speechSpeed)
-        .sensoryFeedback(.selection, trigger: language)
     }
 
     /// Which German voice speaks, and how to get a better one when it is the basic one (0044).
